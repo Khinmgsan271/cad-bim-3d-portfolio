@@ -49,11 +49,29 @@ Upper south wall cut for the glass. Lamps limited so they read as fittings. Sofa
 | Openings | 6 | Three openings taken from the new model, with sizes. There is no door-by-door schedule yet. |
 | Checklist | 6 | The lines are true of this model. The panel is still a short list. |
 
-Highest score is 7. Nothing is an 8, so this is not merged and it is not the live board.
+Highest score on run 3 was 7. The owner then changed the gate: run 3 beat the live board, so it was merged. The live board from that merge is `files/01/board.png`.
 
-## What this branch now contains
+## Run 4 — three volumes
 
-- `src/cadplatform/villa_v2.py` is the rebuilt plate. `generate_all` writes V-101, V-102, V-201 and V-301 as DXF, PDF and AutoCAD 2018 DWG.
-- `scripts/render_villa_v2.py` builds that plate in Blender and places the Poly Haven furniture.
-- `scripts/villa_v2_panels.py` draws the tight plan and elevation figures used on the board.
+Same day. The single plate is now a main bar, a lower guest wing, and a stepped upper floor. Gross plates are 192 + 63 + 112 = **367.0 m²**. Hero and stair are 256 samples. Living was re-rendered at 160 after the ceiling was found to be blocking the light. Bedroom is 256. All are OIDN and AgX.
+
+| Panel | Run 3 | Run 4 | Why |
+| --- | --- | --- | --- |
+| Hero | 7 | 7 | The upper floor stops short and the carport is a separate roof. Stone, battens and mullions remain. The grass scatter is a rectangle of blades, the car reads as a block, and the pool is not in this frame. |
+| Living | 7 | 6 | Sofa 02 replaces the antique, and the ceiling is a neutral warm white. Grass blades stand on the floor, and the room is dimmer than run 3. |
+| Stair | 6 | 7 | The pink cast is gone. The lamp is warm white and the ceiling is a pale warm grey. The east window is out of frame. |
+| Bedroom | 5 | 6 | Bed, mattress, rug, a side table and two lamps, with the south mullions and daylight in frame. One lamp does not sit on a table, and the wardrobe is out of frame. |
+| Ground floor plan | 6 | 7 | Wall poche, room names, inner areas, and door swings. A car, a tree and the pool are drawn. |
+| First floor plan | 5 | 6 | Bedroom and gallery are named with areas. The cantilever is labelled and the ground plate is dashed. |
+| South elevation | 6 | 7 | Three roof heights: wing at 2.90, main at 3.20, upper at 6.60. Tree, car and a person are on the sheet. |
+| Doors and windows | 6 | 7 | Eleven marks, D1–D6 and W1–W5, with width, height and where. |
+| Summary | 6 | 7 | The panel lists the three plates, the step, the cantilever, the room-area rule and the DWG version. |
+
+Seven panels rose, the hero stayed at 7, and the living room fell by one. The set is higher than run 3. Nothing is an 8.
+
+## What the volume pass contains
+
+- `src/cadplatform/villa_v2.py` is the three-volume model. `generate_all` writes V-101, V-102, V-201, V-301 and V-401 as DXF, PDF and AutoCAD 2018 DWG.
+- `scripts/render_villa_v2.py` builds those volumes, scatters grass with geometry nodes, and places Sofa 02 plus the bedroom furniture.
+- `scripts/villa_v2_panels.py` draws the poche plans and the stepped elevation used on the board.
 - Credits for the furniture are in `assets/cc0/CREDITS.md`.
