@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from cadplatform.bim import generate as generate_bim
 from cadplatform.concept import generate_concepts
 from cadplatform.later import generate_later
+from cadplatform.more_sheets import generate as generate_more_sheets
 from cadplatform.cvdoc import write_cv
 from cadplatform.pdf2dxf import build_demo
 from cadplatform.phone import write_outputs
@@ -34,6 +35,8 @@ def main() -> int:
     generate_bim(root / "projects" / "07-federated-bim" / "output")
     write_outputs(root / "projects" / "09-smartphone" / "output")
     write_cv(root / "site" / "cv" / "Khin-Mg-San-CV.pdf")
+    extra = generate_more_sheets(root)
+    print("extra sheets", len(extra))
     print("generated under", root)
     return 0
 
