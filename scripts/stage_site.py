@@ -55,7 +55,7 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "07-federated-bim" / "output",
         SITE / "07",
-        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4"},
+        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4", ".dxf", ".dwg", ".svg"},
     )
     for number, folder, suffixes in (
         ("08", "08-pad-takeoff", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
@@ -70,7 +70,7 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "09-smartphone" / "output",
         SITE / "09",
-        {".step", ".stl", ".glb", ".svg", ".png", ".mp4", ".json"},
+        {".step", ".stl", ".glb", ".svg", ".png", ".mp4", ".json", ".dxf", ".dwg", ".pdf"},
     )
     print("staged", SITE)
 
