@@ -65,6 +65,7 @@ def main() -> None:
         ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
         ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
         ("15", "15-cad-cli", {".png", ".pdf", ".json", ".zip", ".webp"}),
+        ("16", "16-blender-ops", {".png", ".json", ".glb", ".fbx", ".stl", ".blend"}),
     ):
         copy_tree(ROOT / "projects" / folder / "output", SITE / number, suffixes)
     copy_tree(

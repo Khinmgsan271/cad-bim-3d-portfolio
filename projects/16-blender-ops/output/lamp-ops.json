@@ -1,0 +1,719 @@
+[
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampBox",
+      "size": [
+        0.16,
+        0.16,
+        0.223
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.1115
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.16,
+        0.16,
+        0.223
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBox",
+      "material": "Placeholder",
+      "color": [
+        0.65,
+        0.65,
+        0.67
+      ],
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.16,
+        0.16,
+        0.223
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Placeholder",
+      "name": "LampBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "check",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBox",
+      "manifold": true,
+      "material": "Placeholder",
+      "size": [
+        0.16,
+        0.16,
+        0.223
+      ],
+      "tolerance": 0.004
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.16,
+        0.16,
+        0.223
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Placeholder",
+      "name": "LampBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "delete",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBox"
+    },
+    "read_back": {
+      "exists": false,
+      "name": "LampBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampBase",
+      "radius": 0.055,
+      "depth": 0.018,
+      "location": [
+        0.0,
+        0.0,
+        0.009
+      ],
+      "vertices": 32
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.11,
+        0.11,
+        0.018
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampBase"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampStem",
+      "radius": 0.008,
+      "depth": 0.12,
+      "location": [
+        0.0,
+        0.0,
+        0.078
+      ],
+      "vertices": 16
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 32,
+      "faces": 18,
+      "size": [
+        0.016,
+        0.016,
+        0.12
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampStem"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampArm",
+      "size": [
+        0.12,
+        0.012,
+        0.012
+      ],
+      "location": [
+        0.05,
+        0.0,
+        0.15
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.12,
+        0.012,
+        0.012
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampArm"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cone",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampShade",
+      "radius": 0.045,
+      "depth": 0.055,
+      "location": [
+        0.11,
+        0.0,
+        0.12
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.09,
+        0.09,
+        0.055
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampShade"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_uv_sphere",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampBulb",
+      "radius": 0.012,
+      "location": [
+        0.11,
+        0.0,
+        0.105
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 482,
+      "faces": 512,
+      "size": [
+        0.024,
+        0.024,
+        0.024
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "LampBulb"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBase",
+      "material": "BrushedMetal",
+      "color": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.11,
+        0.11,
+        0.018
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampBase"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampStem",
+      "material": "BrushedMetal",
+      "color": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 32,
+      "faces": 18,
+      "size": [
+        0.016,
+        0.016,
+        0.12
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampStem"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampArm",
+      "material": "BrushedMetal",
+      "color": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.12,
+        0.012,
+        0.012
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampArm"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampShade",
+      "material": "ShadeCloth",
+      "color": [
+        0.85,
+        0.78,
+        0.62
+      ],
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "emission": 0.4
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.09,
+        0.09,
+        0.055
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "ShadeCloth",
+      "name": "LampShade"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBulb",
+      "material": "Bulb",
+      "color": [
+        1.0,
+        0.9,
+        0.7
+      ],
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "emission": 4.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 482,
+      "faces": 512,
+      "size": [
+        0.024,
+        0.024,
+        0.024
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Bulb",
+      "name": "LampBulb"
+    },
+    "problems": []
+  },
+  {
+    "op": "subdivide",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampShade",
+      "levels": 1
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 194,
+      "faces": 192,
+      "size": [
+        0.07284,
+        0.07284,
+        0.05285
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "ShadeCloth",
+      "name": "LampShade"
+    },
+    "problems": []
+  },
+  {
+    "op": "shade_smooth",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampShade"
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 194,
+      "faces": 192,
+      "size": [
+        0.07284,
+        0.07284,
+        0.05285
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "ShadeCloth",
+      "name": "LampShade"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_armature",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "LampRig",
+      "bone": "Arm",
+      "head": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "tail": [
+        0.12,
+        0.0,
+        0.15
+      ],
+      "mesh": "LampArm"
+    },
+    "read_back": {
+      "exists": true,
+      "name": "LampRig",
+      "type": "ARMATURE",
+      "bones": [
+        "Arm"
+      ]
+    },
+    "problems": []
+  },
+  {
+    "op": "keyframe_bone",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "armature": "LampRig",
+      "bone": "Arm",
+      "frame": 1,
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "name": "LampRig",
+      "type": "ARMATURE",
+      "bones": [
+        "Arm"
+      ]
+    },
+    "problems": []
+  },
+  {
+    "op": "keyframe_bone",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "armature": "LampRig",
+      "bone": "Arm",
+      "frame": 20,
+      "rotation": [
+        0.0,
+        -0.3490658503988659,
+        0.0
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "name": "LampRig",
+      "type": "ARMATURE",
+      "bones": [
+        "Arm"
+      ]
+    },
+    "problems": []
+  },
+  {
+    "op": "check",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampBase",
+      "min_vertices": 24,
+      "manifold": true,
+      "material": "BrushedMetal"
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.11,
+        0.11,
+        0.018
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampBase"
+    },
+    "problems": []
+  },
+  {
+    "op": "check",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "LampShade",
+      "min_vertices": 32,
+      "material": "ShadeCloth"
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 194,
+      "faces": 192,
+      "size": [
+        0.07284,
+        0.07284,
+        0.05285
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "ShadeCloth",
+      "name": "LampShade"
+    },
+    "problems": []
+  }
+]

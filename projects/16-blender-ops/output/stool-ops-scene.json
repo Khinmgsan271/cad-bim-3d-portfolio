@@ -1,0 +1,168 @@
+{
+  "objects": [
+    {
+      "name": "Cam",
+      "type": "CAMERA",
+      "exists": true
+    },
+    {
+      "name": "Fill",
+      "type": "LIGHT",
+      "exists": true
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg0"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg1"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg2"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg3"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolSeat"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.28,
+        0.02,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolStretcherX"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.02,
+        0.28,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolStretcherY"
+    },
+    {
+      "name": "Sun",
+      "type": "LIGHT",
+      "exists": true
+    }
+  ],
+  "operations": 19,
+  "failed": 0
+}

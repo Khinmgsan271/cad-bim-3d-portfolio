@@ -1,0 +1,715 @@
+[
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolBox",
+      "size": [
+        0.36,
+        0.36,
+        0.434
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.217
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.434
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolBox",
+      "material": "Placeholder",
+      "color": [
+        0.65,
+        0.65,
+        0.67
+      ],
+      "roughness": 0.6,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.434
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Placeholder",
+      "name": "StoolBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "check",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolBox",
+      "manifold": true,
+      "material": "Placeholder",
+      "size": [
+        0.36,
+        0.36,
+        0.434
+      ],
+      "tolerance": 0.004
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.434
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Placeholder",
+      "name": "StoolBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "delete",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolBox"
+    },
+    "read_back": {
+      "exists": false,
+      "name": "StoolBox"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolSeat",
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.423
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolSeat"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolLeg0",
+      "radius": 0.016,
+      "depth": 0.412,
+      "location": [
+        -0.14,
+        -0.14,
+        0.206
+      ],
+      "vertices": 12
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolLeg0"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolLeg1",
+      "radius": 0.016,
+      "depth": 0.412,
+      "location": [
+        0.14,
+        -0.14,
+        0.206
+      ],
+      "vertices": 12
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolLeg1"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolLeg2",
+      "radius": 0.016,
+      "depth": 0.412,
+      "location": [
+        0.14,
+        0.14,
+        0.206
+      ],
+      "vertices": 12
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolLeg2"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_cylinder",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolLeg3",
+      "radius": 0.016,
+      "depth": 0.412,
+      "location": [
+        -0.14,
+        0.14,
+        0.206
+      ],
+      "vertices": 12
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolLeg3"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolStretcherX",
+      "size": [
+        0.28,
+        0.02,
+        0.02
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.18
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.28,
+        0.02,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolStretcherX"
+    },
+    "problems": []
+  },
+  {
+    "op": "add_box",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "name": "StoolStretcherY",
+      "size": [
+        0.02,
+        0.28,
+        0.02
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.18
+      ]
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.02,
+        0.28,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": null,
+      "name": "StoolStretcherY"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolSeat",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolSeat"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolLeg0",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg0"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolLeg1",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg1"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolLeg2",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg2"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolLeg3",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 24,
+      "faces": 14,
+      "size": [
+        0.032,
+        0.032,
+        0.412
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolLeg3"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolStretcherX",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.28,
+        0.02,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolStretcherX"
+    },
+    "problems": []
+  },
+  {
+    "op": "assign_material",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolStretcherY",
+      "material": "Oak",
+      "color": [
+        0.55,
+        0.36,
+        0.2
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "emission": 0.0
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.02,
+        0.28,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolStretcherY"
+    },
+    "problems": []
+  },
+  {
+    "op": "check",
+    "ok": true,
+    "undo_step": true,
+    "arguments": {
+      "object": "StoolSeat",
+      "manifold": true,
+      "material": "Oak",
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "tolerance": 0.004
+    },
+    "read_back": {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.36,
+        0.36,
+        0.022
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Oak",
+      "name": "StoolSeat"
+    },
+    "problems": []
+  }
+]
