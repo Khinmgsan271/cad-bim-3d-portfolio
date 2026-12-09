@@ -42,6 +42,14 @@ def view(folder: Path, name, eye, target):
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compose-only", action="store_true")
+    args = parser.parse_args()
+    if args.compose_only:
+        _compose()
+        return
     dxfs = []
     for folder in (
         ROOT / "projects" / "02-commercial-tower" / "output",
@@ -117,6 +125,24 @@ def main() -> None:
     for glb, blend, obj, gltf, views in jobs:
         render({"glb": str(glb), "blend": str(blend), "obj": str(obj), "gltf": str(gltf), "views": views})
 
+    _compose()
+
+
+def _compose() -> None:
+    tower = ROOT / "projects" / "02-commercial-tower" / "output"
+    tviews = tower / "presentation"
+    house = ROOT / "projects" / "03-seismic-house" / "output"
+    hviews = house / "presentation"
+    road = ROOT / "projects" / "05-highway" / "output"
+    rviews = road / "presentation"
+    drain = ROOT / "projects" / "06-drainage" / "output"
+    dviews = drain / "presentation"
+    demo = ROOT / "projects" / "04-pdf-to-dxf" / "demo"
+    before = demo / "source-plan.png"
+    after = demo / "converted-plan.png"
+    accuracy = json.loads((demo / "accuracy.json").read_text(encoding="utf-8"))
+    acc = accuracy["accuracy"]
+    cleanup = accuracy["cleanup"]
     tf = json.loads((tower / "summary.json").read_text(encoding="utf-8"))
     compose_grid(
         {
@@ -134,7 +160,7 @@ def main() -> None:
         },
         [
             [
-                {"caption": "Exterior · Eevee · massing GLB", "image": str(tviews / "hero.png")},
+                {"caption": "Exterior · Cycles · massing GLB", "image": str(tviews / "hero.png")},
                 {"caption": "Isometric · same mesh", "image": str(tviews / "isometric.png")},
             ],
             [
@@ -174,7 +200,7 @@ def main() -> None:
         },
         [
             [
-                {"caption": "Frame · Eevee · the study mesh", "image": str(hviews / "hero.png")},
+                {"caption": "Frame · Cycles · the study mesh", "image": str(hviews / "hero.png")},
                 {"caption": "Isometric", "image": str(hviews / "isometric.png")},
             ],
             [
@@ -273,7 +299,7 @@ def main() -> None:
             "note": "Ground is a function in the script, not a survey.",
         },
         [
-            [{"caption": "Corridor mesh · Eevee", "image": str(rviews / "hero.png")}, {"caption": "Same mesh", "image": str(rviews / "isometric.png")}],
+            [{"caption": "Corridor mesh · Cycles", "image": str(rviews / "hero.png")}, {"caption": "Same mesh", "image": str(rviews / "isometric.png")}],
             [
                 {"caption": "Alignment H-101 (1:2000)", "image": str(road / "sheets" / "H-101.png")},
                 {"caption": "Typical sections H-301 (1:200)", "image": str(road / "sheets" / "H-301.png")},
@@ -311,7 +337,7 @@ def main() -> None:
         },
         [
             [
-                {"caption": "Pipes and chambers · Eevee", "image": str(dviews / "hero.png")},
+                {"caption": "Pipes and chambers · Cycles", "image": str(dviews / "hero.png")},
                 {"caption": "Same mesh", "image": str(dviews / "isometric.png")},
             ],
             [

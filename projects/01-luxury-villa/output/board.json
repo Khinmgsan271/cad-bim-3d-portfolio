@@ -7,7 +7,7 @@
   ],
   "sources": {
     "hero": "projects/01-luxury-villa/output/presentation/views/hero.png",
-    "hero_caption": "Exterior \u00b7 Eevee \u00b7 massing GLB",
+    "hero_caption": "Exterior \u00b7 Cycles \u00b7 presentation model",
     "interiors": [
       [
         "projects/01-luxury-villa/output/presentation/views/living.png",
@@ -22,13 +22,13 @@
         "Gallery, first floor \u00b7 massing"
       ]
     ],
-    "plan_a": "projects/01-luxury-villa/output/presentation/sheets/A-101.png",
-    "plan_b": "projects/01-luxury-villa/output/presentation/sheets/A-102.png",
-    "plan_caption": "Floor plans A-101, A-102 \u00b7 1:100",
-    "elevation": "projects/01-luxury-villa/output/presentation/sheets/A-201.png",
-    "elevation_caption": "Elevations A-201 \u00b7 1:100",
-    "section": "projects/01-luxury-villa/output/presentation/sheets/A-301.png",
-    "section_caption": "Sections A-301 \u00b7 1:100",
+    "plan_a": "projects/01-luxury-villa/output/presentation/board/plan-gf.png",
+    "plan_b": "projects/01-luxury-villa/output/presentation/board/plan-ff.png",
+    "plan_caption": "Ground and first floor (1:100)",
+    "elevation": "projects/01-luxury-villa/output/presentation/board/elev-south.png",
+    "elevation_caption": "South elevation (1:100)",
+    "section": "projects/01-luxury-villa/output/presentation/board/section.png",
+    "section_caption": "Section through the court (1:100)",
     "site": "projects/01-luxury-villa/output/presentation/sheets/A-100.png",
     "roof": "projects/01-luxury-villa/output/presentation/sheets/A-103.png",
     "site_caption": "Site A-100 1:200 \u00b7 Roof A-103 1:100",
@@ -187,7 +187,7 @@
       "14 A3 sheets plus the model DXF, audited with ezdxf.",
       "Each DXF converted to AutoCAD 2018 DWG (AC1032) and opened back.",
       "Massing GLB, glTF, OBJ and blend are this box model, not an IFC.",
-      "Glass is a solid box. Door openings are the gaps.",
+      "Window glass transmits. Door openings are the gaps.",
       "Structural sizes are a study. Not for construction."
     ]
   }
