@@ -1,0 +1,131 @@
+{
+  "objects": [
+    {
+      "name": "Cam",
+      "type": "CAMERA",
+      "exists": true
+    },
+    {
+      "name": "Fill",
+      "type": "LIGHT",
+      "exists": true
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.12,
+        0.012,
+        0.012
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampArm"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 64,
+      "faces": 34,
+      "size": [
+        0.11,
+        0.11,
+        0.018
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampBase"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 482,
+      "faces": 512,
+      "size": [
+        0.024,
+        0.024,
+        0.024
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Bulb",
+      "name": "LampBulb"
+    },
+    {
+      "name": "LampRig",
+      "type": "ARMATURE",
+      "exists": true
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 194,
+      "faces": 192,
+      "size": [
+        0.07284,
+        0.07284,
+        0.05285
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "ShadeCloth",
+      "name": "LampShade"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 32,
+      "faces": 18,
+      "size": [
+        0.016,
+        0.016,
+        0.12
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "BrushedMetal",
+      "name": "LampStem"
+    },
+    {
+      "name": "Sun",
+      "type": "LIGHT",
+      "exists": true
+    }
+  ],
+  "operations": 21,
+  "failed": 0
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-assisted Blender pipeline — Khin Mg San</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark">Blender ops<small>Our own code</small></div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </header>
+    <article class="section prose">
+      <p class="stamp">Headless · checked calls</p>
+      <h1>AI-assisted Blender pipeline (validated ops, own code)</h1>
+      <p>A small Python module, <code>tools/blender_ops</code>, builds three existing studies inside Blender. It is run with <code>blender -b --python scripts/build_validated_products.py</code>. The method is inspired by <a href="https://github.com/mifsopo1/mifblender">MifBlender</a>. The code here is ours. That project is not installed, imported, or vendored.</p>
+      <h2>What it does</h2>
+      <p>Each call is a named operation with typed arguments: a box, a cylinder, a cone, a material, a subdivision, an armature bone, or a keyframe. Unknown operations and bad values are refused before the scene changes. After the call, the module reads the object back: it exists, its vertex and face counts, its bounding box, whether the scale is applied, whether the mesh is manifold, and which material is assigned. The call is one undo step. The results are written to a JSON log, and a scene report lists every object.</p>
+      <h2>Lamp</h2>
+      <p>The left image is a box of the lamp’s overall size, 160 × 160 × 223 mm. The right image is the base, stem, arm, shade and bulb built by the checked calls. The arm is parented to a bone with two keyframes. The shade has one subdivision level. Both pictures are EEVEE renders of those meshes.</p>
+    </article>
+    <div class="compare" style="--pos:50%">
+      <img src="../files/16/lamp-before.png" alt="EEVEE render of a box the size of the desk lamp">
+      <div class="top"><img src="../files/16/lamp-after.png" alt="EEVEE render of the desk lamp built by the checked operations"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the lamp box and the built lamp">
+    </div>
+    <article class="section prose">
+      <h2>Stool and crate</h2>
+      <p>The stool seat is 360 × 360 × 22 mm, checked before the render. The crate is posts, side planks, a floor and a lid inside a 1.00 × 0.70 × 0.55 m envelope. Same rule: a grey box first, then the parts.</p>
+    </article>
+    <div class="grid">
+      <figure class="sheet"><img src="../files/16/stool-before.png" alt="Box the size of the stool"><figcaption>Stool, before</figcaption></figure>
+      <figure class="sheet"><img src="../files/16/stool-after.png" alt="EEVEE render of the four-leg stool"><figcaption>Stool, after</figcaption></figure>
+      <figure class="sheet"><img src="../files/16/crate-before.png" alt="Box the size of the crate"><figcaption>Crate, before</figcaption></figure>
+      <figure class="sheet"><img src="../files/16/crate-after.png" alt="EEVEE render of the plank crate"><figcaption>Crate, after</figcaption></figure>
+    </div>
+    <article class="section prose">
+      <h2>Files</h2>
+      <p>
+        Lamp: <a href="../files/16/DeskLamp.blend">blend</a> · <a href="../files/16/DeskLamp.glb">GLB</a> · <a href="../files/16/DeskLamp.fbx">FBX</a> · <a href="../files/16/DeskLamp.stl">STL</a> · <a href="../files/16/lamp-ops.json">op log</a> · <a href="../files/16/lamp-ops-scene.json">scene report</a><br>
+        Stool: <a href="../files/16/FourLegStool.blend">blend</a> · <a href="../files/16/FourLegStool.glb">GLB</a> · <a href="../files/16/FourLegStool.fbx">FBX</a> · <a href="../files/16/FourLegStool.stl">STL</a> · <a href="../files/16/stool-ops.json">op log</a> · <a href="../files/16/stool-ops-scene.json">scene report</a><br>
+        Crate: <a href="../files/16/Crate.blend">blend</a> · <a href="../files/16/Crate.glb">GLB</a> · <a href="../files/16/Crate.fbx">FBX</a> · <a href="../files/16/Crate.stl">STL</a> · <a href="../files/16/crate-ops.json">op log</a> · <a href="../files/16/crate-ops-scene.json">scene report</a>
+      </p>
+      <p>These are study models, not manufactured products and not for construction.</p>
+    </article>
+    <footer><a href="../index.html">Back</a></footer>
+  </div>
+  <script src="../js/motion.js" defer></script>
+</body>
+</html>

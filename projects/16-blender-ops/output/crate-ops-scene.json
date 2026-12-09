@@ -1,0 +1,315 @@
+{
+  "objects": [
+    {
+      "name": "Cam",
+      "type": "CAMERA",
+      "exists": true
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.62,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateFloor"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.96,
+        0.66,
+        0.02
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateLid"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.04,
+        0.04,
+        0.55
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CratePost0"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.04,
+        0.04,
+        0.55
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CratePost1"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.04,
+        0.04,
+        0.55
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CratePost2"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.04,
+        0.04,
+        0.55
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CratePost3"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSide0"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSide1"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSide2"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSide3"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSideB0"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSideB1"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSideB2"
+    },
+    {
+      "exists": true,
+      "type": "MESH",
+      "vertices": 8,
+      "faces": 6,
+      "size": [
+        0.92,
+        0.015,
+        0.08
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_applied": true,
+      "manifold": true,
+      "open_edges": 0,
+      "material": "Pine",
+      "name": "CrateSideB3"
+    },
+    {
+      "name": "Fill",
+      "type": "LIGHT",
+      "exists": true
+    },
+    {
+      "name": "Sun",
+      "type": "LIGHT",
+      "exists": true
+    }
+  ],
+  "operations": 33,
+  "failed": 0
+}
