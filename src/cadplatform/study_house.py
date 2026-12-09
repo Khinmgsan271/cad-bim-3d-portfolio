@@ -546,11 +546,11 @@ def pipes() -> list[Pipe]:
     # Stack inside the stacked WC / ensuite, clear of every beam line.
     sx, sy = 14000.0, 6800.0
     return [
-        Pipe("SN-STACK", "sanitary", sx, sy, -400, sx, sy, 7800, 110, "soil and vent stack"),
-        Pipe("SN-WC-GF", "sanitary", 14600, 5200, -400, sx, 5200, -400, 110, "GF WC branch below slab"),
-        Pipe("SN-WC-GF-R", "sanitary", sx, 5200, -400, sx, sy, -400, 110, "GF branch to stack"),
-        Pipe("SN-KIT", "sanitary", 14800, 1800, -400, sx, 1800, -400, 110, "kitchen waste below slab"),
-        Pipe("SN-KIT-R", "sanitary", sx, 1800, -400, sx, sy, -400, 110, "kitchen branch to stack"),
+        Pipe("SN-STACK", "sanitary", sx, sy, -750, sx, sy, 7800, 110, "soil and vent stack, below the plinth beams"),
+        Pipe("SN-WC-GF", "sanitary", 14600, 5200, -750, sx, 5200, -750, 110, "GF WC branch below the plinth"),
+        Pipe("SN-WC-GF-R", "sanitary", sx, 5200, -750, sx, sy, -750, 110, "GF branch to stack"),
+        Pipe("SN-KIT", "sanitary", 14800, 1800, -750, sx, 1800, -750, 110, "kitchen waste below the plinth"),
+        Pipe("SN-KIT-R", "sanitary", sx, 1800, -750, sx, sy, -750, 110, "kitchen branch to stack"),
         Pipe("SN-ENS", "sanitary", 14600, 6200, 3200, sx, 6200, 3200, 110, "ensuite branch under FF slab"),
         Pipe("SN-ENS-R", "sanitary", sx, 6200, 3200, sx, sy, 3200, 110, "ensuite branch to stack"),
         Pipe("W-MAIN", "water", 7500, 800, 2850, 7500, 11800, 2850, 32, "GF ceiling main, 150 mm below beams"),

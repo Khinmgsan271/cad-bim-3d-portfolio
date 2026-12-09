@@ -1,0 +1,77 @@
+{
+  "method": "axis-aligned solids and cylinders written into the IFC",
+  "rows": [
+    {
+      "a": "FF-RAIL-C-S",
+      "b": "C-C2-FF",
+      "a_class": "IfcRailing",
+      "b_class": "IfcColumn",
+      "disciplines": "architecture/structure",
+      "volume_m3": 0.0011,
+      "class": "expected-penetration"
+    },
+    {
+      "a": "FF-RAIL-C-N",
+      "b": "C-C3-FF",
+      "a_class": "IfcRailing",
+      "b_class": "IfcColumn",
+      "disciplines": "architecture/structure",
+      "volume_m3": 0.0011,
+      "class": "expected-penetration"
+    },
+    {
+      "a": "FF-RAIL-V",
+      "b": "C-A2-FF",
+      "a_class": "IfcRailing",
+      "b_class": "IfcColumn",
+      "disciplines": "architecture/structure",
+      "volume_m3": 0.0011,
+      "class": "expected-penetration"
+    },
+    {
+      "a": "FF-RAIL-V",
+      "b": "C-B2-FF",
+      "a_class": "IfcRailing",
+      "b_class": "IfcColumn",
+      "disciplines": "architecture/structure",
+      "volume_m3": 0.0011,
+      "class": "expected-penetration"
+    },
+    {
+      "a": "S-GF",
+      "b": "SN-STACK",
+      "a_class": "IfcSlab",
+      "b_class": "IfcPipeSegment",
+      "disciplines": "structure/mep",
+      "volume_m3": 3e-05,
+      "class": "service-penetration"
+    },
+    {
+      "a": "S-FF",
+      "b": "SN-STACK",
+      "a_class": "IfcSlab",
+      "b_class": "IfcPipeSegment",
+      "disciplines": "structure/mep",
+      "volume_m3": 3e-05,
+      "class": "service-penetration"
+    },
+    {
+      "a": "S-FF",
+      "b": "W-RISER",
+      "a_class": "IfcSlab",
+      "b_class": "IfcPipeSegment",
+      "disciplines": "structure/mep",
+      "volume_m3": 0.0,
+      "class": "service-penetration"
+    },
+    {
+      "a": "S-RF",
+      "b": "SN-STACK",
+      "a_class": "IfcSlab",
+      "b_class": "IfcPipeSegment",
+      "disciplines": "structure/mep",
+      "volume_m3": 3e-05,
+      "class": "service-penetration"
+    }
+  ]
+}

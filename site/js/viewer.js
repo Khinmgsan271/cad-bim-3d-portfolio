@@ -33,6 +33,13 @@ if (canvas) {
   loader.load(canvas.dataset.src, (gltf) => {
     const model = gltf.scene;
     scene.add(model);
+    document.querySelectorAll("[data-node]").forEach((box) => {
+      box.addEventListener("change", () => {
+        model.traverse((obj) => {
+          if (obj.name === box.dataset.node) obj.visible = box.checked;
+        });
+      });
+    });
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());

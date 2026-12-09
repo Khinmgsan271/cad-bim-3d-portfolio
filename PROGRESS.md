@@ -8,9 +8,11 @@
 - Static portfolio site, CV PDF, GitHub Actions CI (regenerate and compare) and Pages workflow.
 - Honest QA notes in each project folder.
 
-## Not in this issue
+## Also published
 
-- 07 federated IFC (architecture, structure, MEP), clash check, quantities, viewer.
+- 07 federated IFC4: architecture, structure and MEP, quantity CSV, clash list, and a GLB of the three models. IfcOpenShell validation reports no errors. Hard clashes in the delivered model: 0.
+
+## Not in this issue
 - 09 parametric phone (STEP, STL, GLB) and renders from that model.
 - 15 batch CAD/BIM library (layer check, title-block fill, quantity export) beyond the generators already used for 01 and 04.
 - Projects 02, 03, 05, 06, 08, 10–14. Not started. The site lists them as coming soon.
@@ -28,5 +30,6 @@
 | --- | --- | --- |
 | 01 Lantern Court House | 92 / 100 | Fourteen sheets, cleaner room labels, and a massing GLB from the same model. The massing is boxes, not an IFC. |
 | 04 PDF to DXF | 82 / 100 | Measured vector round-trip and duplicate cleanup. Raster and sketch conversion are not implemented. |
+| 07 Federated BIM | 90 / 100 | Valid IFC4, reloaded solids, quantities and a real clash list. MEP is a short study, and the clash check is exact for boxes and cylinders. |
 
 Rubric used: technical 25, design 20, geometry 15, documentation 15, presentation 10, automation 10, originality 5. Scores are for this issue only.

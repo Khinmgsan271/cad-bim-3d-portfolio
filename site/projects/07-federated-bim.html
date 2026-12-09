@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 Federated BIM — Khin Mg San</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark">07 Federated BIM<small>Lantern Court House</small></div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="section prose">
+      <p class="stamp">Independent study · not for construction</p>
+      <h1>Three models, one origin.</h1>
+      <p>Architecture, structure and MEP of Lantern Court House are separate IFC4 files. They share the grid and the storey elevations used by the drawings. Walls stop at the beam soffit. The sanitary stack is kept off the beams. A water main and one duct run in the clear.</p>
+      <h2>Process</h2>
+      <p>IfcOpenShell writes the files. Every product with a body is reloaded with <code>create_shape</code>. IfcOpenShell's own validator reports no errors. Quantities in the CSV are the lengths, areas and volumes of that geometry. The clash list is the intersection of those boxes and cylinders. Column-through-slab is recorded as an expected penetration. The delivered set has no other hard clash. A test moves a pipe into a beam and the checker has to find it.</p>
+      <p>IfcOpenShell 0.9.0.post1's BREP tree does not implement <code>clash_intersection_many</code>, so that call is not used.</p>
+    </article>
+    <div class="downloads">
+      <label><input type="checkbox" data-node="architecture" checked> Architecture</label>
+      <label><input type="checkbox" data-node="structure" checked> Structure</label>
+      <label><input type="checkbox" data-node="mep" checked> MEP</label>
+    </div>
+    <div class="viewer"><canvas data-viewer data-src="../files/07/LanternCourtHouse-federated.glb"></canvas></div>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module" src="../js/viewer.js"></script>
+    <div class="downloads">
+      <a href="../files/07/LanternCourtHouse-architecture.ifc">Architecture IFC</a>
+      <a href="../files/07/LanternCourtHouse-structure.ifc">Structure IFC</a>
+      <a href="../files/07/LanternCourtHouse-mep.ifc">MEP IFC</a>
+      <a href="../files/07/quantities.csv">Quantities CSV</a>
+      <a href="../files/07/clashes.json">Clash report</a>
+      <a href="../files/07/LanternCourtHouse-federated.glb">Federated GLB</a>
+    </div>
+    <footer>Member sizes are coordination allowances. The MEP is not a full services design.</footer>
+  </div>
+</body>
+</html>
