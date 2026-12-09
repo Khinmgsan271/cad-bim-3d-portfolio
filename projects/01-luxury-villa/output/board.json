@@ -1,0 +1,194 @@
+{
+  "png": "board.png",
+  "pdf": "board.pdf",
+  "size": [
+    3000,
+    2000
+  ],
+  "sources": {
+    "hero": "projects/01-luxury-villa/output/presentation/views/hero.png",
+    "hero_caption": "Exterior \u00b7 Eevee \u00b7 massing GLB",
+    "interiors": [
+      [
+        "projects/01-luxury-villa/output/presentation/views/living.png",
+        "Living, eye 1.6 m \u00b7 massing"
+      ],
+      [
+        "projects/01-luxury-villa/output/presentation/views/stair.png",
+        "Stair hall \u00b7 massing"
+      ],
+      [
+        "projects/01-luxury-villa/output/presentation/views/gallery.png",
+        "Gallery, first floor \u00b7 massing"
+      ]
+    ],
+    "plan_a": "projects/01-luxury-villa/output/presentation/sheets/A-101.png",
+    "plan_b": "projects/01-luxury-villa/output/presentation/sheets/A-102.png",
+    "plan_caption": "Floor plans A-101, A-102 \u00b7 1:100",
+    "elevation": "projects/01-luxury-villa/output/presentation/sheets/A-201.png",
+    "elevation_caption": "Elevations A-201 \u00b7 1:100",
+    "section": "projects/01-luxury-villa/output/presentation/sheets/A-301.png",
+    "section_caption": "Sections A-301 \u00b7 1:100",
+    "site": "projects/01-luxury-villa/output/presentation/sheets/A-100.png",
+    "roof": "projects/01-luxury-villa/output/presentation/sheets/A-103.png",
+    "site_caption": "Site A-100 1:200 \u00b7 Roof A-103 1:100",
+    "iso": "projects/01-luxury-villa/output/presentation/views/isometric.png",
+    "iso_caption": "Isometric \u00b7 one massing mesh",
+    "discipline": "projects/01-luxury-villa/output/presentation/views/court.png",
+    "discipline_caption": "Court, looking west \u00b7 no discipline split",
+    "wall": "projects/01-luxury-villa/output/presentation/sheets/A-501.png",
+    "stair": "projects/01-luxury-villa/output/presentation/sheets/A-502.png",
+    "detail_caption": "Wall section A-501 and stair A-502 (1:20)",
+    "door_caption": "Door schedule, grouped from the model",
+    "door_headers": [
+      "TYPE",
+      "W mm",
+      "H mm",
+      "QTY"
+    ],
+    "door_rows": [
+      [
+        "door",
+        "700",
+        "2100",
+        "4"
+      ],
+      [
+        "door",
+        "800",
+        "2100",
+        "2"
+      ],
+      [
+        "door",
+        "900",
+        "2100",
+        "11"
+      ],
+      [
+        "door",
+        "900",
+        "2400",
+        "1"
+      ],
+      [
+        "door",
+        "1000",
+        "2400",
+        "1"
+      ],
+      [
+        "door",
+        "1200",
+        "2100",
+        "1"
+      ],
+      [
+        "slider",
+        "2400",
+        "2400",
+        "2"
+      ],
+      [
+        "slider",
+        "2800",
+        "2400",
+        "2"
+      ]
+    ],
+    "window_caption": "Window schedule, grouped from the model",
+    "window_headers": [
+      "TYPE",
+      "W mm",
+      "H mm",
+      "QTY"
+    ],
+    "window_rows": [
+      [
+        "window",
+        "800",
+        "700",
+        "1"
+      ],
+      [
+        "window",
+        "900",
+        "600",
+        "1"
+      ],
+      [
+        "window",
+        "1200",
+        "900",
+        "1"
+      ],
+      [
+        "window",
+        "1200",
+        "1000",
+        "1"
+      ],
+      [
+        "window",
+        "1500",
+        "1200",
+        "1"
+      ],
+      [
+        "window",
+        "1800",
+        "1500",
+        "10"
+      ],
+      [
+        "window",
+        "1800",
+        "1600",
+        "1"
+      ],
+      [
+        "window",
+        "1800",
+        "1800",
+        "3"
+      ],
+      [
+        "window",
+        "2000",
+        "1500",
+        "1"
+      ],
+      [
+        "window",
+        "2000",
+        "1800",
+        "1"
+      ],
+      [
+        "window",
+        "2000",
+        "2400",
+        "1"
+      ],
+      [
+        "window",
+        "2100",
+        "1200",
+        "1"
+      ],
+      [
+        "window",
+        "2400",
+        "1800",
+        "1"
+      ]
+    ],
+    "summary": [
+      "14 A3 sheets plus the model DXF, audited with ezdxf.",
+      "Each DXF converted to AutoCAD 2018 DWG (AC1032) and opened back.",
+      "Massing GLB, glTF, OBJ and blend are this box model, not an IFC.",
+      "Glass is a solid box. Door openings are the gaps.",
+      "Structural sizes are a study. Not for construction."
+    ]
+  }
+}

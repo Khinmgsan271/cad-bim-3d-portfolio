@@ -1,0 +1,59 @@
+{
+  "rainfall_mm_h": 110.0,
+  "manning_n": 0.013,
+  "pipes": [
+    {
+      "from": "MH-A",
+      "area_m2": 4000.0,
+      "area_ha": 0.4,
+      "C": 0.7,
+      "Q_local_m3s": 0.0856,
+      "Q_total_m3s": 0.0856,
+      "diameter_mm": 450,
+      "capacity_m3s": 0.2016,
+      "length_m": 80.0,
+      "invert_start_m": 18.0,
+      "invert_end_m": 17.6,
+      "slope": 0.005
+    },
+    {
+      "from": "MH-B",
+      "area_m2": 3150.0,
+      "area_ha": 0.315,
+      "C": 0.55,
+      "Q_local_m3s": 0.0529,
+      "Q_total_m3s": 0.1385,
+      "diameter_mm": 450,
+      "capacity_m3s": 0.2016,
+      "length_m": 70.0,
+      "invert_start_m": 17.6,
+      "invert_end_m": 17.25,
+      "slope": 0.005
+    },
+    {
+      "from": "MH-C",
+      "area_m2": 3300.0,
+      "area_ha": 0.33,
+      "C": 0.6,
+      "Q_local_m3s": 0.0605,
+      "Q_total_m3s": 0.199,
+      "diameter_mm": 450,
+      "capacity_m3s": 0.2016,
+      "length_m": 60.0,
+      "invert_start_m": 17.25,
+      "invert_end_m": 16.95,
+      "slope": 0.005
+    }
+  ],
+  "assumptions": [
+    "Three rectangular catchments. Areas are length times width.",
+    "Rational method Q = C I A / 360, with I in mm/h and A in hectares.",
+    "I = 110 mm/h is assumed. It is not a local intensity-duration curve.",
+    "Pipe slope 0.5% and n = 0.013. The smallest listed diameter whose Manning capacity exceeds the cumulative flow is used.",
+    "Concept study. Educational, not stamped engineering, not for construction."
+  ],
+  "mesh": {
+    "vertices": 48,
+    "triangles": 72
+  }
+}

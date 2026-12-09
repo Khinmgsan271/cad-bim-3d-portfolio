@@ -1,0 +1,50 @@
+{
+  "png": "board.png",
+  "pdf": "board.pdf",
+  "size": [
+    3000,
+    2000
+  ],
+  "sources": {
+    "hero": "projects/07-federated-bim/output/presentation/views/hero.png",
+    "hero_caption": "Exterior \u00b7 Eevee \u00b7 federated GLB",
+    "interiors": [
+      [
+        "projects/07-federated-bim/output/presentation/views/living.png",
+        "Living \u00b7 architecture mesh"
+      ],
+      [
+        "projects/07-federated-bim/output/presentation/views/stair.png",
+        "Stair hall \u00b7 federated model"
+      ],
+      [
+        "projects/07-federated-bim/output/presentation/views/gallery.png",
+        "Gallery \u00b7 federated model"
+      ]
+    ],
+    "plan_a": "projects/01-luxury-villa/output/presentation/sheets/A-101.png",
+    "plan_b": "projects/01-luxury-villa/output/presentation/sheets/A-102.png",
+    "plan_caption": "Floor plans from the shared DXF \u00b7 1:100",
+    "elevation": "projects/01-luxury-villa/output/presentation/sheets/A-201.png",
+    "elevation_caption": "Elevations \u00b7 1:100 \u00b7 shared DXF",
+    "section": "projects/01-luxury-villa/output/presentation/sheets/A-301.png",
+    "section_caption": "Sections \u00b7 1:100 \u00b7 level marks on the sheet",
+    "site": "projects/01-luxury-villa/output/presentation/sheets/A-100.png",
+    "roof": "projects/01-luxury-villa/output/presentation/sheets/A-103.png",
+    "site_caption": "Site 1:200 \u00b7 Roof 1:100 \u00b7 shared DXF",
+    "iso": "projects/07-federated-bim/output/presentation/views/isometric.png",
+    "iso_caption": "Isometric \u00b7 architecture, structure, MEP",
+    "discipline": "projects/07-federated-bim/output/presentation/views/exploded.png",
+    "discipline_caption": "Disciplines offset: walls, structure, MEP",
+    "wall": "projects/01-luxury-villa/output/presentation/sheets/A-501.png",
+    "stair": "projects/01-luxury-villa/output/presentation/sheets/A-502.png",
+    "detail_caption": "Wall 1:20 and stair 1:20 \u00b7 shared DXF",
+    "summary": [
+      "Three IFC4 files. IfcOpenShell validation reports no errors.",
+      "Hard clashes in the delivered model: 0.",
+      "MEP is sanitary pipe, one water main and one duct.",
+      "No electrical model, so none is drawn.",
+      "Member sizes are coordination allowances. Not for construction."
+    ]
+  }
+}

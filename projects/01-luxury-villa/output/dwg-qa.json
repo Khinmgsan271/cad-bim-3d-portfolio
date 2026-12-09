@@ -1,0 +1,247 @@
+{
+  "converter": "ODA File Converter 27.10 (ODAFileConverter)",
+  "output": "AutoCAD 2018 DWG (AC1032)",
+  "verification": "ezdxf odafc.readfile, modelspace entity counts match the DXF, audit errors 0",
+  "not_used": "LibreDWG 0.13.3 encodes only through R2000 and did not round-trip these sheets",
+  "files": [
+    {
+      "dxf": "projects/01-luxury-villa/output/LanternCourtHouse-model.dxf",
+      "dwg": "projects/01-luxury-villa/output/LanternCourtHouse-model.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "TEXT": 232,
+        "LINE": 364,
+        "CIRCLE": 61,
+        "HATCH": 194,
+        "LWPOLYLINE": 277,
+        "ARC": 20,
+        "DIMENSION": 45
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-000.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-000.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 17,
+        "LINE": 6,
+        "TEXT": 85
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-001.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-001.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 2,
+        "LINE": 6,
+        "TEXT": 57,
+        "CIRCLE": 4
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-100.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-100.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 5,
+        "LINE": 6,
+        "TEXT": 23,
+        "HATCH": 1,
+        "DIMENSION": 6
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-101.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-101.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 75,
+        "LINE": 123,
+        "TEXT": 103,
+        "CIRCLE": 21,
+        "HATCH": 63,
+        "ARC": 10,
+        "DIMENSION": 12
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-102.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-102.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 79,
+        "LINE": 129,
+        "TEXT": 103,
+        "CIRCLE": 21,
+        "HATCH": 64,
+        "ARC": 10,
+        "DIMENSION": 11
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-103.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-103.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 5,
+        "LINE": 25,
+        "TEXT": 58,
+        "CIRCLE": 19,
+        "DIMENSION": 2
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-201.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-201.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 29,
+        "LINE": 40,
+        "TEXT": 43,
+        "DIMENSION": 8
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-202.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-202.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 30,
+        "LINE": 36,
+        "TEXT": 43,
+        "DIMENSION": 8
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-301.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-301.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 71,
+        "LINE": 47,
+        "TEXT": 31,
+        "HATCH": 67,
+        "DIMENSION": 4
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-401.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-401.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 76,
+        "LINE": 6,
+        "TEXT": 467
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-501.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-501.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 7,
+        "LINE": 11,
+        "TEXT": 27,
+        "HATCH": 4,
+        "DIMENSION": 6
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-502.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-502.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 9,
+        "LINE": 18,
+        "TEXT": 24,
+        "HATCH": 6,
+        "DIMENSION": 4
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-503.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-503.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 7,
+        "LINE": 10,
+        "TEXT": 24,
+        "HATCH": 3,
+        "DIMENSION": 3
+      },
+      "audit_errors": 0
+    },
+    {
+      "dxf": "projects/01-luxury-villa/output/sheets/A-504.dxf",
+      "dwg": "projects/01-luxury-villa/output/sheets/A-504.dwg",
+      "header": "AC1032",
+      "oda_version_argument": "ACAD2018",
+      "source_version": "AC1024",
+      "roundtrip_version": "AC1032",
+      "entities": {
+        "LWPOLYLINE": 4,
+        "LINE": 7,
+        "TEXT": 22,
+        "HATCH": 2,
+        "DIMENSION": 3
+      },
+      "audit_errors": 0
+    }
+  ]
+}

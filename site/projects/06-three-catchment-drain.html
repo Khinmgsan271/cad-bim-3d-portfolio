@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 Three Catchment Drain — Khin Mg San</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark">06 Three Catchment Drain<small>Rational method</small></div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="section prose">
+      <p class="stamp">Educational · rainfall is assumed</p>
+      <h1>Three rectangles, one pipe run.</h1>
+      <p>Catchments are 80×50 m, 70×45 m and 60×55 m. Runoff coefficients are 0.70, 0.55 and 0.60. Intensity is 110 mm/h, assumed, not a local storm curve. Flow is C·I·A/360. Each pipe falls at 0.5% with Manning n = 0.013, and the script picks the smallest of 300, 450, 600 or 900 mm whose capacity exceeds the cumulative flow. The manhole sketch is a 1200 mm chamber with a 200 mm wall, at 1:20.</p>
+    </article>
+    <figure class="sheet">
+      <img src="../files/06/board.png" alt="Presentation board for the drainage study">
+      <figcaption>Board · <a href="../files/06/board.png">PNG</a> · <a href="../files/06/board.pdf">PDF</a></figcaption>
+    </figure>
+    <div class="viewer"><canvas data-viewer data-src="../files/06/ThreeCatchmentDrain.glb"></canvas></div>
+    <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+    </script>
+    <script type="module" src="../js/viewer.js"></script>
+    <div class="downloads">
+      <a href="../files/06/ThreeCatchmentDrain-files.zip">All files (zip)</a>
+      <a href="../files/06/ThreeCatchmentDrain.glb">GLB</a>
+      <a href="../files/06/sheets/D-601.dwg">Hydraulic sheet DWG</a>
+      <a href="../files/06/summary.json">The flows</a>
+    </div>
+  </div>
+</body>
+</html>

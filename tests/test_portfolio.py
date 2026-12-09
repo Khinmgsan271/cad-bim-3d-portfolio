@@ -4,7 +4,7 @@ from pathlib import Path
 
 from cadplatform.pdf2dxf import Segment, build_demo, cleanup
 from cadplatform.study_house import validate_model
-from scripts.validate_outputs import validate_tree
+from scripts.validate_outputs import require_packages, validate_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +43,7 @@ def test_pdf_round_trip(tmp_path):
 def test_published_files_validate():
     facts = validate_tree(ROOT)
     assert facts["problems"] == [], facts["problems"]
+    assert require_packages(ROOT) == []
     assert len(facts["sheets"]) == 14
     assert facts.get("massing_vertices", 0) > 500
     assert facts["gfa"] > 250

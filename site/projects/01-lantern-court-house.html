@@ -23,8 +23,12 @@
       <p>Lantern Court House is an original study for a hot-humid climate. It has a ground-floor courtyard, a double-height living room, and a first-floor gallery so the upper rooms still connect around the open court. There is no client and no surveyed site.</p>
       <h2>Process</h2>
       <p>Walls, openings, stairs and room areas live in one Python model. The same numbers draw the true-scale DXF and every A3 sheet: plans at 1:100, elevations and sections at 1:100, a conceptual site plan at 1:200, schedules, a window and parapet sheet, a stair detail, a door jamb, and a conceptual footing. ezdxf audits each file before it is plotted to PDF and SVG. Room areas are to the wall faces. Columns are not deducted. Beam and column sizes on the drawings are coordination allowances, not a structural design. The roof slab is level; the 1:100 falls are noted as screed.</p>
-      <p>The viewer is the same walls and slabs, extruded. It is a massing model, not a photograph and not an IFC.</p>
+      <p>The viewer is the same walls and slabs, extruded. It is a massing model, not a photograph and not an IFC. The board’s interior frames are cameras inside that massing. Glass is a solid box in the file, so the windows read as panels.</p>
     </article>
+    <figure class="sheet">
+      <img src="../files/01/board.png" alt="Presentation board for Lantern Court House">
+      <figcaption>Board · <a href="../files/01/board.png">PNG</a> · <a href="../files/01/board.pdf">PDF</a></figcaption>
+    </figure>
     <div class="viewer"><canvas data-viewer data-src="../files/01/LanternCourtHouse-massing.glb"></canvas></div>
     <script type="importmap">
     {
@@ -36,8 +40,14 @@
     </script>
     <script type="module" src="../js/viewer.js"></script>
     <div class="downloads">
+      <a href="../files/01/LanternCourtHouse-files.zip">All files (zip)</a>
       <a href="../files/01/LanternCourtHouse-model.dxf">Model DXF</a>
+      <a href="../files/01/LanternCourtHouse-model.dwg">Model DWG</a>
+      <a href="../files/01/sheets/A-101.dwg">A-101 DWG</a>
       <a href="../files/01/LanternCourtHouse-massing.glb">Massing GLB</a>
+      <a href="../files/01/LanternCourtHouse-massing.gltf">glTF</a>
+      <a href="../files/01/LanternCourtHouse-massing.obj">OBJ</a>
+      <a href="../files/01/LanternCourtHouse-massing.blend">Blender</a>
       <a href="../files/01/summary.json">Areas JSON</a>
       <a href="../files/01/sheets/A-101.pdf">Ground floor PDF</a>
       <a href="../files/01/sheets/A-502.pdf">Stair detail PDF</a>

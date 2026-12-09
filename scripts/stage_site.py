@@ -25,17 +25,37 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "01-luxury-villa" / "output",
         SITE / "01",
-        {".dxf", ".pdf", ".svg", ".png", ".json", ".glb"},
+        {".dxf", ".dwg", ".pdf", ".svg", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "02-commercial-tower" / "output",
+        SITE / "02",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "03-seismic-house" / "output",
+        SITE / "03",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
     )
     copy_tree(
         ROOT / "projects" / "04-pdf-to-dxf" / "demo",
         SITE / "04",
-        {".dxf", ".pdf", ".json"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "05-highway" / "output",
+        SITE / "05",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "06-drainage" / "output",
+        SITE / "06",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
     )
     copy_tree(
         ROOT / "projects" / "07-federated-bim" / "output",
         SITE / "07",
-        {".ifc", ".glb", ".csv", ".json", ".png", ".mp4"},
+        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4"},
     )
     copy_tree(
         ROOT / "projects" / "09-smartphone" / "output",

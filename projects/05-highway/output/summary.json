@@ -1,0 +1,81 @@
+{
+  "length_m": 600.0,
+  "formation_m": 10.0,
+  "lanes": "2 x 3.5 m, shoulders 2 x 1.5 m",
+  "grades": "+1.2% to station 280 m, then -0.6%",
+  "curve_radius_m": 300.0,
+  "curve_delta_deg": 30.0,
+  "curve_length_m": 157.08,
+  "cut_m3": 4926.6,
+  "fill_m3": 12816.2,
+  "net_m3": 7889.6,
+  "sections": [
+    {
+      "station_m": 0.0,
+      "design_m": 42.0,
+      "ground_m": 42.0,
+      "depth_m": 0.0,
+      "area_m2": 0.0,
+      "kind": "fill"
+    },
+    {
+      "station_m": 100.0,
+      "design_m": 43.2,
+      "ground_m": 44.775,
+      "depth_m": -1.575,
+      "area_m2": 18.227,
+      "kind": "cut"
+    },
+    {
+      "station_m": 200.0,
+      "design_m": 44.4,
+      "ground_m": 43.302,
+      "depth_m": 1.098,
+      "area_m2": 12.794,
+      "kind": "fill"
+    },
+    {
+      "station_m": 300.0,
+      "design_m": 45.24,
+      "ground_m": 40.624,
+      "depth_m": 4.616,
+      "area_m2": 78.118,
+      "kind": "fill"
+    },
+    {
+      "station_m": 400.0,
+      "design_m": 44.64,
+      "ground_m": 41.853,
+      "depth_m": 2.787,
+      "area_m2": 39.517,
+      "kind": "fill"
+    },
+    {
+      "station_m": 500.0,
+      "design_m": 44.04,
+      "ground_m": 45.394,
+      "depth_m": -1.354,
+      "area_m2": 15.374,
+      "kind": "cut"
+    },
+    {
+      "station_m": 600.0,
+      "design_m": 43.44,
+      "ground_m": 45.684,
+      "depth_m": -2.244,
+      "area_m2": 27.471,
+      "kind": "cut"
+    }
+  ],
+  "assumptions": [
+    "600 m concept alignment, not a surveyed corridor.",
+    "Existing ground is the sine function in highway_ground, not a terrain survey.",
+    "End-area volumes. Cut slope 1:1, fill slope 1:1.5.",
+    "Curve length is radius times the 30 degree delta.",
+    "Concept study. Educational, not stamped engineering, not for construction."
+  ],
+  "mesh": {
+    "vertices": 62,
+    "triangles": 60
+  }
+}
