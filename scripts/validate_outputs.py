@@ -105,6 +105,34 @@ def validate_tree(root: Path) -> dict:
     if summary["doors"] < 20 or summary["windows"] < 20:
         problems.append("schedule counts look incomplete")
     facts["gfa"] = summary["gfa_enclosed_m2"]
+    bim = root / "projects" / "07-federated-bim" / "output"
+    if bim.exists():
+        import ifcopenshell
+
+        for name in ("architecture", "structure", "mep"):
+            ifc = bim / f"LanternCourtHouse-{name}.ifc"
+            if not ifc.exists() or not ifc.read_text(encoding="utf-8", errors="ignore").startswith("ISO-10303-21"):
+                problems.append(f"{name} IFC missing")
+                continue
+            opened = ifcopenshell.open(str(ifc))
+            if len(opened.by_type("IfcBuildingStorey")) < 4:
+                problems.append(f"{name} IFC has no storeys")
+        report_path = bim / "report.json"
+        if report_path.exists():
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            facts["hard_clashes"] = report.get("hard_clashes")
+            if report.get("hard_clashes") != 0:
+                problems.append("federated model has unexpected hard clashes")
+            for name, info in report.get("geometry", {}).items():
+                if info.get("failed"):
+                    problems.append(f"{name} geometry failed to reload")
+        else:
+            problems.append("BIM report missing")
+        glb = bim / "LanternCourtHouse-federated.glb"
+        if not glb.exists() or glb.read_bytes()[:4] != b"glTF":
+            problems.append("federated GLB missing")
+        if not (bim / "quantities.csv").exists():
+            problems.append("quantity CSV missing")
     facts["problems"] = problems
     return facts
 
@@ -129,6 +157,8 @@ def main() -> int:
             problems.append("pdf2dxf accuracy differs between trees")
         if facts.get("massing_vertices") != other.get("massing_vertices"):
             problems.append("massing vertex counts differ")
+        if facts.get("hard_clashes") != other.get("hard_clashes"):
+            problems.append("hard clash counts differ")
     if problems:
         print("VALIDATION FAILED")
         for item in problems:

@@ -32,6 +32,11 @@ def main() -> None:
         SITE / "04",
         {".dxf", ".pdf", ".json"},
     )
+    copy_tree(
+        ROOT / "projects" / "07-federated-bim" / "output",
+        SITE / "07",
+        {".ifc", ".glb", ".csv", ".json", ".png", ".mp4"},
+    )
     print("staged", SITE)
 
 

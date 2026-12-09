@@ -1,0 +1,36 @@
+{
+  "files": {
+    "architecture": "LanternCourtHouse-architecture.ifc",
+    "structure": "LanternCourtHouse-structure.ifc",
+    "mep": "LanternCourtHouse-mep.ifc"
+  },
+  "geometry": {
+    "architecture": {
+      "solids": 158,
+      "failed": []
+    },
+    "structure": {
+      "solids": 151,
+      "failed": []
+    },
+    "mep": {
+      "solids": 10,
+      "failed": []
+    }
+  },
+  "validation_errors": {
+    "architecture": [],
+    "structure": [],
+    "mep": []
+  },
+  "glb_vertices": {
+    "architecture": 4720,
+    "structure": 1208,
+    "mep": 476
+  },
+  "hard_clashes": 0,
+  "clash_classes": {
+    "expected-penetration": 4,
+    "service-penetration": 4
+  }
+}

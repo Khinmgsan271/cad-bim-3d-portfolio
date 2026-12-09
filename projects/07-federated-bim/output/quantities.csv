@@ -1,0 +1,12 @@
+item,value,unit,note
+enclosed_gfa,307.85,m2,"to wall faces, from the shared model"
+wall_net_area,458.79,m2,openings deducted
+footings_m3,9.216,m3,"preliminary, not engineered"
+columns_m3,10.296,m3,"preliminary, not engineered"
+beams_m3,32.025,m3,"preliminary, not engineered"
+slabs_m3,79.263,m3,"preliminary, not engineered"
+stair_treads_m3,0.815,m3,"preliminary, not engineered"
+structural_total_m3,131.615,m3,"preliminary, not engineered"
+pipe_length,35.95,m,centreline
+duct_length,3.0,m,centreline
+hard_clashes,0,count,axis-aligned solid intersection
