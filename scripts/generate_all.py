@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from cadplatform.bim import generate as generate_bim
 from cadplatform.cvdoc import write_cv
 from cadplatform.pdf2dxf import build_demo
+from cadplatform.phone import write_outputs
 from cadplatform.villa import generate
 
 
@@ -27,6 +28,7 @@ def main() -> int:
     generate(root / "projects" / "01-luxury-villa" / "output", png=png)
     build_demo(root / "projects" / "04-pdf-to-dxf" / "demo")
     generate_bim(root / "projects" / "07-federated-bim" / "output")
+    write_outputs(root / "projects" / "09-smartphone" / "output")
     write_cv(root / "site" / "cv" / "Khin-Mg-San-CV.pdf")
     print("generated under", root)
     return 0

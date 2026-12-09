@@ -37,6 +37,11 @@ def main() -> None:
         SITE / "07",
         {".ifc", ".glb", ".csv", ".json", ".png", ".mp4"},
     )
+    copy_tree(
+        ROOT / "projects" / "09-smartphone" / "output",
+        SITE / "09",
+        {".step", ".stl", ".glb", ".svg", ".png", ".mp4", ".json"},
+    )
     print("staged", SITE)
 
 
