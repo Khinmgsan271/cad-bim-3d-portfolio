@@ -34,6 +34,25 @@ def test_layer_and_titleblock_checks(tmp_path):
     assert "gfa_enclosed_m2" in csv_path.read_text(encoding="utf-8")
 
 
+def test_plot_fix_and_ifc_tools(tmp_path):
+    from cadplatform.cli import fix_layers, ifc_quantities, main
+
+    doc = ezdxf.new()
+    doc.modelspace().add_line((0, 0), (5, 0))
+    dxf = tmp_path / "one.dxf"
+    doc.saveas(dxf)
+    assert main(["plot", str(tmp_path), str(tmp_path / "pdf")]) == 0
+    assert (tmp_path / "pdf" / "one.pdf").read_bytes()[:5] == b"%PDF-"
+    fixed = tmp_path / "fixed.dxf"
+    report = fix_layers(str(dxf), str(fixed))
+    assert "A-WALL" in report["added"]
+    reopened = ezdxf.readfile(fixed)
+    assert "A-WALL" in reopened.layers
+    counts = ifc_quantities("projects/07-federated-bim/output/LanternCourtHouse-architecture.ifc")
+    assert counts["products"] > 0
+    assert counts["by_type"]
+
+
 def test_pad_cut_and_fill_are_positive():
     facts = pad_takeoff()
     assert facts["cut_m3"] > 0
