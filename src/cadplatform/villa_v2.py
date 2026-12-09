@@ -28,8 +28,11 @@ ROOMS_GF = (
     ("GUEST WING", 16200.0, 3200.0, 22800.0, 11800.0),
 )
 ROOMS_FF = (
-    ("BEDROOM", 0.0, -2000.0, 7200.0, 4800.0),
-    ("GALLERY", 7400.0, -2000.0, 10800.0, 7600.0),
+    ("BED 1", 200.0, 200.0, 5200.0, 4400.0),
+    ("BED 2", 5600.0, 200.0, 10800.0, 4400.0),
+    ("BATH", 200.0, 4800.0, 3800.0, 7600.0),
+    ("HALL", 4000.0, 4800.0, 10800.0, 7600.0),
+    ("BALCONY", 200.0, -2000.0, 10800.0, 0.0),
 )
 
 # mark, kind, width_m, height_m, where, swing note
@@ -39,10 +42,12 @@ OPENINGS = (
     ("D3", "door", 0.90, 2.10, "Living to study", "Into study"),
     ("D4", "door", 0.90, 2.10, "Hall to dining", "Into hall"),
     ("D5", "door", 0.90, 2.10, "Main to guest wing", "Into wing"),
-    ("D6", "door", 0.80, 2.10, "Bedroom", "Into bedroom"),
+    ("D6", "door", 0.80, 2.10, "Bed 1", "Into bed 1"),
+    ("D7", "door", 0.80, 2.10, "Bed 2", "Into bed 2"),
     ("W1", "window", 5.00, 2.60, "Living south, mullions", "Sill 0.20"),
     ("W2", "window", 5.00, 2.40, "Dining south, mullions", "Sill 0.40"),
-    ("W3", "window", 6.00, 2.20, "Bedroom south, mullions", "Sill 0.40"),
+    ("W3", "window", 3.60, 2.20, "Bed 1 south, mullions", "Sill 0.40"),
+    ("W6", "window", 4.00, 2.20, "Bed 2 south, mullions", "Sill 0.40"),
     ("W4", "window", 4.00, 2.20, "Stair hall east", "Sill 0.20"),
     ("W5", "window", 3.60, 1.80, "Guest wing east", "Sill 0.60"),
 )
@@ -156,23 +161,32 @@ def _plan_ff(path: Path) -> None:
     draw_titleblock(
         msp, "V-102", "First floor", "1:100",
         project="VILLA V2", study_id="VV-02",
-        subtitle="Stepped upper floor. Dashed line is the ground plate. Not for construction.",
+        subtitle="Two bedrooms, bath, hall and a south balcony. Not for construction.",
     )
     pen = Pen(msp, (40, 70), 100)
     x0, y0, x1, y1 = UPPER
     pen.rect(MAIN[0], MAIN[1], MAIN[2], MAIN[3], "A-WALL", 18)
     for box in (
-        (x0, y0, x1, y0 + WALL),
+        (x0, y0, 800, y0 + WALL),
+        (4800, y0, 5600, y0 + WALL),
+        (10000, y0, x1, y0 + WALL),
         (x0, y1 - WALL, x1, y1),
         (x0, y0, x0 + WALL, y1),
         (x1 - WALL, y0, x1, y1),
-        (7000, y0, 7400, 2500),
-        (7000, 3600, 7400, y1),
+        (5200, 200, 5400, 2800),
+        (5200, 3600, 5400, 4400),
+        (200, 4400, 2200, 4600),
+        (3000, 4400, 5200, 4600),
+        (200, 4600, 400, 7600),
+        (3600, 4800, 3800, 7600),
     ):
         _poche(pen, *box)
-    pen.line(400, y0 + 100, 6800, y0 + 100, "A-GLAZ", 25)
-    pen.line(7200, 2000, 8000, 2000, "A-DOOR", 25)
-    pen.arc(7200, 2000, 800, 0, 90, "A-DOOR", 18)
+    pen.line(800, y0 + 100, 4800, y0 + 100, "A-GLAZ", 25)
+    pen.line(5600, y0 + 100, 10000, y0 + 100, "A-GLAZ", 25)
+    pen.line(2200, 4400, 2200, 5200, "A-DOOR", 25)
+    pen.arc(2200, 4400, 800, 0, 90, "A-DOOR", 18)
+    pen.line(5400, 2800, 6200, 2800, "A-DOOR", 25)
+    pen.arc(5400, 2800, 800, 0, 90, "A-DOOR", 18)
     for name, *box in ROOMS_FF:
         _room_label(pen, name, box)
     pen.text("cantilever 2.2 m", (x0 + x1) / 2, y0 - 500, h=220, align="mc")
