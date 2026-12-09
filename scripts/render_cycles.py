@@ -31,7 +31,7 @@ def _image_tex(node_tree, path, scale):
     return tex
 
 
-def _pbr(name, color, roughness, metallic, image=None, transmission=0.0, tex_scale=0.6):
+def _pbr(name, color, roughness, metallic, image=None, transmission=0.0, tex_scale=0.6, emission=0.0):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
@@ -41,6 +41,9 @@ def _pbr(name, color, roughness, metallic, image=None, transmission=0.0, tex_sca
         bsdf.inputs["Transmission Weight"].default_value = transmission
         bsdf.inputs["IOR"].default_value = 1.45
         mat.use_screen_refraction = True
+    if emission and "Emission Strength" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (1.0, 0.82, 0.55, 1)
+        bsdf.inputs["Emission Strength"].default_value = emission
     if image and Path(image).exists():
         tex = _image_tex(mat.node_tree, image, tex_scale)
         mat.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
@@ -62,6 +65,9 @@ def apply_library(textures):
         "paving": _pbr("paving", (0.55, 0.53, 0.48), 0.8, 0.0, textures.get("concrete")),
         "furniture": _pbr("furniture", (0.55, 0.38, 0.22), 0.45, 0.0, textures.get("timber")),
         "upholstery": _pbr("upholstery", (0.62, 0.38, 0.26), 0.75, 0.0),
+        "rug": _pbr("rug", (0.42, 0.24, 0.16), 0.85, 0.0),
+        "lamp": _pbr("lamp", (0.95, 0.88, 0.7), 0.25, 0.0, emission=8.0),
+        "shade": _pbr("shade", (0.85, 0.78, 0.62), 0.55, 0.0, emission=1.5),
         "floor": _pbr("floor", (0.62, 0.45, 0.28), 0.4, 0.0, textures.get("timber")),
         "tile": _pbr("tile", (0.82, 0.8, 0.76), 0.35, 0.0),
         "drive": _pbr("drive", (0.45, 0.44, 0.42), 0.7, 0.0, textures.get("concrete")),
@@ -175,7 +181,26 @@ def main():
         plant_landscape(spec["landscape"])
     if spec.get("interior_lights"):
         interior_lights()
-    apply_library(spec.get("textures") or {})
+    for light in spec.get("lights") or []:
+        data = bpy.data.lights.new(light["name"], "AREA")
+        data.energy = float(light.get("energy", 40))
+        data.size = float(light.get("size", 0.8))
+        data.color = (1.0, 0.82, 0.62)
+        obj = bpy.data.objects.new(light["name"], data)
+        scene.collection.objects.link(obj)
+        obj.location = Vector(light["loc"])
+        obj.rotation_euler = tuple(light.get("rot") or (0, 0, 0))
+    if not spec.get("landscape"):
+        bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, -0.01))
+        ground = bpy.context.object
+        ground.name = "paving"
+    if not spec.get("keep_materials"):
+        apply_library(spec.get("textures") or {})
+    elif bpy.data.objects.get("paving") is not None:
+        mat = _pbr("paving", (0.45, 0.44, 0.42), 0.8, 0.0, (spec.get("textures") or {}).get("concrete"))
+        ground = bpy.data.objects["paving"]
+        ground.data.materials.clear()
+        ground.data.materials.append(mat)
     if spec.get("override"):
         mat = bpy.data.materials.get(spec["override"]) or _pbr(spec["override"], (0.6, 0.45, 0.3), 0.45, 0.0, (spec.get("textures") or {}).get("timber"))
         for obj in meshes():

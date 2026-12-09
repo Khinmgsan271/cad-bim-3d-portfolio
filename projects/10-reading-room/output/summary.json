@@ -3,7 +3,18 @@
   "depth_m": 4.2,
   "height_m": 2.8,
   "area_m2": 22.68,
+  "sheets": [
+    "R-101",
+    "R-201",
+    "R-301"
+  ],
+  "furniture": [
+    "sofa 2.10 x 0.90 x 0.78 m",
+    "table 1.40 x 1.00 x 0.45 m",
+    "shelf 1.50 x 0.40 x 1.80 m"
+  ],
   "assumptions": [
-    "Concept study. Educational, not stamped engineering, not for construction."
+    "Concept study. Educational, not stamped engineering, not for construction.",
+    "Walls are 200 mm boxes. The window is a hole in the south wall."
   ]
 }

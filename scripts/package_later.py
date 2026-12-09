@@ -42,29 +42,37 @@ def view(path, eye, target, lens=35, size=(1000, 700), exposure=0.2):
 
 
 def main() -> None:
-    dxfs = list((ROOT / "projects" / "08-pad-takeoff" / "output" / "sheets").glob("*.dxf"))
-    dxfs += list((ROOT / "projects" / "10-reading-room" / "output" / "sheets").glob("*.dxf"))
+    dxfs = []
+    for folder in ("10-reading-room", "11-desk-lamp", "12-stool", "13-crate", "14-barrel"):
+        dxfs += list((ROOT / "projects" / folder / "output" / "sheets").glob("*.dxf"))
     if dxfs:
         convert_dwg(dxfs)
 
+    room_lights = [
+        {"name": "ceil", "loc": [2.7, 2.1, 2.55], "rot": [0, 0, 0], "energy": 90, "size": 1.1},
+        {"name": "win", "loc": [2.5, 0.35, 1.55], "rot": [-1.5708, 0, 0], "energy": 70, "size": 1.5},
+    ]
     jobs = [
-        {"glb": str(ROOT / "projects/08-pad-takeoff/output/PadTakeoff.glb"), "samples": 32, "hdri": HDRI, "textures": TEX,
-         "views": [view(ROOT / "projects/08-pad-takeoff/output/presentation/hero.png", [4, -8, 6], [12, 8, 0.4], 28)]},
-        {"glb": str(ROOT / "projects/10-reading-room/output/ReadingRoom.glb"), "samples": 48, "hdri": HDRI, "textures": TEX, "interior_lights": True,
-         "views": [view(ROOT / "projects/10-reading-room/output/presentation/hero.png", [2.6, 1.4, 1.55], [1.6, 3.0, 0.7], 28, exposure=0.8)]},
-        {"glb": str(ROOT / "projects/11-desk-lamp/output/DeskLamp.glb"), "samples": 48, "hdri": HDRI, "textures": TEX, "override": "furniture",
-         "views": [view(ROOT / "projects/11-desk-lamp/output/presentation/hero.png", [0.35, -0.4, 0.28], [0.04, 0, 0.12], 50, exposure=0.4)]},
-        {"glb": str(ROOT / "projects/12-stool/output/FourLegStool.glb"), "samples": 32, "hdri": HDRI, "textures": TEX, "override": "furniture",
-         "views": [view(ROOT / "projects/12-stool/output/presentation/hero.png", [0.9, -0.9, 0.55], [0, 0, 0.15], 40)]},
-        {"glb": str(ROOT / "projects/13-crate/output/Crate.glb"), "samples": 32, "hdri": HDRI, "textures": TEX,
-         "views": [view(ROOT / "projects/13-crate/output/presentation/hero.png", [1.4, -1.3, 0.8], [0, 0, 0.25], 40)]},
-        {"glb": str(ROOT / "projects/14-barrel/output/Barrel-lod0.glb"), "samples": 32, "hdri": HDRI, "textures": TEX, "override": "frame",
-         "views": [view(ROOT / "projects/14-barrel/output/presentation/hero.png", [1.1, -1.1, 0.6], [0, 0, 0.3], 40)]},
+        {"glb": str(ROOT / "projects/10-reading-room/output/ReadingRoom.glb"), "samples": 48, "hdri": HDRI, "textures": TEX, "lights": room_lights,
+         "views": [
+             view(ROOT / "projects/10-reading-room/output/presentation/hero.png", [0.7, 0.7, 1.6], [3.6, 3.0, 1.1], 24, exposure=0.55),
+             view(ROOT / "projects/10-reading-room/output/presentation/window.png", [3.4, 2.4, 1.5], [2.5, 0.4, 1.4], 32, exposure=0.55),
+         ]},
+        {"glb": str(ROOT / "projects/11-desk-lamp/output/DeskLamp.glb"), "samples": 48, "hdri": HDRI, "textures": TEX,
+         "views": [
+             view(ROOT / "projects/11-desk-lamp/output/presentation/hero.png", [0.42, -0.38, 0.22], [0.06, 0, 0.12], 50, exposure=0.35),
+             view(ROOT / "projects/11-desk-lamp/output/presentation/shade.png", [0.28, -0.22, 0.2], [0.12, 0, 0.19], 55, exposure=0.2),
+         ]},
+        {"glb": str(ROOT / "projects/12-stool/output/FourLegStool.glb"), "samples": 32, "hdri": HDRI, "textures": TEX,
+         "views": [view(ROOT / "projects/12-stool/output/presentation/hero.png", [0.9, -0.9, 0.55], [0, 0, 0.2], 40)]},
+        {"glb": str(ROOT / "projects/13-crate/output/Crate.glb"), "samples": 32, "hdri": HDRI, "textures": TEX, "keep_materials": True,
+         "views": [view(ROOT / "projects/13-crate/output/presentation/hero.png", [1.6, -1.4, 0.9], [0.3, 0.2, 0.25], 40)]},
+        {"glb": str(ROOT / "projects/14-barrel/output/Barrel-lod0.glb"), "samples": 32, "hdri": HDRI, "textures": TEX,
+         "views": [view(ROOT / "projects/14-barrel/output/presentation/hero.png", [1.2, -1.2, 0.7], [0, 0, 0.32], 40)]},
     ]
     for spec in jobs:
         render(spec)
 
-    pad = json.loads((ROOT / "projects/08-pad-takeoff/output/summary.json").read_text())
     room = json.loads((ROOT / "projects/10-reading-room/output/summary.json").read_text())
     lamp = json.loads((ROOT / "projects/11-desk-lamp/output/summary.json").read_text())
     stool = json.loads((ROOT / "projects/12-stool/output/summary.json").read_text())
@@ -74,37 +82,38 @@ def main() -> None:
     def meta(number, name, facts):
         return {"number": number, "name": name, "facts": facts, "note": NOTE}
 
-    compose_grid(meta("08", "Pad Takeoff", [("Type", "Quantity takeoff"), ("Pad", "12 m by 10 m at 0.55 m"), ("Cut", f"{pad['cut_m3']} m³"), ("Fill", f"{pad['fill_m3']} m³"), ("Tools", "Python, ezdxf, Blender"), ("Deliverables", "DXF, DWG, GLB")]),
-        [[{"caption": "Existing and proposed surfaces · Cycles", "image": str(ROOT / "projects/08-pad-takeoff/output/presentation/hero.png")},
-          {"caption": "Plan Q-101", "image": str(ROOT / "projects/08-pad-takeoff/output/sheets/Q-101.png")}],
-         [{"caption": "Computed volumes", "headers": ["ITEM", "VALUE"], "rows": [["Cells", str(pad["cells"])], ["Cut", f"{pad['cut_m3']} m³"], ["Fill", f"{pad['fill_m3']} m³"], ["Net fill", f"{pad['net_m3']} m³"]]},
-          {"caption": "Assumptions", "lines": pad["assumptions"]}]],
-        ROOT / "projects/08-pad-takeoff/output/board.png", ROOT / "projects/08-pad-takeoff/output/board.pdf")
-
-    compose_grid(meta("10", "Reading Room", [("Type", "One-room interior"), ("Size", "5.40 × 4.20 × 2.80 m"), ("Area", f"{room['area_m2']} m²"), ("Tools", "Python, ezdxf, Blender"), ("Deliverables", "DXF, DWG, GLB")]),
+    compose_grid(meta("10", "Reading Room", [("Type", "Interior study"), ("Size", "5.40 × 4.20 × 2.80 m"), ("Area", f"{room['area_m2']} m²"), ("Sheets", "R-101 plan, R-201 elevation, R-301 section"), ("Tools", "Python, ezdxf, Blender"), ("Deliverables", "DXF, DWG, GLB")]),
         [[{"caption": "Interior · Cycles", "image": str(ROOT / "projects/10-reading-room/output/presentation/hero.png")},
-          {"caption": "Plan R-101 (1:50)", "image": str(ROOT / "projects/10-reading-room/output/sheets/R-101.png")}],
-         [{"caption": "What is in the model", "lines": ["One window, 1.80 m wide.", "Sofa 2.00 × 0.85 m.", "Table 1.40 × 0.80 m.", "Timber floor, plaster walls.", NOTE]}]],
+          {"caption": "Window wall · Cycles", "image": str(ROOT / "projects/10-reading-room/output/presentation/window.png")}],
+         [{"caption": "Plan R-101, 1:50", "image": str(ROOT / "projects/10-reading-room/output/sheets/R-101.png")},
+          {"caption": "South elevation R-201", "image": str(ROOT / "projects/10-reading-room/output/sheets/R-201.png")},
+          {"caption": "Section R-301", "image": str(ROOT / "projects/10-reading-room/output/sheets/R-301.png")}],
+         [{"caption": "Furniture, same sizes as the mesh", "lines": room["furniture"] + room["assumptions"]}]],
         ROOT / "projects/10-reading-room/output/board.png", ROOT / "projects/10-reading-room/output/board.pdf")
 
-    compose_grid(meta("11", "Desk Lamp", [("Type", "Parametric solid"), ("Volume", f"{lamp['volume_mm3']} mm³"), ("Triangles", str(lamp["triangles"])), ("Tools", "CadQuery, Blender"), ("Deliverables", "STEP, STL, GLB")]),
-        [[{"caption": "Cycles still of the solid", "image": str(ROOT / "projects/11-desk-lamp/output/presentation/hero.png")},
+    compose_grid(meta("11", "Desk Lamp", [("Type", "Three-solid assembly"), ("Solids", str(lamp["step_solids"])), ("Volume", f"{lamp['volume_mm3']} mm³"), ("Overall", f"{lamp['overall_mm']} mm"), ("Tools", "CadQuery, Blender"), ("Deliverables", "STEP, STL, GLB, sheet")]),
+        [[{"caption": "Assembled · Cycles", "image": str(ROOT / "projects/11-desk-lamp/output/presentation/hero.png")},
+          {"caption": "Shade · Cycles", "image": str(ROOT / "projects/11-desk-lamp/output/presentation/shade.png")}],
+         [{"caption": "Elevation L-101, 1:2", "image": str(ROOT / "projects/11-desk-lamp/output/sheets/L-101.png")},
           {"caption": "Parts", "lines": lamp["parts"] + lamp["assumptions"]}]],
         ROOT / "projects/11-desk-lamp/output/board.png", ROOT / "projects/11-desk-lamp/output/board.pdf")
 
-    compose_grid(meta("12", "Four-leg stool", [("Type", "Parametric solid"), ("Seat", "360 mm square"), ("Height", f"{stool['height_mm']} mm"), ("Volume", f"{stool['volume_mm3']} mm³"), ("Tools", "CadQuery, Blender"), ("Deliverables", "STEP, STL, GLB")]),
+    compose_grid(meta("12", "Four-leg stool", [("Type", "One solid, drawn"), ("Seat", "360 mm square"), ("Height", f"{stool['height_mm']} mm"), ("Volume", f"{stool['volume_mm3']} mm³"), ("Tools", "CadQuery, Blender"), ("Deliverables", "STEP, STL, GLB, sheet")]),
         [[{"caption": "Cycles still of the solid", "image": str(ROOT / "projects/12-stool/output/presentation/hero.png")},
-          {"caption": "Note", "lines": [f"{stool['triangles']} triangles in the GLB.", NOTE]}]],
+          {"caption": "Plan and elevation S-101, 1:5", "image": str(ROOT / "projects/12-stool/output/sheets/S-101.png")}],
+         [{"caption": "What the solid includes", "lines": ["Seat, four Ø 32 mm legs, four stretchers at 180 mm.", NOTE]}]],
         ROOT / "projects/12-stool/output/board.png", ROOT / "projects/12-stool/output/board.pdf")
 
-    compose_grid(meta("13", "Crate", [("Type", "Game prop"), ("Size", "1.00 × 0.70 × 0.55 m"), ("UV", crate["uv"]), ("Tools", "trimesh, Blender"), ("Deliverables", "GLB")]),
-        [[{"caption": "Cycles still", "image": str(ROOT / "projects/13-crate/output/presentation/hero.png")},
-          {"caption": "Mesh", "lines": ["Box UV, one triangle per face.", "Texture is a flat authored plank colour, not a photo.", NOTE]}]],
+    compose_grid(meta("13", "Crate", [("Type", "Game prop, two LODs"), ("Size", "1.00 × 0.70 × 0.55 m"), ("LOD0 faces", str(crate["lod_faces"]["Crate"])), ("LOD1 faces", str(crate["lod_faces"]["Crate-lod1"])), ("Tools", "trimesh, Blender"), ("Deliverables", "GLB, sheet")]),
+        [[{"caption": "LOD0 · Cycles, authored plank texture", "image": str(ROOT / "projects/13-crate/output/presentation/hero.png")},
+          {"caption": "Sheet C-101", "image": str(ROOT / "projects/13-crate/output/sheets/C-101.png")}],
+         [{"caption": "Mesh", "lines": [crate["uv"], "LOD1 is one box of the same outer size.", NOTE]}]],
         ROOT / "projects/13-crate/output/board.png", ROOT / "projects/13-crate/output/board.pdf")
 
-    compose_grid(meta("14", "Barrel LODs", [("Type", "Two levels of detail"), ("LOD0 faces", str(barrel["lod_faces"]["Barrel-lod0"])), ("LOD1 faces", str(barrel["lod_faces"]["Barrel-lod1"])), ("Size", "Ø 0.56 m, 0.72 m tall"), ("Tools", "trimesh, Blender"), ("Deliverables", "GLB")]),
+    compose_grid(meta("14", "Barrel", [("Type", "Staves and hoops"), ("LOD0 faces", str(barrel["lod_faces"]["Barrel-lod0"])), ("LOD1 faces", str(barrel["lod_faces"]["Barrel-lod1"])), ("Staves", str(barrel["staves_lod0"])), ("Hoops", str(barrel["hoops"])), ("Tools", "trimesh, Blender"), ("Deliverables", "GLB, sheet")]),
         [[{"caption": "LOD0 · Cycles", "image": str(ROOT / "projects/14-barrel/output/presentation/hero.png")},
-          {"caption": "The two files", "lines": ["Same radius and height.", "LOD0 has 16 sections.", "LOD1 has 6 sections.", NOTE]}]],
+          {"caption": "Sheet B-101", "image": str(ROOT / "projects/14-barrel/output/sheets/B-101.png")}],
+         [{"caption": "The two files", "lines": ["LOD0: 12 staves and 3 hoops.", "LOD1: 6 staves, no hoops. Same radius and height.", NOTE]}]],
         ROOT / "projects/14-barrel/output/board.png", ROOT / "projects/14-barrel/output/board.pdf")
 
     # 15: a real audit of the villa model DXF, printed on the board.
@@ -115,10 +124,18 @@ def main() -> None:
     (ROOT / "projects/15-cad-cli/output/quantities.json").write_text(qty.stdout)
     audit_data = json.loads(audit.stdout)
     qty_data = json.loads(qty.stdout)
-    compose_grid(meta("15", "CAD checks", [("Type", "Command-line tool"), ("Commands", "audit, quantities"), ("Tools", "Python, ezdxf"), ("Deliverables", "The module and its tests")]),
+    room_sheet = ROOT / "projects/10-reading-room/output/sheets/R-101.dxf"
+    layers = subprocess.run([sys.executable, "-m", "cadplatform.cli", "layers", str(room_sheet), "--require", "A-WALL,A-DIMS,A-TTLB"], capture_output=True, text=True, check=True)
+    title = subprocess.run([sys.executable, "-m", "cadplatform.cli", "titleblock", str(room_sheet)], capture_output=True, text=True, check=True)
+    (ROOT / "projects/15-cad-cli/output/layers.json").write_text(layers.stdout)
+    (ROOT / "projects/15-cad-cli/output/titleblock.json").write_text(title.stdout)
+    layer_data = json.loads(layers.stdout)
+    title_data = json.loads(title.stdout)
+    compose_grid(meta("15", "CAD checks", [("Type", "Command-line tool"), ("Commands", "audit, layers, titleblock, quantities"), ("Tools", "Python, ezdxf"), ("Deliverables", "The module and its tests")]),
         [[{"caption": "Audit of the villa model DXF", "headers": ["ITEM", "VALUE"], "rows": [["Entities", str(audit_data["entities"])], ["Layers", str(audit_data["layers"])], ["Empty layers", str(len(audit_data["empty_layers"]))], ["Audit errors", str(audit_data["audit_errors"])]]},
-          {"caption": "Quantities from the shared model", "headers": ["ITEM", "VALUE"], "rows": [["Enclosed GFA", f"{qty_data['gfa_enclosed_m2']} m²"], ["Doors", str(qty_data["doors"])], ["Windows", str(qty_data["windows"])]]}],
-         [{"caption": "How to run it", "lines": ["python -m cadplatform.cli audit drawing.dxf", "python -m cadplatform.cli quantities", "audit lists layers with no modelspace entities.", "quantities reads the house model, not a typed-in total.", NOTE]}]],
+          {"caption": "Reading-room sheet R-101", "headers": ["CHECK", "RESULT"], "rows": [["Missing layers", ", ".join(layer_data["missing"]) or "none"], ["Author", "yes" if title_data["author"] else "no"], ["Disclaimer", "yes" if title_data["disclaimer"] else "no"]]},
+          {"caption": "Quantities from the shared model", "headers": ["ITEM", "VALUE"], "rows": [["Enclosed GFA", f"{qty_data['gfa_enclosed_m2']} m²"], ["Doors", str(qty_data["doors"])], ["Windows", str(qty_data["windows"])], ["Columns", str(qty_data["columns"])]]}],
+         [{"caption": "Commands", "lines": ["audit drawing.dxf", "layers drawing.dxf --require A-WALL,A-DIMS", "titleblock drawing.dxf", "quantities --csv out.csv", "layers and titleblock exit 1 when the check fails.", NOTE]}]],
         ROOT / "projects/15-cad-cli/output/board.png", ROOT / "projects/15-cad-cli/output/board.pdf")
 
 
