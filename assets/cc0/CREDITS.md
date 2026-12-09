@@ -10,5 +10,8 @@ These files are used as image textures and a sky on the Cycles renders. They are
 | `concrete_floor_worn_001_diff_1k.jpg` | [Poly Haven — Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) | CC0 |
 | `grass_ground_diff_1k.jpg` | [Poly Haven — Grass Ground](https://polyhaven.com/a/grass_ground) | CC0 |
 | `metal_plate_diff_1k.jpg` | [Poly Haven — Metal Plate](https://polyhaven.com/a/metal_plate) | CC0 |
+| `stone_wall_diff_1k.jpg` | [Poly Haven — Stone Wall](https://polyhaven.com/a/stone_wall) | CC0 |
+| `models/island_tree_01/` | [Poly Haven — Island Tree 01](https://polyhaven.com/a/island_tree_01) | CC0 |
+| `models/fern_02/` | [Poly Haven — Fern 02](https://polyhaven.com/a/fern_02) | CC0 |
 
-Trees, shrubs and grass tufts are simple meshes written in `scripts/render_cycles.py`, not downloaded models.
+The car, pool, planters and timber battens in the quality render are simple meshes written in `scripts/render_villa_quality.py`. They are not a downloaded car pack.

@@ -58,7 +58,7 @@ def _plan(storey: str, path: Path) -> None:
             f"{room.name}\n{room.area:.1f} m²",
             ha="center",
             va="center",
-            fontsize=7,
+            fontsize=11,
             color="#1c2430",
             zorder=3,
         )
