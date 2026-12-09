@@ -30,6 +30,6 @@
 | --- | --- | --- |
 | 01 Lantern Court House | 92 / 100 | Fourteen sheets, cleaner room labels, and a massing GLB from the same model. The massing is boxes, not an IFC. |
 | 04 PDF to DXF | 82 / 100 | Measured vector round-trip and duplicate cleanup. Raster and sketch conversion are not implemented. |
-| 07 Federated BIM | 90 / 100 | Valid IFC4, reloaded solids, quantities and a real clash list. MEP is a short study, and the clash check is exact for boxes and cylinders. |
+| 07 Federated BIM | 92 / 100 | Valid IFC4, reloaded solids, quantities, clash list, Eevee still and turntable. Not 95: short MEP, and clashes are exact for boxes and cylinders rather than IfcClash. |
 
 Rubric used: technical 25, design 20, geometry 15, documentation 15, presentation 10, automation 10, originality 5. Scores are for this issue only.
