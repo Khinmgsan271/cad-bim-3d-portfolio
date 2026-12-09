@@ -18,6 +18,7 @@ from cadplatform.cvdoc import write_cv
 from cadplatform.pdf2dxf import build_demo
 from cadplatform.phone import write_outputs
 from cadplatform.villa import generate
+from cadplatform.villa_v2 import write as write_villa_v2
 
 
 def main() -> int:
@@ -29,6 +30,7 @@ def main() -> int:
     root = args.root
     png = not args.no_png
     generate(root / "projects" / "01-luxury-villa" / "output", png=png)
+    write_villa_v2(root / "projects" / "01-luxury-villa" / "output" / "villa-v2")
     generate_concepts(root)
     generate_later(root)
     build_demo(root / "projects" / "04-pdf-to-dxf" / "demo")
