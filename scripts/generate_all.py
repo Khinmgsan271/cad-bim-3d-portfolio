@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Regenerate the published portfolio files. Heavy BIM/CAD projects are later issues."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from cadplatform.cvdoc import write_cv
+from cadplatform.pdf2dxf import build_demo
+from cadplatform.villa import generate
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=ROOT, help="Repository root to write into.")
+    parser.add_argument("--png", action="store_true", default=True)
+    parser.add_argument("--no-png", action="store_true")
+    args = parser.parse_args()
+    root = args.root
+    png = not args.no_png
+    generate(root / "projects" / "01-luxury-villa" / "output", png=png)
+    build_demo(root / "projects" / "04-pdf-to-dxf" / "demo")
+    write_cv(root / "site" / "cv" / "Khin-Mg-San-CV.pdf")
+    print("generated under", root)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

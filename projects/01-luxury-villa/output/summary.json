@@ -1,0 +1,159 @@
+{
+  "project": "Lantern Court House",
+  "status": "Independent study \u2014 not for construction",
+  "footprint_m2": 195.3,
+  "gfa_enclosed_m2": 307.85,
+  "courtyard_m2": 14.96,
+  "balcony_m2": 6.72,
+  "double_height_void_m2": 19.48,
+  "doors": 24,
+  "windows": 24,
+  "columns": 32,
+  "beams": 75,
+  "wall_net_area_m2": 458.79,
+  "parapet_area_m2": 58.92,
+  "pipe_length_m": 35.6,
+  "duct_length_m": 3.0,
+  "concrete": {
+    "footings_m3": 9.216,
+    "columns_m3": 10.296,
+    "beams_m3": 32.025,
+    "slabs_m3": 79.263,
+    "stair_treads_m3": 0.815,
+    "structural_total_m3": 131.615
+  },
+  "rooms": [
+    {
+      "name": "Living",
+      "storey": "GF",
+      "area_m2": 39.42,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Dining",
+      "storey": "GF",
+      "area_m2": 22.14,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Kitchen",
+      "storey": "GF",
+      "area_m2": 19.48,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "Covered court",
+      "storey": "GF",
+      "area_m2": 7.17,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "Courtyard",
+      "storey": "GF",
+      "area_m2": 14.96,
+      "finish": "stone paving, open to sky"
+    },
+    {
+      "name": "Laundry",
+      "storey": "GF",
+      "area_m2": 9.22,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "WC",
+      "storey": "GF",
+      "area_m2": 9.84,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "Guest bedroom",
+      "storey": "GF",
+      "area_m2": 18.05,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Stair hall",
+      "storey": "GF",
+      "area_m2": 20.52,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "Study",
+      "storey": "GF",
+      "area_m2": 18.05,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Open to below",
+      "storey": "FF",
+      "area_m2": 19.48,
+      "finish": "\u2014"
+    },
+    {
+      "name": "Study",
+      "storey": "FF",
+      "area_m2": 19.48,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Bedroom 2",
+      "storey": "FF",
+      "area_m2": 18.05,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Master bedroom",
+      "storey": "FF",
+      "area_m2": 22.14,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Gallery",
+      "storey": "FF",
+      "area_m2": 7.17,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Courtyard void",
+      "storey": "FF",
+      "area_m2": 14.96,
+      "finish": "\u2014"
+    },
+    {
+      "name": "Bedroom 3",
+      "storey": "FF",
+      "area_m2": 19.48,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Dressing",
+      "storey": "FF",
+      "area_m2": 9.22,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Ensuite",
+      "storey": "FF",
+      "area_m2": 9.84,
+      "finish": "600\u00d7600 porcelain tile"
+    },
+    {
+      "name": "Family",
+      "storey": "FF",
+      "area_m2": 20.52,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Library",
+      "storey": "FF",
+      "area_m2": 18.05,
+      "finish": "engineered timber"
+    },
+    {
+      "name": "Balcony",
+      "storey": "FF",
+      "area_m2": 6.72,
+      "finish": "600\u00d7600 porcelain tile"
+    }
+  ]
+}
