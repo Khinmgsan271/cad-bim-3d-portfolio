@@ -25,7 +25,7 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "01-luxury-villa" / "output",
         SITE / "01",
-        {".dxf", ".pdf", ".svg", ".png", ".json", ".glb"},
+        {".dxf", ".dwg", ".pdf", ".svg", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
     )
     copy_tree(
         ROOT / "projects" / "04-pdf-to-dxf" / "demo",
@@ -35,7 +35,7 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "07-federated-bim" / "output",
         SITE / "07",
-        {".ifc", ".glb", ".csv", ".json", ".png", ".mp4"},
+        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4"},
     )
     copy_tree(
         ROOT / "projects" / "09-smartphone" / "output",

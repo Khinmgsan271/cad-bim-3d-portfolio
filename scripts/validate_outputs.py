@@ -137,6 +137,89 @@ def validate_tree(root: Path) -> dict:
     return facts
 
 
+def require_packages(root: Path) -> list[str]:
+    """Committed DWG, board and portable 3D files. A regenerated tree does not have these."""
+    from PIL import Image
+
+    problems = []
+    villa = root / "projects" / "01-luxury-villa" / "output"
+    bim = root / "projects" / "07-federated-bim" / "output"
+    dxfs = [villa / "LanternCourtHouse-model.dxf", *sorted((villa / "sheets").glob("*.dxf"))]
+    for dxf in dxfs:
+        dwg = dxf.with_suffix(".dwg")
+        if not dwg.exists() or dwg.read_bytes()[:6] != b"AC1032":
+            problems.append(f"{dxf.name} is missing an AutoCAD 2018 DWG")
+    report_path = villa / "dwg-qa.json"
+    if not report_path.exists():
+        problems.append("DWG round-trip report missing")
+    else:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        rows = report.get("files", [])
+        if len(rows) != len(dxfs):
+            problems.append(f"DWG report covers {len(rows)} files, drawings are {len(dxfs)}")
+        for row in rows:
+            if row.get("header") != "AC1032" or row.get("audit_errors") != 0 or not row.get("entities"):
+                problems.append(f"DWG round-trip incomplete for {row.get('dwg')}")
+    packages = {
+        villa: [
+            "board.png",
+            "board.pdf",
+            "LanternCourtHouse-massing.blend",
+            "LanternCourtHouse-massing.obj",
+            "LanternCourtHouse-massing.gltf",
+            "LanternCourtHouse-massing.glb",
+            "LanternCourtHouse-files.zip",
+        ],
+        bim: [
+            "board.png",
+            "board.pdf",
+            "LanternCourtHouse-federated.blend",
+            "LanternCourtHouse-federated.obj",
+            "LanternCourtHouse-federated.gltf",
+            "LanternCourtHouse-federated.glb",
+            "LanternCourtHouse-bim.zip",
+        ],
+    }
+    for folder, names in packages.items():
+        for name in names:
+            if not (folder / name).exists():
+                problems.append(f"missing {name} in {folder.parent.name}")
+        board = folder / "board.png"
+        if board.exists():
+            with Image.open(board) as image:
+                if image.size != (3000, 2000):
+                    problems.append(f"{folder.parent.name} board is {image.size}")
+        pdf = folder / "board.pdf"
+        if pdf.exists() and pdf.read_bytes()[:5] != b"%PDF-":
+            problems.append(f"{folder.parent.name} board PDF is not a PDF")
+        blend = next(folder.glob("*.blend"), None)
+        if blend and not blend.read_bytes().startswith(b"BLENDER"):
+            problems.append(f"{blend.name} is not a Blender file")
+        obj = next(folder.glob("*.obj"), None)
+        if obj and "v " not in obj.read_text(encoding="utf-8", errors="ignore")[:400]:
+            problems.append(f"{obj.name} has no vertices")
+        gltf = next(folder.glob("*.gltf"), None)
+        if gltf:
+            payload = json.loads(gltf.read_text(encoding="utf-8"))
+            if not payload.get("meshes"):
+                problems.append(f"{gltf.name} has no meshes")
+    villa_zip = villa / "LanternCourtHouse-files.zip"
+    bim_zip = bim / "LanternCourtHouse-bim.zip"
+    if villa_zip.exists():
+        import zipfile
+
+        names = zipfile.ZipFile(villa_zip).namelist()
+        if not any(name.endswith(".dwg") for name in names) or not any(name.endswith(".dxf") for name in names):
+            problems.append("villa zip is missing DWG or DXF")
+    if bim_zip.exists():
+        import zipfile
+
+        names = zipfile.ZipFile(bim_zip).namelist()
+        if sum(name.endswith(".ifc") for name in names) < 3 or not any(name.endswith(".glb") for name in names):
+            problems.append("BIM zip is missing IFC or GLB")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, nargs="?", default=ROOT)
@@ -144,6 +227,7 @@ def main() -> int:
     args = parser.parse_args()
     facts = validate_tree(args.root)
     problems = facts.get("problems", [])
+    problems.extend(require_packages(args.root))
     if args.compare:
         other = validate_tree(args.compare)
         problems.extend(other.get("problems", []))

@@ -24,22 +24,27 @@
       <h2>Process</h2>
       <p>IfcOpenShell writes the files. Every product with a body is reloaded with <code>create_shape</code>. IfcOpenShell's own validator reports no errors. Quantities in the CSV are the lengths, areas and volumes of that geometry. The clash list is the intersection of those boxes and cylinders. Column-through-slab is recorded as an expected penetration. The delivered set has no other hard clash. A test moves a pipe into a beam and the checker has to find it.</p>
       <p>IfcOpenShell 0.9.0.post1's BREP tree does not implement <code>clash_intersection_many</code>, so that call is not used.</p>
+      <p>The board uses Eevee frames of the federated GLB. The plans, elevations, sections and details on it are the project 01 DXF plots of this same house. MEP on the model is sanitary pipe, one water main and one duct. There is no electrical system to draw.</p>
       <h2>Quality checklist</h2>
       <table>
         <tr><td>Original documented brief</td><td>Met. <code>BRIEF.md</code>. No client.</td></tr>
         <tr><td>Editable source</td><td>Met. Three IFC4 files, written by <code>src/cadplatform/bim.py</code>.</td></tr>
         <tr><td>Geometry and dimensions</td><td>Met. Same millimetre model as the drawing set. Storeys at 0, 3.6 and 7.2 m.</td></tr>
         <tr><td>Drawing sheets</td><td>The architectural sheets are project 01. This study is the model, the quantity CSV and the clash list.</td></tr>
-        <tr><td>Renders from the model</td><td>Met. Eevee still of the federated GLB. No substitute image.</td></tr>
+        <tr><td>Renders from the model</td><td>Met. Eevee still, turntable, and the board frames, all from the federated GLB.</td></tr>
         <tr><td>Topology</td><td>IFC extrusions, not a deformation mesh. Tessellation is for the viewer only.</td></tr>
         <tr><td>Materials and lighting</td><td>Met as a note. <code>MATERIALS.md</code>. Flat colours, two area lights, no HDRI.</td></tr>
         <tr><td>Assumptions and validation</td><td>Met. Study sizes, not engineered. IfcOpenShell validation clean. Hard clashes: 0.</td></tr>
         <tr><td>Interactive viewer</td><td>Met. Discipline toggles on this page.</td></tr>
         <tr><td>Demo video</td><td>Met. 16-frame turntable, ffmpeg, 2 seconds, from the GLB.</td></tr>
         <tr><td>Docs and git history</td><td>Met. README, this page, and the commit that added the files.</td></tr>
-        <tr><td>QA report</td><td>Met. 92/100 in <code>QA.md</code>. Not 95: MEP is short, and the clash test is exact for boxes and cylinders.</td></tr>
+        <tr><td>QA report</td><td>Met. 93/100 in <code>QA.md</code>. Not 95: MEP is short, and the clash test is exact for boxes and cylinders.</td></tr>
       </table>
     </article>
+    <figure class="sheet">
+      <img src="../files/07/board.png" alt="Presentation board for the federated BIM study">
+      <figcaption>Board · <a href="../files/07/board.png">PNG</a> · <a href="../files/07/board.pdf">PDF</a></figcaption>
+    </figure>
     <figure>
       <img src="../files/07/render-turntable.png" alt="Eevee render of the federated BIM massing">
       <figcaption>Eevee still of the federated GLB. Grey structure, warm walls, blue MEP.</figcaption>
@@ -67,6 +72,10 @@
       <a href="../files/07/quantities.csv">Quantities CSV</a>
       <a href="../files/07/clashes.json">Clash report</a>
       <a href="../files/07/LanternCourtHouse-federated.glb">Federated GLB</a>
+      <a href="../files/07/LanternCourtHouse-federated.gltf">glTF</a>
+      <a href="../files/07/LanternCourtHouse-federated.obj">OBJ</a>
+      <a href="../files/07/LanternCourtHouse-federated.blend">Blender</a>
+      <a href="../files/07/LanternCourtHouse-bim.zip">All files (zip)</a>
     </div>
     <footer>Member sizes are coordination allowances. The MEP is not a full services design.</footer>
   </div>

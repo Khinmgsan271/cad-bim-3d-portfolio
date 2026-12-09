@@ -73,6 +73,9 @@ h1 { font-size: clamp(48px, 7vw, 84px); line-height: 0.9; margin: 0 0 12px; }
 .card a.more { margin-top: 14px; text-decoration: none; border-bottom: 1px solid var(--green); align-self: start; }
 .section { padding: 10px 0 36px; }
 .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--ink); padding-top: 8px; }
+.boards { display: grid; gap: 16px; padding: 18px 0 8px; }
+.boards a { display: block; background: white; border: 1px solid var(--ink); }
+.boards img { display: block; width: 100%; }
 .gallery { display: grid; gap: 22px; }
 .gallery figure { margin: 0; background: white; border: 1px solid var(--rule); }
 .downloads { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }

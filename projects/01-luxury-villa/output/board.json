@@ -1,0 +1,50 @@
+{
+  "png": "board.png",
+  "pdf": "board.pdf",
+  "size": [
+    3000,
+    2000
+  ],
+  "sources": {
+    "hero": "projects/01-luxury-villa/output/presentation/views/hero.png",
+    "hero_caption": "Exterior \u00b7 Eevee \u00b7 massing GLB",
+    "interiors": [
+      [
+        "projects/01-luxury-villa/output/presentation/views/living.png",
+        "Living, eye 1.6 m \u00b7 massing"
+      ],
+      [
+        "projects/01-luxury-villa/output/presentation/views/stair.png",
+        "Stair hall \u00b7 massing"
+      ],
+      [
+        "projects/01-luxury-villa/output/presentation/views/gallery.png",
+        "Gallery, first floor \u00b7 massing"
+      ]
+    ],
+    "plan_a": "projects/01-luxury-villa/output/presentation/sheets/A-101.png",
+    "plan_b": "projects/01-luxury-villa/output/presentation/sheets/A-102.png",
+    "plan_caption": "Floor plans A-101, A-102 \u00b7 1:100",
+    "elevation": "projects/01-luxury-villa/output/presentation/sheets/A-201.png",
+    "elevation_caption": "Elevations A-201 \u00b7 1:100",
+    "section": "projects/01-luxury-villa/output/presentation/sheets/A-301.png",
+    "section_caption": "Sections A-301 \u00b7 1:100",
+    "site": "projects/01-luxury-villa/output/presentation/sheets/A-100.png",
+    "roof": "projects/01-luxury-villa/output/presentation/sheets/A-103.png",
+    "site_caption": "Site A-100 1:200 \u00b7 Roof A-103 1:100",
+    "iso": "projects/01-luxury-villa/output/presentation/views/isometric.png",
+    "iso_caption": "Isometric \u00b7 one massing mesh",
+    "discipline": "projects/01-luxury-villa/output/presentation/views/court.png",
+    "discipline_caption": "Court, looking west \u00b7 no discipline split",
+    "wall": "projects/01-luxury-villa/output/presentation/sheets/A-501.png",
+    "stair": "projects/01-luxury-villa/output/presentation/sheets/A-502.png",
+    "detail_caption": "Wall section A-501 \u00b7 Stair A-502 \u00b7 1:20",
+    "summary": [
+      "14 A3 sheets plus the model DXF, audited with ezdxf.",
+      "Each DXF converted to AutoCAD 2018 DWG (AC1032) and opened back.",
+      "Massing GLB, glTF, OBJ and blend are this box model, not an IFC.",
+      "Glass is a solid box. Door openings are the gaps.",
+      "Structural sizes are a study. Not for construction."
+    ]
+  }
+}

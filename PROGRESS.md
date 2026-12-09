@@ -10,12 +10,13 @@
 
 ## Also published
 
-- 07 federated IFC4: architecture, structure and MEP, quantity CSV, clash list, and a GLB of the three models. IfcOpenShell validation reports no errors. Hard clashes in the delivered model: 0.
+- 07 federated IFC4: architecture, structure and MEP, quantity CSV, clash list, and a GLB of the three models. IfcOpenShell validation reports no errors. Hard clashes in the delivered model: 0. The GLB is also exported as glTF, OBJ and a Blender file. A presentation board uses Eevee frames of that GLB.
+- 09 Kite S1: CadQuery STEP, STL, GLB, Eevee stills and a turntable.
+- 01 presentation board, and AutoCAD 2018 DWG for the model and all 14 sheets. Each DWG reopened with matching entity counts. Recorded in `projects/01-luxury-villa/output/dwg-qa.json`.
 
 ## Not in this issue
-- 09 parametric phone (STEP, STL, GLB) and renders from that model.
 - 15 batch CAD/BIM library (layer check, title-block fill, quantity export) beyond the generators already used for 01 and 04.
-- Projects 02, 03, 05, 06, 08, 10–14. Not started. The site lists them as coming soon.
+- Projects 02, 03, 05, 06, 08, 10–14. Not started. The site lists only studies that have files.
 
 ## Known limits of the published sheets
 
@@ -28,9 +29,9 @@
 
 | Project | Score | Why it is not higher |
 | --- | --- | --- |
-| 01 Lantern Court House | 92 / 100 | Fourteen sheets, cleaner room labels, and a massing GLB from the same model. The massing is boxes, not an IFC. |
+| 01 Lantern Court House | 94 / 100 | Fourteen sheets, massing GLB, board, and AutoCAD 2018 DWG with a recorded round-trip. The massing is boxes, not an IFC. |
 | 04 PDF to DXF | 82 / 100 | Measured vector round-trip and duplicate cleanup. Raster and sketch conversion are not implemented. |
-| 07 Federated BIM | 92 / 100 | Valid IFC4, reloaded solids, quantities, clash list, Eevee still and turntable. Not 95: short MEP, and clashes are exact for boxes and cylinders rather than IfcClash. |
+| 07 Federated BIM | 93 / 100 | Valid IFC4, reloaded solids, quantities, clash list, Eevee still, turntable and board. Not 95: short MEP, and clashes are exact for boxes and cylinders rather than IfcClash. |
 | 09 Kite S1 | 90 / 100 | Parametric STEP, reimport, Eevee stills and turntable. Not 95: no full drawing pack and no PBR texture maps. |
 
 Rubric used: technical 25, design 20, geometry 15, documentation 15, presentation 10, automation 10, originality 5. Scores are for this issue only.
