@@ -21,7 +21,7 @@
 
 - Elevations show opening rectangles, not full material hatching.
 - Details are study details, not a specification. The footing is marked conceptual.
-- The massing GLB is boxes from the drawing model. It is not an IFC. Federated BIM is the next study.
+- The massing GLB is boxes from the drawing model. Project 07 is the IFC.
 - The PDF tool does not read scans.
 
 ## QA (honest, this issue)
@@ -31,5 +31,6 @@
 | 01 Lantern Court House | 92 / 100 | Fourteen sheets, cleaner room labels, and a massing GLB from the same model. The massing is boxes, not an IFC. |
 | 04 PDF to DXF | 82 / 100 | Measured vector round-trip and duplicate cleanup. Raster and sketch conversion are not implemented. |
 | 07 Federated BIM | 92 / 100 | Valid IFC4, reloaded solids, quantities, clash list, Eevee still and turntable. Not 95: short MEP, and clashes are exact for boxes and cylinders rather than IfcClash. |
+| 09 Kite S1 | 90 / 100 | Parametric STEP, reimport, Eevee stills and turntable. Not 95: no full drawing pack and no PBR texture maps. |
 
 Rubric used: technical 25, design 20, geometry 15, documentation 15, presentation 10, automation 10, originality 5. Scores are for this issue only.

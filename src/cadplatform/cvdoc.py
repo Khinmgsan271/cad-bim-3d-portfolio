@@ -40,6 +40,8 @@ def write_cv(path: Path) -> None:
     studies = [
         "Lantern Court House — architectural drawing set (DXF, PDF, SVG), true-scale model.",
         "Vector PDF to DXF — Python converter with a measured round-trip test.",
+        "Federated BIM — three IFC4 files, quantities, and a clash list.",
+        "Kite S1 — parametric phone, STEP assembly and renders of that model.",
     ]
     for line in studies:
         c.drawString(18 * mm, y, "•  " + line)

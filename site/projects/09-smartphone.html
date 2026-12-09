@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 Kite S1 — Khin Mg San</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark">09 Kite S1<small>Parametric phone</small></div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="section prose">
+      <p class="stamp">Independent study · not a product</p>
+      <h1>A phone drawn as solids.</h1>
+      <p>Kite S1 is an original compact handset: 71.8 × 156.2 × 8.6 mm, filleted corners, a screen pocket, a USB-C cut, side buttons, and a camera island on the upper left of the back. It is not a copy of a shipping phone and it was not manufactured.</p>
+      <h2>Process</h2>
+      <p>CadQuery builds each part. The STEP assembly reimports as nine solids. The GLB is a 0.15 mm tessellation, scaled to metres and turned Y-up. Blender 4 Eevee rendered the stills and the turntable frames from that GLB. ffmpeg encoded the video. Part colours and the two area lights are written in <code>MATERIALS.md</code>.</p>
+      <h2>Quality checklist</h2>
+      <table>
+        <tr><td>Original documented brief</td><td>Met. <code>BRIEF.md</code>.</td></tr>
+        <tr><td>Editable source</td><td>Met. <code>KiteS1.step</code> and <code>src/cadplatform/phone.py</code>.</td></tr>
+        <tr><td>Geometry and dimensions</td><td>Met. Millimetre parameters. STEP reimport keeps nine solids.</td></tr>
+        <tr><td>Drawing sheets</td><td>Partial. One orthographic SVG of the frame. No full dimensioned part drawings.</td></tr>
+        <tr><td>Renders from the model</td><td>Met. Eevee stills of the GLB. No substitute image.</td></tr>
+        <tr><td>Topology</td><td>CAD tessellation, triangles, 0.15 mm. Not a quad retopo.</td></tr>
+        <tr><td>Materials and lighting</td><td>Met as flat colours and two area lights. No measured PBR textures.</td></tr>
+        <tr><td>Assumptions and validation</td><td>Met. No radio, battery, or strength claim. CI reimports the STEP.</td></tr>
+        <tr><td>Interactive viewer</td><td>Met. Orbit the assembled GLB on this page.</td></tr>
+        <tr><td>Demo video</td><td>Met. 16-frame turntable, 8 fps, ffmpeg.</td></tr>
+        <tr><td>Docs and git history</td><td>Met. README and the commit that added the files.</td></tr>
+        <tr><td>QA report</td><td>Met. 90/100. Not 95: no full drawing pack and no texture maps.</td></tr>
+      </table>
+    </article>
+    <figure>
+      <img src="../files/09/KiteS1-three-quarter.png" alt="Eevee render of the Kite S1 CAD model">
+      <figcaption>Eevee render of the assembled GLB.</figcaption>
+    </figure>
+    <video src="../files/09/turntable.mp4" controls loop muted playsinline width="800"></video>
+    <div class="viewer"><canvas data-viewer data-src="../files/09/KiteS1.glb"></canvas></div>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module" src="../js/viewer.js"></script>
+    <div class="downloads">
+      <a href="../files/09/KiteS1.step">STEP</a>
+      <a href="../files/09/KiteS1.stl">STL</a>
+      <a href="../files/09/KiteS1.glb">GLB</a>
+      <a href="../files/09/KiteS1-exploded.glb">Exploded GLB</a>
+      <a href="../files/09/KiteS1-exploded.png">Exploded still</a>
+      <a href="../files/09/KiteS1-front.svg">Frame SVG</a>
+    </div>
+    <footer>Study model only.</footer>
+  </div>
+</body>
+</html>

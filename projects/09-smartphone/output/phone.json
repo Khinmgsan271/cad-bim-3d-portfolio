@@ -1,0 +1,20 @@
+{
+  "name": "Kite S1",
+  "width_mm": 71.8,
+  "height_mm": 156.2,
+  "thickness_mm": 8.6,
+  "step_solids": 9,
+  "step_volume_mm3": 100712.4,
+  "glb_nodes": [
+    "back",
+    "camera",
+    "display",
+    "frame",
+    "lens-a",
+    "lens-b",
+    "power",
+    "volume-down",
+    "volume-up"
+  ],
+  "note": "Original study model. Not a copy of a shipping phone and not a manufactured unit."
+}
