@@ -60,10 +60,10 @@ def main() -> None:
     for number, folder, suffixes in (
         ("08", "08-pad-takeoff", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
         ("10", "10-reading-room", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
-        ("11", "11-desk-lamp", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".zip"}),
-        ("12", "12-stool", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".zip"}),
-        ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".zip"}),
-        ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".zip"}),
+        ("11", "11-desk-lamp", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
+        ("12", "12-stool", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
+        ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
+        ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
         ("15", "15-cad-cli", {".png", ".pdf", ".json", ".zip"}),
     ):
         copy_tree(ROOT / "projects" / folder / "output", SITE / number, suffixes)
