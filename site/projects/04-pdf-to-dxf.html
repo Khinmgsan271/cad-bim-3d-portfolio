@@ -27,6 +27,11 @@
       <h2>Run it</h2>
       <p><code>PYTHONPATH=src python -m cadplatform.pdf2dxf input.pdf output.dxf</code></p>
     </article>
+    <div class="compare" style="--pos:50%">
+      <img src="../files/04/source-plan.png" alt="Source PDF plot of the one-room plan">
+      <div class="top"><img src="../files/04/converted-plan.png" alt="DXF plot of the same plan after conversion"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare the source PDF plot and the converted DXF plot">
+    </div>
     <figure class="sheet">
       <img src="../files/04/board.png" alt="Presentation board for the PDF to DXF study">
       <figcaption>Board · <a href="../files/04/board.png">PNG</a> · <a href="../files/04/board.pdf">PDF</a></figcaption>
@@ -39,6 +44,7 @@
       <a href="../files/04/accuracy.json">Accuracy report</a>
     </div>
     <footer><a href="../projects.html">All projects</a></footer>
+  <script src="../js/motion.js" defer></script>
   </div>
 </body>
 </html>
