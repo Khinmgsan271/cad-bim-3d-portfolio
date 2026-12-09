@@ -1,8 +1,14 @@
 {
-  "triangles": 2028,
-  "volume_mm3": 4628781.5,
+  "step_solids": 1,
+  "volume_mm3": 5394651.9,
+  "parts": [
+    "furniture"
+  ],
   "seat_mm": 360,
-  "height_mm": 448,
+  "height_mm": 434,
+  "sheets": [
+    "S-101"
+  ],
   "assumptions": [
     "Concept study. Educational, not stamped engineering, not for construction."
   ]

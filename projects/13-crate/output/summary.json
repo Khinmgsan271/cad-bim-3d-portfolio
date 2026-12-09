@@ -4,7 +4,14 @@
     0.7,
     0.55
   ],
-  "uv": "one uv triangle per face",
+  "lod_faces": {
+    "Crate": 336,
+    "Crate-lod1": 12
+  },
+  "uv": "one square per triangle, authored plank image",
+  "sheets": [
+    "C-101"
+  ],
   "assumptions": [
     "Concept study. Educational, not stamped engineering, not for construction."
   ]

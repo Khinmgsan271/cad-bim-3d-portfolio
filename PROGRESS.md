@@ -20,8 +20,11 @@
 - 06 Three Catchment Drain: three rectangles, rational method, 450 mm pipes because that is the size whose Manning capacity exceeds the flow.
 
 - 08 Pad takeoff: fill 32.38 m³ and cut 0.07 m³ on a function ground. DXF, DWG, GLB and a board.
-- 10 Reading room, 11 desk lamp, 12 stool, 13 crate, 14 barrel LODs. Each has a GLB and a board from that mesh.
-- 15 `python -m cadplatform.cli audit` and `quantities`. The board prints the audit of the villa model DXF.
+- 10 Reading room: plan, elevation and section at 1:50, plus two Cycles views of the same mesh.
+- 11 Desk lamp: three STEP solids, a 1:2 elevation, and an exploded GLB.
+- 12 Stool: seat, legs and stretchers, with plan and elevation.
+- 13 Crate: plank LOD0 and a one-box LOD1. 14 Barrel: 12 staves and 3 hoops, with a 6-stave LOD1.
+- 15 `audit`, `layers`, `titleblock` and `quantities`. `layers` and `titleblock` exit 1 on a failed check.
 
 ## Not in this issue
 - A full five-tool automation suite. 15 is two commands.
