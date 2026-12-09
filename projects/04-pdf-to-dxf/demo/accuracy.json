@@ -1,0 +1,22 @@
+{
+  "source_pdf": "source-plan.pdf",
+  "output_dxf": "converted-plan.dxf",
+  "scale": "1:50 on the PDF page. DXF units are paper millimetres.",
+  "what_this_is": "Round trip of a vector PDF drawn by ReportLab, not a scanned sheet.",
+  "cleanup": {
+    "raw": 14,
+    "after_snap": 14,
+    "duplicates_removed": 1,
+    "collinear_joins": 0,
+    "written": 13
+  },
+  "accuracy": {
+    "reference_segments": 13,
+    "matched_within_mm": 13,
+    "tolerance_mm": 1.0,
+    "mean_error_mm": 0.0,
+    "max_error_mm": 0.0,
+    "median_error_mm": 0.0
+  },
+  "limitation": "Raster sketches, filled hatches and SHX text are not reconstructed."
+}

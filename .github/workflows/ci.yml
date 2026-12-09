@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fonts used by the plotted sheets
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - name: Install Python tools
+        run: pip install -r requirements.txt
+      - name: Regenerate every published file
+        run: python scripts/generate_all.py --root /tmp/regen
+      - name: Validate the regeneration and the committed files
+        run: python scripts/validate_outputs.py . --compare /tmp/regen
+      - name: Tests
+        run: pytest
