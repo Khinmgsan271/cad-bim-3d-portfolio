@@ -7,7 +7,7 @@ The published issue contains two working projects:
 - **01 Lantern Court House** — an original two-storey courtyard house, drawn as a true-scale DXF and an 11-sheet A3 set (plans, elevations, sections, schedules, details), plotted to PDF and SVG.
 - **04 PDF to DXF** — a Python tool that converts vector PDF geometry into a layered DXF, with a measured round-trip.
 
-Federated BIM (07), the Kite S1 phone (09) and the automation library (15) are next. They are not in this issue. Projects 02, 03, 05, 06, 08 and 10–14 are not started.
+The site lists every study that has files: 01 through 15. Structural and earthwork numbers are study calculations, not a design for construction.
 
 Nothing in this repository is client work, employment, or a permit set. Sheet title blocks say so.
 

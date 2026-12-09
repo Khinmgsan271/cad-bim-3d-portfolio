@@ -130,28 +130,47 @@ def _plan(storey: str, path: Path) -> None:
     plt.close(fig)
 
 
+def _level_mark(ax, x, z, label):
+    ax.plot([x, x + 900], [z, z], color="#8d2e2a", lw=0.9, solid_capstyle="butt")
+    ax.plot([x + 900, x + 1500], [z, z + 280], color="#8d2e2a", lw=0.9)
+    ax.plot(x, z, marker=">", color="#8d2e2a", markersize=5)
+    ax.text(x + 1600, z + 280, label, va="center", fontsize=8, color="#8d2e2a")
+
+
+def _scale_bar(ax, x, y, length=5000):
+    ax.add_patch(Rectangle((x, y), length, 180, facecolor="#0e1c36", edgecolor="#0e1c36", linewidth=0.4))
+    ax.add_patch(Rectangle((x, y), length / 2, 180, facecolor="white", edgecolor="#0e1c36", linewidth=0.6))
+    ax.text(x, y - 350, "0", fontsize=7, color="#0e1c36")
+    ax.text(x + length / 2, y - 350, f"{length/2000:.1f}", fontsize=7, ha="center", color="#0e1c36")
+    ax.text(x + length, y - 350, f"{length/1000:.0f} m", fontsize=7, ha="right", color="#0e1c36")
+    ax.text(x, y + 320, "Scale 1:100", fontsize=8, color="#0e1c36")
+
+
 def _elevation(face: str, path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(12.5, 6.2), dpi=140)
-    ax.set_xlim(-800, W + 800)
-    ax.set_ylim(-800, PARAPET_TOP + 600)
+    fig, ax = plt.subplots(figsize=(12.5, 6.4), dpi=150)
+    ax.set_xlim(-1200, W + 2800)
+    ax.set_ylim(-1600, PARAPET_TOP + 900)
     ax.set_aspect("equal")
     ax.axis("off")
     fig.patch.set_facecolor("white")
-    ax.add_patch(Rectangle((0, 0), W, PARAPET_TOP, facecolor="#e6e0d6", edgecolor="#2a2e33", linewidth=1.2))
-    ax.add_patch(Rectangle((0, ROOF_TOS), W, PARAPET_TOP - ROOF_TOS, facecolor="#d5cfc4", edgecolor="none"))
-    for level, name in ((FFL_GF, "FFL 0.00"), (FFL_FF, "FFL 3.60"), (ROOF_TOS, "Roof 7.20")):
-        ax.plot([0, W], [level, level], color="#8d2e2a", lw=0.6)
-        ax.text(W + 120, level, name, va="center", fontsize=8, color="#8d2e2a")
+    ax.add_patch(
+        Rectangle((0, 0), W, PARAPET_TOP, facecolor="#efe8dc", edgecolor="#1b1916", linewidth=1.8, hatch="///", zorder=1)
+    )
+    ax.add_patch(Rectangle((0, ROOF_TOS), W, PARAPET_TOP - ROOF_TOS, facecolor="#d9d3c8", edgecolor="#1b1916", linewidth=1.0, hatch="...", zorder=2))
+    for level, name in ((FFL_GF, "FFL 0.00"), (FFL_FF, "FFL 3.60"), (ROOF_TOS, "TOS 7.20"), (PARAPET_TOP, "Parapet 8.10")):
+        _level_mark(ax, W + 80, level, name)
     wanted = "S" if face == "South" else "N"
     for opening in openings():
-        host = opening.wall_id
-        if f"-{wanted}-" not in host:
+        if f"-{wanted}-" not in opening.wall_id:
             continue
         x0, x1 = sorted((opening.x0, opening.x1))
         if x1 - x0 < 50:
             x0, x1 = sorted((opening.y0, opening.y1))
-        color = "#8ec4dc" if opening.kind == "window" else "#f7f4ee"
-        ax.add_patch(Rectangle((x0, opening.sill_z), x1 - x0, opening.height, facecolor=color, edgecolor="#1c2430", linewidth=0.8))
+        color = "#b7d7e6" if opening.kind == "window" else "#f7f4ee"
+        ax.add_patch(
+            Rectangle((x0, opening.sill_z), max(x1 - x0, 40), opening.height, facecolor=color, edgecolor="#1b1916", linewidth=1.1, zorder=3)
+        )
+    _scale_bar(ax, 400, -1100)
     ax.set_title(f"{face} elevation  ·  1:100  ·  from the model", loc="left", fontsize=13, color="#0e1c36")
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, bbox_inches="tight", facecolor="white")
@@ -161,17 +180,18 @@ def _elevation(face: str, path: Path) -> None:
 def _section(path: Path) -> None:
     """Long section looking north, with the court void and the storey levels."""
     fig, ax = plt.subplots(figsize=(12.5, 6.2), dpi=140)
-    ax.set_xlim(-800, W + 800)
-    ax.set_ylim(-800, PARAPET_TOP + 600)
+    ax.set_xlim(-4200, W + 800)
+    ax.set_ylim(-1800, PARAPET_TOP + 800)
     ax.set_aspect("equal")
     ax.axis("off")
     fig.patch.set_facecolor("white")
-    ax.add_patch(Rectangle((0, 0), W, PARAPET_TOP, facecolor="#e6e0d6", edgecolor="#2a2e33", linewidth=1.2))
-    # Court opening in the slab, x from the shared COURT constant via the plan: 6925 to 10375.
-    ax.add_patch(Rectangle((6925, 0), 10375 - 6925, ROOF_TOS, facecolor="white", edgecolor="#2a2e33", linewidth=0.8))
-    for level, name in ((0, "0.00"), (FFL_FF, "3.60"), (ROOF_TOS, "7.20")):
-        ax.plot([0, W], [level, level], color="#8d2e2a", lw=0.7)
-        ax.text(W + 120, level, name, va="center", fontsize=8, color="#8d2e2a")
+    ax.add_patch(
+        Rectangle((0, 0), W, PARAPET_TOP, facecolor="#efe8dc", edgecolor="#1b1916", linewidth=1.8, hatch="///", zorder=1)
+    )
+    ax.add_patch(Rectangle((6925, 0), 10375 - 6925, ROOF_TOS, facecolor="white", edgecolor="#1b1916", linewidth=1.2, zorder=2))
+    for level, name in ((0, "FFL 0.00"), (FFL_FF, "FFL 3.60"), (ROOF_TOS, "TOS 7.20")):
+        _level_mark(ax, -2600, level, name)
+    _scale_bar(ax, 400, -1100)
     ax.set_title("Section through the court  ·  1:100  ·  from the model", loc="left", fontsize=13, color="#0e1c36")
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, bbox_inches="tight", facecolor="white")

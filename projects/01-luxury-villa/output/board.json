@@ -11,15 +11,15 @@
     "interiors": [
       [
         "projects/01-luxury-villa/output/presentation/views/living.png",
-        "Living, eye 1.6 m \u00b7 massing"
+        "Living \u00b7 Cycles, timber floor"
       ],
       [
         "projects/01-luxury-villa/output/presentation/views/stair.png",
-        "Stair hall \u00b7 massing"
+        "Stair \u00b7 Cycles"
       ],
       [
         "projects/01-luxury-villa/output/presentation/views/gallery.png",
-        "Gallery, first floor \u00b7 massing"
+        "Gallery \u00b7 Cycles"
       ]
     ],
     "plan_a": "projects/01-luxury-villa/output/presentation/board/plan-gf.png",

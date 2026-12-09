@@ -12,20 +12,23 @@
 
 - 07 federated IFC4: architecture, structure and MEP, quantity CSV, clash list, and a GLB of the three models. IfcOpenShell validation reports no errors. Hard clashes in the delivered model: 0. The GLB is also exported as glTF, OBJ and a Blender file. A presentation board uses Eevee frames of that GLB.
 - 09 Kite S1: CadQuery STEP, STL, GLB, Eevee stills and a turntable.
-- 01 presentation board, and AutoCAD 2018 DWG for the model and all 14 sheets. The board frames are Cycles renders of the same walls, with Poly Haven CC0 materials and the Venice Sunset HDRI. Plans on the board are filled drawings from the model.
+- 01 presentation board, and AutoCAD 2018 DWG for the model and all 14 sheets. The board frames are Cycles renders of the same walls, with Poly Haven CC0 materials and the Venice Sunset HDRI. The hero is an eye-level 35 mm view. Interiors have ceiling and window lights and a timber floor. Elevations on the board have hatch, level marks and a scale bar.
 - 02 Courtline Tower: 40 m by 32 m plate, 12 floors, GFA 15,360 m², 8 m grid, core and four risers. Sheets, DWG, GLB and a board.
 - 03 Ring Tie House: 10 m by 8 m, six columns. Base shear 108.24 kN from an assumed Cs of 0.12. Drift 2.41 mm. Educational, not a code design.
 - 04 board: the real source PDF and the converted DXF. Max error on that demo is 0 mm. The DWG is that DXF saved as AC1032.
 - 05 Short Corridor: 600 m, curve length 157.08 m, end-area cut 4,926.6 m³ and fill 12,816.2 m³. Ground is a function in the script.
 - 06 Three Catchment Drain: three rectangles, rational method, 450 mm pipes because that is the size whose Manning capacity exceeds the flow.
 
+- 08 Pad takeoff: fill 32.38 m³ and cut 0.07 m³ on a function ground. DXF, DWG, GLB and a board.
+- 10 Reading room, 11 desk lamp, 12 stool, 13 crate, 14 barrel LODs. Each has a GLB and a board from that mesh.
+- 15 `python -m cadplatform.cli audit` and `quantities`. The board prints the audit of the villa model DXF.
+
 ## Not in this issue
-- 15 batch CAD/BIM library (layer check, title-block fill, quantity export) beyond the generators already used for 01 and 04.
-- Projects 02, 03, 05, 06, 08, 10–14. Not started. The site lists only studies that have files.
+- A full five-tool automation suite. 15 is two commands.
 
 ## Known limits of the published sheets
 
-- Elevations show opening rectangles, not full material hatching.
+- The A3 elevation sheets are still outline drawings. Hatch and level marks are on the presentation board.
 - Details are study details, not a specification. The footing is marked conceptual.
 - The massing GLB is boxes from the drawing model. Project 07 is the IFC.
 - The PDF tool does not read scans.

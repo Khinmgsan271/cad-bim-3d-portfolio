@@ -17,12 +17,15 @@ from cadplatform.study_house import (
     D,
     FFL_FF,
     GF_WALL_TOP,
+    PARAPET_TOP,
+    ROOF_TOS,
     STAIR_Y0,
     STAIR_Y1,
     W,
     columns,
     furniture,
     openings,
+    rooms,
     slabs,
     solid_pieces,
     stair_treads,
@@ -90,6 +93,44 @@ def _rail_posts(parts, wall) -> None:
             y = wall.y0 + t * (wall.y1 - wall.y0)
             _add(parts, "rail", _box(x - 20, y - 20, wall.z0, x + 20, y + 20, wall.z1))
     _add(parts, "rail", _box(wall.x0, wall.y0, wall.z1 - 40, wall.x1, wall.y1, wall.z1))
+    # Balcony edge is a glass balustrade between the posts, not a solid wall.
+    if wall.id.startswith("FF-RAIL-B"):
+        _add(parts, "glass", _box(wall.x0, wall.y0, wall.z0 + 80, wall.x1, wall.y1, wall.z1 - 50))
+
+
+def _floors(parts) -> None:
+    """A thin finish on each enclosed room so interiors are not bare concrete."""
+    for room in rooms():
+        if room.name in {"Open to below", "Courtyard void", "Courtyard"}:
+            continue
+        if "open" in room.ceiling:
+            continue
+        z0 = 0.0 if room.storey == "GF" else FFL_FF
+        name = "floor" if "timber" in room.finish else "tile"
+        _add(parts, name, _box(room.x0 + 30, room.y0 + 30, z0, room.x1 - 30, room.y1 - 30, z0 + 18))
+
+
+def _overhang(parts) -> None:
+    """400 mm roof overhang and a coping on the parapet. Same plan origin as the walls."""
+    t = 120.0
+    o = 400.0
+    z1 = ROOF_TOS
+    z0 = z1 - t
+    _add(parts, "slab", _box(-o, -o, z0, W + o, 0, z1))
+    _add(parts, "slab", _box(-o, D, z0, W + o, D + o, z1))
+    _add(parts, "slab", _box(-o, 0, z0, 0, D, z1))
+    _add(parts, "slab", _box(W, 0, z0, W + o, D, z1))
+    cap = 150.0
+    zc0, zc1 = PARAPET_TOP - 90, PARAPET_TOP
+    _add(parts, "fin", _box(-cap, -cap, zc0, W + cap, cap, zc1))
+    _add(parts, "fin", _box(-cap, D - cap, zc0, W + cap, D + cap, zc1))
+    _add(parts, "fin", _box(-cap, cap, zc0, cap, D - cap, zc1))
+    _add(parts, "fin", _box(W - cap, cap, zc0, W + cap, D - cap, zc1))
+
+
+def _drive(parts) -> None:
+    """Paved approach to the porch. Not a surveyed driveway."""
+    _add(parts, "drive", _box(4000, -7500, -70, 11000, -150, -15))
 
 
 def _furniture_mesh(item) -> trimesh.Trimesh | None:
@@ -104,7 +145,8 @@ def _furniture_mesh(item) -> trimesh.Trimesh | None:
         "Basin": 850,
     }
     z1 = heights.get(item["name"], 700)
-    return _box(item["x0"], item["y0"], 0 if item["storey"] == "GF" else FFL_FF, item["x1"], item["y1"], (0 if item["storey"] == "GF" else FFL_FF) + z1)
+    base = 0 if item["storey"] == "GF" else FFL_FF
+    return _box(item["x0"], item["y0"], base, item["x1"], item["y1"], base + z1)
 
 
 def build_parts() -> dict[str, list]:
@@ -155,7 +197,11 @@ def build_parts() -> dict[str, list]:
     for x0, x1, z0, z1 in stair_treads():
         _add(parts, "stair", _box(x0, STAIR_Y0, z0, x1, STAIR_Y1, z1))
     for item in furniture():
-        _add(parts, "furniture", _furniture_mesh(item))
+        kind = "upholstery" if item["name"] == "Sofa" else "furniture"
+        _add(parts, kind, _furniture_mesh(item))
+    _floors(parts)
+    _overhang(parts)
+    _drive(parts)
     # Porch canopy under the balcony, on the coordinates already drawn on the plan.
     _add(parts, "canopy", _box(5600, -1600, GF_WALL_TOP - 120, 9800, 0, GF_WALL_TOP))
     for x in (5750, 9650):
