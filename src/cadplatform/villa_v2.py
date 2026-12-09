@@ -1,7 +1,8 @@
-"""A rebuilt two-storey villa. Drawings and the render share these sizes.
+"""Three-volume villa. Drawings and the render share these sizes.
 
-Gross floor area is the two plates. It is not the 420 m² figure on the
-reference board. Walls are 200 mm. Not for construction.
+Ground bar, a lower side wing, and a stepped upper floor that cantilevers
+south and stops short of the wing. Gross area is the three plates. It is
+not the figure on the reference board. Not for construction.
 """
 
 from __future__ import annotations
@@ -9,29 +10,54 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ezdxf.enums import TextEntityAlignment
-
 from cadplatform.dxfutil import Pen, audit, draw_titleblock, export_plots, new_doc
 
-# Millimetres.
-GF = (0.0, 0.0, 16500.0, 12000.0)  # x0 y0 x1 y1
-FF = (0.0, -1800.0, 16500.0, 12000.0)  # cantilever 1.8 m to the south
-GF_H = 3200.0
-FF_Z0 = 3000.0
-FF_Z1 = 3200.0
-FF_H = 6400.0
-ROOF_Z0 = 6400.0
-ROOF_Z1 = 6650.0
-OVER = 900.0
 WALL = 200.0
-CARPORT = (-6200.0, 2500.0, -400.0, 8500.0)
-CARPORT_Z = 2700.0
+# x0, y0, x1, y1 in millimetres.
+MAIN = (0.0, 0.0, 16000.0, 12000.0)
+WING = (16000.0, 3000.0, 23000.0, 12000.0)
+UPPER = (-200.0, -2200.0, 11000.0, 7800.0)
+CARPORT = (-6400.0, 2200.0, -200.0, 8200.0)
+
+# Inner room rectangles. Area is the rectangle, before furniture.
+ROOMS_GF = (
+    ("LIVING", 200.0, 200.0, 9000.0, 7500.0),
+    ("DINING", 9200.0, 200.0, 15800.0, 7500.0),
+    ("STUDY", 200.0, 7700.0, 9000.0, 11800.0),
+    ("STAIR HALL", 9200.0, 7700.0, 15800.0, 11800.0),
+    ("GUEST WING", 16200.0, 3200.0, 22800.0, 11800.0),
+)
+ROOMS_FF = (
+    ("BEDROOM", 0.0, -2000.0, 7200.0, 4800.0),
+    ("GALLERY", 7400.0, -2000.0, 10800.0, 7600.0),
+)
+
+# mark, kind, width_m, height_m, where, swing note
+OPENINGS = (
+    ("D1", "door", 1.00, 2.40, "Living, south entry", "Inward, 90°"),
+    ("D2", "door", 0.90, 2.10, "Living to dining", "Into dining"),
+    ("D3", "door", 0.90, 2.10, "Living to study", "Into study"),
+    ("D4", "door", 0.90, 2.10, "Hall to dining", "Into hall"),
+    ("D5", "door", 0.90, 2.10, "Main to guest wing", "Into wing"),
+    ("D6", "door", 0.80, 2.10, "Bedroom", "Into bedroom"),
+    ("W1", "window", 5.00, 2.60, "Living south, mullions", "Sill 0.20"),
+    ("W2", "window", 5.00, 2.40, "Dining south, mullions", "Sill 0.40"),
+    ("W3", "window", 6.00, 2.20, "Bedroom south, mullions", "Sill 0.40"),
+    ("W4", "window", 4.00, 2.20, "Stair hall east", "Sill 0.20"),
+    ("W5", "window", 3.60, 1.80, "Guest wing east", "Sill 0.60"),
+)
+
+
+def _area(box) -> float:
+    return round((box[2] - box[0]) * (box[3] - box[1]) / 1e6, 2)
 
 
 def gross_areas() -> dict:
-    gf = (GF[2] - GF[0]) * (GF[3] - GF[1]) / 1e6
-    ff = (FF[2] - FF[0]) * (FF[3] - FF[1]) / 1e6
-    return {"gf_m2": round(gf, 1), "ff_m2": round(ff, 1), "gross_m2": round(gf + ff, 1)}
+    plates = {"main_m2": _area(MAIN), "wing_m2": _area(WING), "upper_m2": _area(UPPER)}
+    plates["gross_m2"] = round(sum(plates.values()), 2)
+    plates["rooms_gf_m2"] = {name: _area(box) for name, *box in ROOMS_GF}
+    plates["rooms_ff_m2"] = {name: _area(box) for name, *box in ROOMS_FF}
+    return plates
 
 
 def _save(doc, folder: Path, stem: str) -> None:
@@ -44,86 +70,208 @@ def _save(doc, folder: Path, stem: str) -> None:
     export_plots(doc, path, png=True)
 
 
-def _plan(path: Path, plate, title, storey: str) -> None:
+def _poche(pen: Pen, x0, y0, x1, y1) -> None:
+    pen.solid(x0, y0, x1, y1, "A-WALL")
+    pen.rect(x0, y0, x1, y1, "A-WALL", 35)
+
+
+def _room_label(pen: Pen, name, box) -> None:
+    x0, y0, x1, y1 = box
+    pen.text(name, (x0 + x1) / 2, (y0 + y1) / 2 + 180, h=220, align="mc")
+    pen.text(f"{_area(box):.1f} m²", (x0 + x1) / 2, (y0 + y1) / 2 - 180, h=180, align="mc")
+
+
+def _gf_walls(pen: Pen) -> None:
+    # Outer poche with gaps at the entry and the two south windows.
+    for box in (
+        (0, 0, 1800, WALL),
+        (2800, 0, 4000, WALL),
+        (9000, 0, 10000, WALL),
+        (15000, 0, 16000, WALL),
+        (0, 11800, 16000, 12000),
+        (0, 0, WALL, 12000),
+        (15800, 0, 16000, 4000),
+        (15800, 5200, 16000, 12000),
+        (200, 7500, 3500, 7700),
+        (4400, 7500, 9000, 7700),
+        (9000, 200, 9200, 3000),
+        (9000, 3900, 9200, 7500),
+        (9200, 7500, 11000, 7700),
+        (11900, 7500, 15800, 7700),
+    ):
+        _poche(pen, *box)
+    # Wing, lower volume.
+    for box in (
+        (16000, 3000, 23000, 3200),
+        (16000, 11800, 23000, 12000),
+        (22800, 3200, 23000, 5000),
+        (22800, 8600, 23000, 11800),
+        (16000, 3200, 16200, 11800),
+    ):
+        _poche(pen, *box)
+    # Glass lines in the window gaps.
+    pen.line(4000, 100, 9000, 100, "A-GLAZ", 25)
+    pen.line(10000, 100, 15000, 100, "A-GLAZ", 25)
+    pen.line(22800, 5000, 22800, 8600, "A-GLAZ", 25)
+    # Door swings. Hinge, then the open leaf, then the arc.
+    pen.line(1800, 200, 1800, 1200, "A-DOOR", 25)
+    pen.arc(1800, 200, 1000, 0, 90, "A-DOOR", 18)
+    pen.line(9000, 3000, 9900, 3000, "A-DOOR", 25)
+    pen.arc(9000, 3000, 900, 0, 90, "A-DOOR", 18)
+    pen.line(3500, 7500, 3500, 8400, "A-DOOR", 25)
+    pen.arc(3500, 7500, 900, 0, 90, "A-DOOR", 18)
+    pen.line(11000, 7700, 11000, 8600, "A-DOOR", 25)
+    pen.arc(11000, 7700, 900, 0, 90, "A-DOOR", 18)
+    pen.line(16000, 4000, 16900, 4000, "A-DOOR", 25)
+    pen.arc(16000, 4000, 900, 0, 90, "A-DOOR", 18)
+
+
+def _plan_gf(path: Path) -> None:
     doc = new_doc(100, 100)
     msp = doc.modelspace()
-    draw_titleblock(msp, "V-101" if storey == "GF" else "V-102", title, "1:100", project="VILLA V2", study_id="VV-01", subtitle="Rebuilt massing. Not for construction.")
+    draw_titleblock(
+        msp, "V-101", "Ground floor", "1:100",
+        project="VILLA V2", study_id="VV-02",
+        subtitle="Three volumes. Wall poche and door swings. Not for construction.",
+    )
     pen = Pen(msp, (40, 70), 100)
-    x0, y0, x1, y1 = plate
-    pen.solid(x0, y0, x1, y0 + WALL)
-    pen.solid(x0, y1 - WALL, x1, y1)
-    pen.solid(x0, y0, x0 + WALL, y1)
-    pen.solid(x1 - WALL, y0, x1, y1)
-    # Furniture blocks, same positions as the render, in millimetres.
-    if storey == "GF":
-        pen.rect(2500, 2800, 5200, 4000, "A-FURN", 25)  # sofa
-        pen.rect(1800, 4500, 2800, 5600, "A-FURN", 18)  # armchair
-        pen.rect(3000, 4800, 4600, 6000, "A-FURN", 18)  # coffee table
-        pen.rect(10500, 2500, 14500, 4200, "A-FURN", 25)  # dining
-        pen.rect(CARPORT[0] + 800, CARPORT[1] + 1500, CARPORT[0] + 4800, CARPORT[1] + 3200, "A-SITE", 18)
-        pen.circle(-2500, 2000, 900, "A-SITE", 18)
-        pen.circle(4000, -5500, 1100, "A-SITE", 18)
-    else:
-        pen.rect(3000, 4000, 6200, 6200, "A-FURN", 25)  # bed
-    pen.dim_h(x0, x1, y0, -800)
-    pen.dim_v(y0, y1, x0, -800)
-    pen.text(title, x0, y1 + 400, h=280, align="ml")
+    _gf_walls(pen)
+    for name, *box in ROOMS_GF:
+        _room_label(pen, name, box)
+    # Car, trees, pool, outside the plates.
+    pen.rect(CARPORT[0], CARPORT[1], CARPORT[2], CARPORT[3], "A-SITE", 25)
+    pen.rect(-5600, 4200, -1800, 6000, "A-SITE", 18)
+    pen.circle(-3500, -500, 1200, "A-SITE", 18)
+    pen.circle(4000, -5500, 1400, "A-SITE", 18)
+    pen.rect(2000, -8200, 9000, -4500, "A-SITE", 25)
+    pen.dim_h(0, 16000, 0, -1400)
+    pen.dim_h(16000, 23000, 3000, -1400)
+    pen.dim_v(0, 12000, 0, -1400)
+    _save(doc, path.parent, path.stem)
+
+
+def _plan_ff(path: Path) -> None:
+    doc = new_doc(100, 100)
+    msp = doc.modelspace()
+    draw_titleblock(
+        msp, "V-102", "First floor", "1:100",
+        project="VILLA V2", study_id="VV-02",
+        subtitle="Stepped upper floor. Dashed line is the ground plate. Not for construction.",
+    )
+    pen = Pen(msp, (40, 70), 100)
+    x0, y0, x1, y1 = UPPER
+    pen.rect(MAIN[0], MAIN[1], MAIN[2], MAIN[3], "A-WALL", 18)
+    for box in (
+        (x0, y0, x1, y0 + WALL),
+        (x0, y1 - WALL, x1, y1),
+        (x0, y0, x0 + WALL, y1),
+        (x1 - WALL, y0, x1, y1),
+        (7000, y0, 7400, 2500),
+        (7000, 3600, 7400, y1),
+    ):
+        _poche(pen, *box)
+    pen.line(400, y0 + 100, 6800, y0 + 100, "A-GLAZ", 25)
+    pen.line(7200, 2000, 8000, 2000, "A-DOOR", 25)
+    pen.arc(7200, 2000, 800, 0, 90, "A-DOOR", 18)
+    for name, *box in ROOMS_FF:
+        _room_label(pen, name, box)
+    pen.text("cantilever 2.2 m", (x0 + x1) / 2, y0 - 500, h=220, align="mc")
+    pen.dim_h(x0, x1, y0, -1200)
+    pen.dim_v(y0, y1, x0, -1200)
     _save(doc, path.parent, path.stem)
 
 
 def _elevation(path: Path) -> None:
     doc = new_doc(100, 100)
     msp = doc.modelspace()
-    draw_titleblock(msp, "V-201", "South elevation", "1:100", project="VILLA V2", study_id="VV-01", subtitle="Cantilever and carport. Not for construction.")
+    draw_titleblock(
+        msp, "V-201", "South elevation", "1:100",
+        project="VILLA V2", study_id="VV-02",
+        subtitle="Main bar, stepped upper floor, lower wing. Not for construction.",
+    )
     pen = Pen(msp, (50, 80), 100)
-    # GF wall and FF cantilever (deeper in plan, same width on this face).
-    pen.hatch_ansi(0, 0, 16500, GF_H, scale=8)
-    pen.rect(0, 0, 16500, GF_H, "A-WALL", 50)
-    pen.hatch_ansi(0, FF_Z1, 16500, FF_H, scale=8)
-    pen.rect(0, FF_Z1, 16500, FF_H, "A-WALL", 50)
-    pen.rect(-OVER, ROOF_Z0, 16500 + OVER, ROOF_Z1, "A-ROOF", 35)
-    # Glazing.
-    pen.rect(1500, 200, 9000, 2800, "A-GLAZ", 25)
-    pen.rect(1500, 3600, 9000, 6000, "A-GLAZ", 25)
-    pen.rect(CARPORT[0], CARPORT_Z - 150, CARPORT[2], CARPORT_Z, "A-ROOF", 25)
-    # Tree and a person, drawn, not a photo.
-    pen.circle(-1800, 2800, 1600, "A-SITE", 18)
-    pen.line(-1800, 0, -1800, 1400, "A-SITE", 25)
-    pen.line(11000, 0, 11000, 1700, "A-ANNO", 35)
-    pen.line(10840, 1100, 11160, 1100, "A-ANNO", 25)
-    pen.dim_v(0, ROOF_Z1, 16500, 1200)
+    pen.hatch_ansi(0, 0, 16000, 3200, scale=8)
+    pen.rect(0, 0, 16000, 3200, "A-WALL", 50)
+    pen.hatch_ansi(-200, 3200, 11000, 6600, scale=8)
+    pen.rect(-200, 3200, 11000, 6600, "A-WALL", 50)
+    pen.rect(-1100, 6400, 11900, 6700, "A-ROOF", 35)
+    pen.rect(16000, 0, 23000, 2900, "A-WALL", 35)
+    pen.rect(4000, 200, 9000, 2800, "A-GLAZ", 25)
+    pen.rect(10000, 400, 15000, 2800, "A-GLAZ", 25)
+    pen.rect(400, 3600, 6800, 6000, "A-GLAZ", 25)
+    pen.rect(19000, 600, 22600, 2400, "A-GLAZ", 25)
+    pen.rect(CARPORT[0], 2550, CARPORT[2], 2700, "A-ROOF", 25)
+    pen.rect(-5200, 400, -1600, 1400, "A-SITE", 25)
+    pen.circle(-9000, 2200, 1400, "A-SITE", 18)
+    pen.line(-9000, 0, -9000, 1000, "A-SITE", 25)
+    pen.line(12500, 0, 12500, 1750, "A-ANNO", 35)
+    pen.line(12340, 1100, 12660, 1100, "A-ANNO", 25)
+    pen.circle(12500, 1600, 180, "A-ANNO", 18)
+    for z, label in ((0, "0.00"), (3200, "3.20"), (6600, "6.60"), (2900, "2.90 wing")):
+        pen.text(label, 23600, z, h=200, align="ml")
     _save(doc, path.parent, path.stem)
 
 
 def _section(path: Path) -> None:
     doc = new_doc(100, 100)
     msp = doc.modelspace()
-    draw_titleblock(msp, "V-301", "Section", "1:100", project="VILLA V2", study_id="VV-01", subtitle="Looking west. Not for construction.")
+    draw_titleblock(
+        msp, "V-301", "Section", "1:100",
+        project="VILLA V2", study_id="VV-02",
+        subtitle="Looking west. Upper floor steps back from the north. Not for construction.",
+    )
     pen = Pen(msp, (60, 80), 100)
-    pen.hatch_ansi(-1800, 0, 12000, ROOF_Z1, scale=8)
-    pen.rect(0, 0, 12000, GF_H, "A-WALL", 35)
-    pen.rect(-1800, FF_Z0, 12000, FF_H, "A-WALL", 35)
-    pen.rect(-1800 - OVER, ROOF_Z0, 12000 + OVER, ROOF_Z1, "A-ROOF", 35)
-    for z, label in ((0, "0.00"), (FF_Z1, "3.20"), (ROOF_Z1, "6.65")):
-        pen.line(-3000, z, 14000, z, "A-SECT", 18)
+    pen.hatch_ansi(0, 0, 12000, 3200, scale=8)
+    pen.rect(0, 0, 12000, 3200, "A-WALL", 35)
+    pen.hatch_ansi(-2200, 3000, 7800, 6600, scale=8)
+    pen.rect(-2200, 3000, 7800, 6600, "A-WALL", 35)
+    pen.rect(-3100, 6400, 8700, 6700, "A-ROOF", 35)
+    for z, label in ((0, "0.00"), (3200, "3.20"), (6600, "6.60")):
+        pen.line(-4000, z, 14000, z, "A-SECT", 18)
         pen.text(label, 14200, z, h=220, align="ml")
+    _save(doc, path.parent, path.stem)
+
+
+def _schedule(path: Path) -> None:
+    doc = new_doc(100, 100)
+    msp = doc.modelspace()
+    draw_titleblock(
+        msp, "V-401", "Door and window schedule", "NTS",
+        project="VILLA V2", study_id="VV-02",
+        subtitle="Marks match the plan. Sizes are the modelled openings. Not for construction.",
+    )
+    pen = Pen(msp, (40, 160), 100)
+    headers = ("Mark", "Kind", "Width m", "Height m", "Where")
+    xs = (0, 1800, 4000, 6500, 9500)
+    for x, header in zip(xs, headers):
+        pen.text(header, x, 0, h=280, align="ml")
+    pen.line(0, -200, 18000, -200, "A-ANNO", 35)
+    y = -700
+    for mark, kind, width, height, where, _swing in OPENINGS:
+        values = (mark, kind, f"{width:.2f}", f"{height:.2f}", where)
+        for x, value in zip(xs, values):
+            pen.text(value, x, y, h=240, align="ml")
+        y -= 550
     _save(doc, path.parent, path.stem)
 
 
 def write(folder: Path) -> dict:
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    _plan(folder / "V-101", GF, "Ground floor", "GF")
-    _plan(folder / "V-102", FF, "First floor, cantilever south", "FF")
+    _plan_gf(folder / "V-101")
+    _plan_ff(folder / "V-102")
     _elevation(folder / "V-201")
     _section(folder / "V-301")
+    _schedule(folder / "V-401")
     facts = gross_areas()
     facts["notes"] = [
-        "Gross plates, before wall thickness.",
-        "Upper floor cantilevers 1.8 m south.",
-        "Roof overhangs the upper plate by 0.9 m.",
-        "Carport is outside the plates and is not in the gross floor area.",
-        "Not for construction.",
+        "Three plates: main bar, lower guest wing, stepped upper floor.",
+        "The upper floor cantilevers 2.2 m south and stops at x = 11.0 m, short of the wing.",
+        "The wing roof is at 2.90 m. The main wall head is 3.20 m. The upper roof is 6.60 m.",
+        "Room areas are the inner rectangles on the plan, not the gross plates.",
+        "The carport and the pool are outside the plates and are not in the gross area.",
+        "Door swings are drawn at 90 degrees. They are not a hardware specification.",
+        "Not for construction. No survey, no client, no permit.",
     ]
     (folder / "summary.json").write_text(json.dumps(facts, indent=2) + "\n", encoding="utf-8")
     return facts

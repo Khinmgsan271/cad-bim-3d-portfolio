@@ -1,12 +1,26 @@
 {
-  "gf_m2": 198.0,
-  "ff_m2": 227.7,
-  "gross_m2": 425.7,
+  "main_m2": 192.0,
+  "wing_m2": 63.0,
+  "upper_m2": 112.0,
+  "gross_m2": 367.0,
+  "rooms_gf_m2": {
+    "LIVING": 64.24,
+    "DINING": 48.18,
+    "STUDY": 36.08,
+    "STAIR HALL": 27.06,
+    "GUEST WING": 56.76
+  },
+  "rooms_ff_m2": {
+    "BEDROOM": 48.96,
+    "GALLERY": 32.64
+  },
   "notes": [
-    "Gross plates, before wall thickness.",
-    "Upper floor cantilevers 1.8 m south.",
-    "Roof overhangs the upper plate by 0.9 m.",
-    "Carport is outside the plates and is not in the gross floor area.",
-    "Not for construction."
+    "Three plates: main bar, lower guest wing, stepped upper floor.",
+    "The upper floor cantilevers 2.2 m south and stops at x = 11.0 m, short of the wing.",
+    "The wing roof is at 2.90 m. The main wall head is 3.20 m. The upper roof is 6.60 m.",
+    "Room areas are the inner rectangles on the plan, not the gross plates.",
+    "The carport and the pool are outside the plates and are not in the gross area.",
+    "Door swings are drawn at 90 degrees. They are not a hardware specification.",
+    "Not for construction. No survey, no client, no permit."
   ]
 }

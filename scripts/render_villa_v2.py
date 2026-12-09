@@ -54,6 +54,8 @@ def put(material, loc, size):
 
 
 def tame(objects):
+    """Force a warm-white lamp. Missing emissive maps were rendering magenta."""
+    warm = (1.0, 0.9, 0.75, 1.0)
     for obj in objects:
         if obj.type != "MESH":
             continue
@@ -63,10 +65,43 @@ def tame(objects):
                 continue
             for node in material.node_tree.nodes:
                 if node.type == "BSDF_PRINCIPLED" and "Emission Strength" in node.inputs:
-                    node.inputs["Emission Strength"].default_value = min(float(node.inputs["Emission Strength"].default_value), 3.0)
-                    node.inputs["Emission Color"].default_value = (1.0, 0.8, 0.55, 1)
-                if node.type == "EMISSION" and "Strength" in node.inputs:
-                    node.inputs["Strength"].default_value = min(float(node.inputs["Strength"].default_value), 3.0)
+                    node.inputs["Emission Color"].default_value = warm
+                    node.inputs["Emission Strength"].default_value = 1.5
+                    node.inputs["Base Color"].default_value = warm
+                if node.type == "EMISSION":
+                    if "Color" in node.inputs:
+                        node.inputs["Color"].default_value = warm
+                    if "Strength" in node.inputs:
+                        node.inputs["Strength"].default_value = 1.5
+
+
+def grass_blades(patch, material):
+    """Scatter vertical blades on one patch with geometry nodes."""
+    mesh = bpy.data.meshes.new("blade")
+    mesh.from_pydata([(0, 0, 0), (0.04, 0, 0), (0.015, 0.012, 0.38)], [], [(0, 1, 2)])
+    mesh.materials.append(material)
+    blade = bpy.data.objects.new("blade", mesh)
+    bpy.context.scene.collection.objects.link(blade)
+    blade.hide_render = True
+    blade.hide_set(True)
+    ng = bpy.data.node_groups.new("GrassScatter", "GeometryNodeTree")
+    ng.interface.new_socket(name="Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket(name="Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    gin = ng.nodes.new("NodeGroupInput")
+    gout = ng.nodes.new("NodeGroupOutput")
+    dist = ng.nodes.new("GeometryNodeDistributePointsOnFaces")
+    dist.distribute_method = "RANDOM"
+    dist.inputs["Density"].default_value = 120.0
+    info = ng.nodes.new("GeometryNodeObjectInfo")
+    info.inputs["Object"].default_value = blade
+    info.transform_space = "RELATIVE"
+    inst = ng.nodes.new("GeometryNodeInstanceOnPoints")
+    ng.links.new(gin.outputs["Geometry"], dist.inputs["Mesh"])
+    ng.links.new(dist.outputs["Points"], inst.inputs["Points"])
+    ng.links.new(info.outputs["Geometry"], inst.inputs["Instance"])
+    ng.links.new(inst.outputs["Instances"], gout.inputs["Geometry"])
+    mod = patch.modifiers.new("Grass", "NODES")
+    mod.node_group = ng
 
 
 def place_model(folder, name, loc, scale=1.0, rot_z=0.0, glow=False):
@@ -88,112 +123,119 @@ def place_model(folder, name, loc, scale=1.0, rot_z=0.0, glow=False):
     empty.scale = (scale, scale, scale)
 
 
+def wall_run(material, x0, x1, y, z0, z1, thickness=0.2):
+    put(material, ((x0 + x1) / 2, y, (z0 + z1) / 2), (x1 - x0, thickness, z1 - z0))
+
+
+def wall_with_gaps(material, glass_m, frame_m, x0, x1, y, z0, z1, gaps):
+    """A wall along X. Each gap is (x0, x1, sill, head). Glass is only in the gaps."""
+    marks = [x0]
+    for gap0, gap1, _sill, _head in gaps:
+        marks.extend((gap0, gap1))
+    marks.append(x1)
+    for i in range(0, len(marks), 2):
+        wall_run(material, marks[i], marks[i + 1], y, z0, z1)
+    for gap0, gap1, sill, head in gaps:
+        wall_run(material, gap0, gap1, y, z0, sill)
+        wall_run(material, gap0, gap1, y, head, z1)
+        put(glass_m, ((gap0 + gap1) / 2, y, (sill + head) / 2), (gap1 - gap0 - 0.06, 0.03, head - sill - 0.05))
+        x = gap0
+        while x <= gap1 + 0.01:
+            put(frame_m, (x, y, (sill + head) / 2), (0.04, 0.08, head - sill))
+            x += 0.85
+
+
 def build(tex):
-    plaster = mat("plaster", (0.86, 0.82, 0.74), 0.65, image=tex["plaster"])
+    plaster = mat("plaster", (0.9, 0.88, 0.84), 0.7, image=tex["plaster"])
     stone = mat("stone", (0.55, 0.52, 0.48), 0.75, image=tex["stone"], scale=4)
     timber = mat("timber", (0.45, 0.28, 0.16), 0.5, image=tex["timber"], scale=3)
-    glass = mat("glass", (0.75, 0.86, 0.9), 0.04, transmission=1.0)
-    frame = mat("frame", (0.35, 0.36, 0.38), 0.25, 0.8, image=tex["metal"])
-    slab = mat("slab", (0.7, 0.68, 0.64), 0.55, image=tex["concrete"])
-    floor = mat("floor", (0.55, 0.38, 0.22), 0.4, image=tex["timber"], scale=3)
-    cove = mat("cove", (1, 0.78, 0.5), 0.4, emission=6.0)
-    water = mat("water", (0.1, 0.32, 0.38), 0.05, transmission=0.85)
-    paint = mat("paint", (0.12, 0.13, 0.15), 0.3, 0.5)
+    glass = mat("glass", (0.8, 0.88, 0.92), 0.04, transmission=1.0)
+    frame = mat("frame", (0.25, 0.26, 0.28), 0.3, 0.7, image=tex["metal"])
+    slab = mat("slab", (0.75, 0.73, 0.7), 0.6, image=tex["concrete"])
+    floor = mat("floor", (0.55, 0.38, 0.22), 0.45, image=tex["timber"], scale=3)
+    cove = mat("cove", (1.0, 0.93, 0.82), 0.5, emission=4.0)
+    water = mat("water", (0.15, 0.4, 0.48), 0.05, transmission=0.8)
+    paint = mat("paint", (0.15, 0.16, 0.18), 0.35, 0.4)
+    ceiling = mat("ceiling", (0.97, 0.97, 0.96), 0.85)
+    rugm = mat("rug", (0.35, 0.32, 0.38), 0.9)
+    linen = mat("linen", (0.9, 0.88, 0.84), 0.75)
+    grass = mat("grass", (0.28, 0.42, 0.18), 0.8, image=tex.get("grass"), scale=6)
+    blade = mat("blade", (0.22, 0.4, 0.16), 0.7)
 
-    # Ground floor shell with a south window wall left open.
-    put(plaster, (8.25, 0.1, 1.6), (16.5, 0.2, 3.2))  # will be covered; skip solid south
-    # Remove the solid south by not using it. Build pieces.
-    bpy.data.objects.remove(bpy.context.object, do_unlink=True)
-    put(plaster, (0.75, 0.1, 1.6), (1.5, 0.2, 3.2))
-    put(plaster, (12.75, 0.1, 1.6), (7.5, 0.2, 3.2))
-    put(plaster, (5.25, 0.1, 0.1), (7.5, 0.2, 0.2))
-    put(plaster, (5.25, 0.1, 3.0), (7.5, 0.2, 0.4))
-    put(glass, (5.25, 0.1, 1.5), (7.4, 0.04, 2.4))
-    x = 1.5
-    while x <= 9.0:
-        put(frame, (x, 0.08, 1.5), (0.04, 0.08, 2.6))
-        x += 0.9
-    put(frame, (5.25, 0.08, 1.5), (7.5, 0.04, 0.04))
-    # Other walls.
-    put(plaster, (8.25, 11.9, 1.6), (16.5, 0.2, 3.2))
-    put(stone, (0.05, 6.0, 1.6), (0.16, 12.0, 3.2))
-    put(plaster, (16.4, 2.4, 1.6), (0.2, 4.8, 3.2))
-    put(plaster, (16.4, 10.6, 1.6), (0.2, 2.8, 3.2))
-    put(glass, (16.4, 6.8, 1.6), (0.04, 5.2, 2.4))
-    # Battens on the stone wall.
-    y = 1.0
-    while y < 11:
-        put(timber, (-0.08, y, 1.7), (0.06, 0.07, 2.4))
-        y += 0.22
-    # Upper floor cantilever.
-    put(slab, (8.25, 5.1, 3.1), (16.5, 13.8, 0.2))
-    # Upper south wall is an opening, not a solid that hides the glass.
-    put(plaster, (0.75, -1.7, 4.8), (1.5, 0.2, 3.2))
-    put(plaster, (12.75, -1.7, 4.8), (7.5, 0.2, 3.2))
-    put(plaster, (5.25, -1.7, 3.4), (7.5, 0.2, 0.4))
-    put(plaster, (5.25, -1.7, 6.2), (7.5, 0.2, 0.4))
-    put(glass, (5.25, -1.72, 4.8), (7.4, 0.03, 2.2))
-    x = 1.5
-    while x <= 9.0:
-        put(frame, (x, -1.7, 4.8), (0.04, 0.08, 2.4))
-        x += 0.9
-    put(plaster, (8.25, 11.9, 4.8), (16.5, 0.2, 3.2))
-    put(plaster, (0.1, 5.1, 4.8), (0.2, 13.8, 3.2))
-    put(plaster, (16.4, 5.1, 4.8), (0.2, 13.8, 3.2))
-    # Roof and fascia.
-    put(slab, (8.25, 5.1, 6.52), (18.3, 15.6, 0.22))
-    put(frame, (8.25, -2.55, 6.25), (18.3, 0.12, 0.55))
-    put(frame, (8.25, 12.75, 6.25), (18.3, 0.12, 0.55))
-    # Floors and ceiling cove.
-    put(floor, (8.25, 6.0, 0.02), (15.8, 11.2, 0.04))
-    put(floor, (8.25, 5.1, 3.22), (15.8, 13.2, 0.04))
-    put(cove, (8.0, 5.5, 2.9), (12.0, 0.12, 0.06))
-    put(cove, (6.0, 6.0, 6.08), (10.0, 0.12, 0.06))
-    # Carport on the west, in the hero frame, with a car.
-    put(slab, (-3.3, 5.5, 2.7), (5.6, 6.0, 0.12))
-    put(frame, (-5.9, 2.8, 1.35), (0.12, 0.12, 2.7))
-    put(frame, (-0.7, 2.8, 1.35), (0.12, 0.12, 2.7))
-    put(paint, (-3.2, 5.4, 0.55), (4.2, 1.8, 0.55))
-    put(paint, (-4.5, 4.7, 0.28), (0.55, 0.2, 0.55))
-    put(paint, (-1.9, 4.7, 0.28), (0.55, 0.2, 0.55))
-    put(paint, (-4.5, 6.1, 0.28), (0.55, 0.2, 0.55))
-    put(paint, (-1.9, 6.1, 0.28), (0.55, 0.2, 0.55))
-    # Site, so the house sits on ground instead of the HDRI horizon.
-    grass = mat("grass", (0.25, 0.38, 0.16), 0.8, image=tex.get("grass"))
-    put(grass, (6.0, 2.0, -0.04), (48.0, 36.0, 0.06))
-    put(slab, (4.0, -2.2, 0.01), (14.0, 3.6, 0.04))
-    # Glass balustrade on the cantilever.
-    put(glass, (8.25, -2.05, 3.7), (16.2, 0.04, 1.0))
-    put(frame, (8.25, -2.05, 4.2), (16.2, 0.05, 0.04))
-    # Pale ceilings so the rooms are not the dark underside of the slab.
-    ceiling = mat("ceiling", (0.92, 0.9, 0.86), 0.7)
-    put(ceiling, (8.0, 6.0, 2.96), (15.4, 11.0, 0.04))
-    put(ceiling, (8.0, 5.0, 6.15), (15.4, 13.0, 0.04))
-    # Pool.
-    put(water, (6.0, -6.5, -0.3), (7.0, 3.2, 0.4))
-    put(stone, (6.0, -6.5, -0.05), (7.4, 3.6, 0.08))
-    # Stair, simple treads.
-    for i in range(16):
-        put(timber, (14.8, 7.2 + i * 0.22, 0.15 + i * 0.2), (1.2, 0.28, 0.08))
-    # Furniture. Real CC0 models, metres.
-    place_model("painted_wooden_sofa", "sofa", (3.6, 4.6, 0), 1.0, math.pi)
-    place_model("modern_arm_chair_01", "chair", (2.0, 5.4, 0), 1.0, 0.6)
-    place_model("modern_coffee_table_01", "table", (3.8, 5.6, 0), 1.0, 0)
-    rug = mat("rug", (0.42, 0.28, 0.18), 0.85)
-    put(rug, (3.6, 5.2, 0.025), (3.4, 2.4, 0.015))
-    place_model("fern_02", "roomplant", (1.6, 2.2, 0), 0.55, 0.2)
-    place_model("dining_table", "dining", (12.2, 3.4, 0), 1.0, 0)
-    place_model("dining_chair_02", "dchair", (11.2, 2.6, 0), 1.0, 0)
-    place_model("old_bed_frame", "bed", (4.6, 3.6, 3.22), 1.0, 0)
-    linen = mat("linen", (0.82, 0.78, 0.7), 0.7)
-    put(linen, (4.6, 3.6, 3.55), (1.9, 1.15, 0.16))
-    place_model("modern_ceiling_lamp_01", "lamp", (4.0, 4.8, 2.55), 1.0, 0, glow=True)
-    place_model("hanging_industrial_lamp", "pendant", (14.6, 8.5, 2.5), 1.0, 0, glow=True)
-    place_model("hanging_industrial_lamp", "pendant2", (4.5, 5.4, 5.7), 1.0, 0, glow=True)
-    # Tree.
-    place_model("island_tree_01", "tree", (-4.5, -2.0, 0), 1.0, 0.4)
-    place_model("fern_02", "fern", (1.5, -1.2, 0), 1.3, 0)
-    place_model("fern_02", "fern2", (14.0, -1.0, 0), 1.2, 1)
+    # Main bar, 16 x 12 x 3.2. South windows are openings.
+    wall_with_gaps(plaster, glass, frame, 0, 16, 0.1, 0, 3.2, [(4.0, 9.0, 0.2, 2.8), (10.0, 15.0, 0.4, 2.8)])
+    wall_run(plaster, 0, 16, 11.9, 0, 3.2)
+    put(stone, (0.08, 6.0, 1.6), (0.16, 12.0, 3.2))
+    put(plaster, (15.9, 2.0, 1.6), (0.2, 4.0, 3.2))
+    put(plaster, (15.9, 8.6, 1.6), (0.2, 6.8, 3.2))
+    put(glass, (15.9, 6.4, 1.5), (0.03, 2.4, 2.2))
+    y = 0.6
+    while y < 11.5:
+        put(timber, (-0.06, y, 1.7), (0.05, 0.06, 2.2))
+        y += 0.18
+    # Guest wing, lower roof at 2.9, offset to the east.
+    put(plaster, (19.5, 3.1, 1.45), (7.0, 0.2, 2.9))
+    put(plaster, (19.5, 11.9, 1.45), (7.0, 0.2, 2.9))
+    put(plaster, (22.9, 7.5, 1.45), (0.2, 9.0, 2.9))
+    put(glass, (22.85, 6.8, 1.4), (0.03, 3.6, 1.6))
+    put(slab, (19.5, 7.5, 2.8), (7.2, 9.2, 0.16))
+    # Stepped upper floor: narrower, cantilevered 2.2 m south, stops at x=11.
+    put(slab, (5.4, 2.8, 3.1), (11.4, 10.2, 0.2))
+    wall_with_gaps(plaster, glass, frame, -0.2, 11.0, -2.1, 3.2, 6.4, [(0.4, 6.8, 3.6, 6.0)])
+    wall_run(plaster, -0.2, 11.0, 7.7, 3.2, 6.4)
+    put(plaster, (-0.1, 2.8, 4.8), (0.2, 10.0, 3.2))
+    put(plaster, (10.9, 2.8, 4.8), (0.2, 10.0, 3.2))
+    put(slab, (5.4, 2.8, 6.52), (13.0, 11.6, 0.18))
+    put(frame, (5.4, -2.7, 6.25), (13.0, 0.1, 0.45))
+    put(glass, (5.4, -2.35, 3.75), (11.0, 0.03, 0.9))
+    # White ceilings and a warm cove, not a tinted soffit.
+    put(ceiling, (8.0, 6.0, 2.88), (15.6, 11.6, 0.05))
+    put(ceiling, (19.5, 7.5, 2.58), (6.6, 8.4, 0.04))
+    put(ceiling, (5.4, 2.8, 6.15), (10.6, 9.2, 0.05))
+    put(cove, (4.5, 3.5, 2.98), (6.0, 0.08, 0.04))
+    put(cove, (3.5, 1.5, 6.18), (5.0, 0.08, 0.04))
+    put(floor, (8.0, 6.0, 0.02), (15.6, 11.4, 0.03))
+    put(floor, (19.5, 7.5, 0.02), (6.4, 8.2, 0.03))
+    put(floor, (5.4, 2.6, 3.22), (10.6, 9.4, 0.03))
+    # Carport and car, west, in the wide hero.
+    put(slab, (-3.3, 5.2, 2.7), (6.2, 6.0, 0.1))
+    put(frame, (-6.2, 2.4, 1.35), (0.12, 0.12, 2.7))
+    put(frame, (-0.4, 2.4, 1.35), (0.12, 0.12, 2.7))
+    put(paint, (-3.4, 3.6, 0.62), (4.4, 1.85, 0.55))
+    for wx, wy in ((-4.8, 2.9), (-2.0, 2.9), (-4.8, 4.3), (-2.0, 4.3)):
+        put(paint, (wx, wy, 0.28), (0.55, 0.18, 0.55))
+    # Site.
+    put(grass, (8.0, 0.0, -0.06), (56.0, 46.0, 0.04))
+    patch = put(grass, (2.0, -8.5, -0.02), (18.0, 7.0, 0.02))
+    grass_blades(patch, blade)
+    put(slab, (7.5, -1.6, 0.01), (8.0, 2.4, 0.04))
+    put(water, (5.2, -5.6, -0.22), (6.4, 3.2, 0.32))
+    put(stone, (5.2, -5.6, -0.02), (7.0, 3.8, 0.06))
+    for i in range(14):
+        put(timber, (12.4, 8.2 + i * 0.24, 0.12 + i * 0.22), (1.1, 0.26, 0.06))
+    # Living. Sofa 02 is the modern fabric/leather sofa, not the painted antique.
+    place_model("sofa_02", "sofa", (4.2, 3.6, 0), 1.0, math.pi)
+    place_model("modern_arm_chair_01", "chair", (2.2, 4.6, 0), 1.0, 0.8)
+    place_model("modern_coffee_table_01", "table", (4.0, 4.8, 0), 1.0, 0)
+    put(rugm, (4.0, 4.2, 0.02), (3.6, 2.6, 0.015))
+    place_model("fern_02", "roomplant", (1.4, 1.6, 0), 0.5, 0.3)
+    place_model("dining_table", "dining", (12.4, 3.6, 0), 1.0, 0)
+    place_model("dining_chair_02", "dchair", (11.4, 2.8, 0), 1.0, 0.4)
+    place_model("modern_ceiling_lamp_01", "livlamp", (4.2, 4.0, 2.7), 1.0, 0, glow=True)
+    place_model("modern_ceiling_lamp_01", "stairlamp", (12.6, 9.4, 2.5), 1.0, 0, glow=True)
+    # Bedroom, fully furnished, on the upper floor.
+    place_model("old_bed_frame", "bed", (3.4, 1.6, 3.22), 1.0, math.pi / 2)
+    put(linen, (3.4, 1.6, 3.5), (1.2, 2.0, 0.16))
+    put(rugm, (3.6, 1.8, 3.23), (3.2, 2.6, 0.015))
+    place_model("side_table_01", "sideL", (1.6, 1.2, 3.22), 1.0, 0)
+    place_model("side_table_01", "sideR", (5.2, 1.2, 3.22), 1.0, 0)
+    place_model("desk_lamp_arm_01", "lampL", (1.6, 1.2, 3.7), 1.0, 0, glow=True)
+    place_model("desk_lamp_arm_01", "lampR", (5.2, 1.2, 3.7), 1.0, 0.4, glow=True)
+    place_model("modern_wooden_cabinet", "wardrobe", (8.6, 2.4, 3.22), 1.0, math.pi / 2)
+    place_model("modern_ceiling_lamp_01", "bedlamp", (3.6, 2.2, 5.6), 1.0, 0, glow=True)
+    place_model("island_tree_01", "tree", (16.5, -2.5, 0), 1.15, 0.6)
+    place_model("fern_02", "fern", (1.2, -3.4, 0), 1.2, 0)
+    place_model("fern_02", "fern2", (10.5, -3.2, 0), 1.1, 1)
 
 
 def main():
@@ -209,7 +251,7 @@ def main():
     scene.render.image_settings.file_format = "PNG"
     try:
         scene.view_settings.view_transform = "AgX"
-        scene.view_settings.look = "AgX - Medium High Contrast"
+        scene.view_settings.look = "AgX - Base Contrast"
     except TypeError:
         scene.view_settings.view_transform = "Filmic"
     world = bpy.data.worlds.new("sky")
@@ -222,21 +264,21 @@ def main():
     bg.inputs["Strength"].default_value = 0.55
     sun_data = bpy.data.lights.new("sun", "SUN")
     sun_data.energy = 5.0
-    sun_data.color = (1.0, 0.62, 0.35)
+    sun_data.color = (1.0, 0.78, 0.55)
     sun_data.angle = math.radians(8)
     sun = bpy.data.objects.new("sun", sun_data)
     scene.collection.objects.link(sun)
     sun.rotation_euler = (math.radians(72), 0.1, math.radians(35))
     for name, loc, energy, size in (
-        ("liv", (4.0, 4.0, 2.85), 180, 1.4),
-        ("din", (12.0, 3.2, 2.85), 100, 1.0),
-        ("bed", (4.5, 5.2, 6.0), 80, 0.8),
-        ("stair", (14.5, 8.5, 2.6), 70, 0.5),
+        ("liv", (4.2, 4.0, 2.55), 220, 1.8),
+        ("din", (12.4, 3.6, 2.9), 50, 1.2),
+        ("bed", (3.6, 2.0, 5.9), 40, 1.2),
+        ("stair", (12.6, 9.2, 2.7), 30, 0.6),
     ):
         data = bpy.data.lights.new(name, "AREA")
         data.energy = energy
         data.size = size
-        data.color = (1.0, 0.75, 0.5)
+        data.color = (1.0, 0.94, 0.86)
         obj = bpy.data.objects.new(name, data)
         scene.collection.objects.link(obj)
         obj.location = Vector(loc)

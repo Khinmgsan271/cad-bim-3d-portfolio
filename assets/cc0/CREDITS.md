@@ -14,6 +14,10 @@ These files are used as image textures and a sky on the Cycles renders. They are
 | `models/island_tree_01/` | [Poly Haven — Island Tree 01](https://polyhaven.com/a/island_tree_01) | CC0 |
 | `models/fern_02/` | [Poly Haven — Fern 02](https://polyhaven.com/a/fern_02) | CC0 |
 | `models/painted_wooden_sofa/` | [Poly Haven — Painted Wooden Sofa](https://polyhaven.com/a/painted_wooden_sofa) | CC0 |
+| `models/sofa_02/` | [Poly Haven — Sofa 02](https://polyhaven.com/a/sofa_02) | CC0 |
+| `models/side_table_01/` | [Poly Haven — Side Table 01](https://polyhaven.com/a/side_table_01) | CC0 |
+| `models/modern_wooden_cabinet/` | [Poly Haven — Modern Wooden Cabinet](https://polyhaven.com/a/modern_wooden_cabinet) | CC0 |
+| `models/desk_lamp_arm_01/` | [Poly Haven — Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | CC0 |
 | `models/modern_arm_chair_01/` | [Poly Haven — Modern Arm Chair 01](https://polyhaven.com/a/modern_arm_chair_01) | CC0 |
 | `models/modern_coffee_table_01/` | [Poly Haven — Modern Coffee Table 01](https://polyhaven.com/a/modern_coffee_table_01) | CC0 |
 | `models/dining_table/` | [Poly Haven — Dining Table](https://polyhaven.com/a/dining_table) | CC0 |
