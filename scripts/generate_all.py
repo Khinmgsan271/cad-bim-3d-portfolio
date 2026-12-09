@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from cadplatform.bim import generate as generate_bim
 from cadplatform.concept import generate_concepts
+from cadplatform.later import generate_later
 from cadplatform.cvdoc import write_cv
 from cadplatform.pdf2dxf import build_demo
 from cadplatform.phone import write_outputs
@@ -28,6 +29,7 @@ def main() -> int:
     png = not args.no_png
     generate(root / "projects" / "01-luxury-villa" / "output", png=png)
     generate_concepts(root)
+    generate_later(root)
     build_demo(root / "projects" / "04-pdf-to-dxf" / "demo")
     generate_bim(root / "projects" / "07-federated-bim" / "output")
     write_outputs(root / "projects" / "09-smartphone" / "output")

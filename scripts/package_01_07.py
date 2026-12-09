@@ -150,9 +150,9 @@ def main() -> None:
             "hero": hero["path"],
             "hero_caption": "Exterior · Cycles · presentation model",
             "interiors": [
-                (living["path"], "Living, eye 1.6 m · massing"),
-                (stair["path"], "Stair hall · massing"),
-                (gallery["path"], "Gallery, first floor · massing"),
+                (living["path"], "Living · Cycles, timber floor"),
+                (stair["path"], "Stair · Cycles"),
+                (gallery["path"], "Gallery · Cycles"),
             ],
             "plan_a": str(villa / "presentation" / "board" / "plan-gf.png"),
             "plan_b": str(villa / "presentation" / "board" / "plan-ff.png"),

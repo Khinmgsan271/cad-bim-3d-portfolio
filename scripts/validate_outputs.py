@@ -139,6 +139,7 @@ def validate_tree(root: Path) -> dict:
         ("seismic_v", root / "projects" / "03-seismic-house" / "output" / "summary.json"),
         ("earth_cut", root / "projects" / "05-highway" / "output" / "summary.json"),
         ("drain_q", root / "projects" / "06-drainage" / "output" / "summary.json"),
+        ("pad_fill", root / "projects" / "08-pad-takeoff" / "output" / "summary.json"),
     ):
         if folder.exists():
             payload = json.loads(folder.read_text(encoding="utf-8"))
@@ -148,6 +149,8 @@ def validate_tree(root: Path) -> dict:
                 concepts[key] = payload["base_shear_kN"]
             elif key == "earth_cut":
                 concepts[key] = payload["cut_m3"]
+            elif key == "pad_fill":
+                concepts[key] = payload["fill_m3"]
             else:
                 concepts[key] = payload["pipes"][-1]["Q_total_m3s"]
     if concepts:

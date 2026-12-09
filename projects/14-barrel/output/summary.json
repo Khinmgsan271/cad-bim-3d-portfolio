@@ -1,0 +1,11 @@
+{
+  "lod_faces": {
+    "Barrel-lod0": 64,
+    "Barrel-lod1": 24
+  },
+  "radius_m": 0.28,
+  "height_m": 0.72,
+  "assumptions": [
+    "Concept study. Educational, not stamped engineering, not for construction."
+  ]
+}

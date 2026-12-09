@@ -1,0 +1,12 @@
+{
+  "dxf": "/workspace/projects/01-luxury-villa/output/LanternCourtHouse-model.dxf",
+  "entities": 1193,
+  "layers": 22,
+  "empty_layers": [
+    "A-DETL",
+    "A-SITE",
+    "A-TTLB",
+    "Defpoints"
+  ],
+  "audit_errors": 0
+}

@@ -57,6 +57,16 @@ def main() -> None:
         SITE / "07",
         {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4"},
     )
+    for number, folder, suffixes in (
+        ("08", "08-pad-takeoff", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
+        ("10", "10-reading-room", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
+        ("11", "11-desk-lamp", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".zip"}),
+        ("12", "12-stool", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".zip"}),
+        ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".zip"}),
+        ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".zip"}),
+        ("15", "15-cad-cli", {".png", ".pdf", ".json", ".zip"}),
+    ):
+        copy_tree(ROOT / "projects" / folder / "output", SITE / number, suffixes)
     copy_tree(
         ROOT / "projects" / "09-smartphone" / "output",
         SITE / "09",

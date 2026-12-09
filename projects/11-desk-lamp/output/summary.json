@@ -1,0 +1,14 @@
+{
+  "triangles": 1576,
+  "volume_mm3": 178606.9,
+  "parts": [
+    "base",
+    "stem",
+    "arm",
+    "shade"
+  ],
+  "assumptions": [
+    "One fused solid for the study file.",
+    "Concept study. Educational, not stamped engineering, not for construction."
+  ]
+}
