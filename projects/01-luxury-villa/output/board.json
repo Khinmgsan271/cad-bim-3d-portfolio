@@ -38,7 +38,151 @@
     "discipline_caption": "Court, looking west \u00b7 no discipline split",
     "wall": "projects/01-luxury-villa/output/presentation/sheets/A-501.png",
     "stair": "projects/01-luxury-villa/output/presentation/sheets/A-502.png",
-    "detail_caption": "Wall section A-501 \u00b7 Stair A-502 \u00b7 1:20",
+    "detail_caption": "Wall section A-501 and stair A-502 (1:20)",
+    "door_caption": "Door schedule, grouped from the model",
+    "door_headers": [
+      "TYPE",
+      "W mm",
+      "H mm",
+      "QTY"
+    ],
+    "door_rows": [
+      [
+        "door",
+        "700",
+        "2100",
+        "4"
+      ],
+      [
+        "door",
+        "800",
+        "2100",
+        "2"
+      ],
+      [
+        "door",
+        "900",
+        "2100",
+        "11"
+      ],
+      [
+        "door",
+        "900",
+        "2400",
+        "1"
+      ],
+      [
+        "door",
+        "1000",
+        "2400",
+        "1"
+      ],
+      [
+        "door",
+        "1200",
+        "2100",
+        "1"
+      ],
+      [
+        "slider",
+        "2400",
+        "2400",
+        "2"
+      ],
+      [
+        "slider",
+        "2800",
+        "2400",
+        "2"
+      ]
+    ],
+    "window_caption": "Window schedule, grouped from the model",
+    "window_headers": [
+      "TYPE",
+      "W mm",
+      "H mm",
+      "QTY"
+    ],
+    "window_rows": [
+      [
+        "window",
+        "800",
+        "700",
+        "1"
+      ],
+      [
+        "window",
+        "900",
+        "600",
+        "1"
+      ],
+      [
+        "window",
+        "1200",
+        "900",
+        "1"
+      ],
+      [
+        "window",
+        "1200",
+        "1000",
+        "1"
+      ],
+      [
+        "window",
+        "1500",
+        "1200",
+        "1"
+      ],
+      [
+        "window",
+        "1800",
+        "1500",
+        "10"
+      ],
+      [
+        "window",
+        "1800",
+        "1600",
+        "1"
+      ],
+      [
+        "window",
+        "1800",
+        "1800",
+        "3"
+      ],
+      [
+        "window",
+        "2000",
+        "1500",
+        "1"
+      ],
+      [
+        "window",
+        "2000",
+        "1800",
+        "1"
+      ],
+      [
+        "window",
+        "2000",
+        "2400",
+        "1"
+      ],
+      [
+        "window",
+        "2100",
+        "1200",
+        "1"
+      ],
+      [
+        "window",
+        "2400",
+        "1800",
+        "1"
+      ]
+    ],
     "summary": [
       "14 A3 sheets plus the model DXF, audited with ezdxf.",
       "Each DXF converted to AutoCAD 2018 DWG (AC1032) and opened back.",

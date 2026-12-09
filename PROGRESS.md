@@ -12,7 +12,12 @@
 
 - 07 federated IFC4: architecture, structure and MEP, quantity CSV, clash list, and a GLB of the three models. IfcOpenShell validation reports no errors. Hard clashes in the delivered model: 0. The GLB is also exported as glTF, OBJ and a Blender file. A presentation board uses Eevee frames of that GLB.
 - 09 Kite S1: CadQuery STEP, STL, GLB, Eevee stills and a turntable.
-- 01 presentation board, and AutoCAD 2018 DWG for the model and all 14 sheets. Each DWG reopened with matching entity counts. Recorded in `projects/01-luxury-villa/output/dwg-qa.json`.
+- 01 presentation board, and AutoCAD 2018 DWG for the model and all 14 sheets. Each DWG reopened with matching entity counts. Recorded in `projects/01-luxury-villa/output/dwg-qa.json`. The board now includes the door and window quantities grouped from that model.
+- 02 Courtline Tower: 40 m by 32 m plate, 12 floors, GFA 15,360 m², 8 m grid, core and four risers. Sheets, DWG, GLB and a board.
+- 03 Ring Tie House: 10 m by 8 m, six columns. Base shear 108.24 kN from an assumed Cs of 0.12. Drift 2.41 mm. Educational, not a code design.
+- 04 board: the real source PDF and the converted DXF. Max error on that demo is 0 mm. The DWG is that DXF saved as AC1032.
+- 05 Short Corridor: 600 m, curve length 157.08 m, end-area cut 4,926.6 m³ and fill 12,816.2 m³. Ground is a function in the script.
+- 06 Three Catchment Drain: three rectangles, rational method, 450 mm pipes because that is the size whose Manning capacity exceeds the flow.
 
 ## Not in this issue
 - 15 batch CAD/BIM library (layer check, title-block fill, quantity export) beyond the generators already used for 01 and 04.

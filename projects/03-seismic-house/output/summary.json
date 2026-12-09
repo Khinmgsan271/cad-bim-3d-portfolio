@@ -1,0 +1,27 @@
+{
+  "area_m2": 80.0,
+  "height_m": 3.0,
+  "columns": 6,
+  "column_mm": 300,
+  "slab_kN": 300.0,
+  "beams_kN": 90.0,
+  "walls_kN": 432.0,
+  "roof_kN": 40.0,
+  "live_kN": 160.0,
+  "seismic_weight_kN": 902.0,
+  "Cs": 0.12,
+  "base_shear_kN": 108.24,
+  "drift_mm": 2.41,
+  "drift_ratio": 0.0008,
+  "assumptions": [
+    "Single storey, 10 m by 8 m, six 300 mm columns, 3.0 m high.",
+    "Wall weight has no opening deduction, so it is high.",
+    "Cs = 0.12 is an assumed coefficient for this exercise, not a site spectrum.",
+    "E = 25 GPa. Columns are fixed top and bottom. Beams are taken as rigid.",
+    "Concept study. Educational, not stamped engineering, not for construction."
+  ],
+  "mesh": {
+    "vertices": 88,
+    "triangles": 132
+  }
+}

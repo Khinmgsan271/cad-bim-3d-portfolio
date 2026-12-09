@@ -91,7 +91,15 @@ def audit(doc: ezdxf.Drawing) -> list[str]:
     return [str(e) for e in auditor.errors]
 
 
-def draw_titleblock(msp, number: str, title: str, scale: str) -> None:
+def draw_titleblock(
+    msp,
+    number: str,
+    title: str,
+    scale: str,
+    project: str = "LANTERN COURT HOUSE",
+    study_id: str = "LC-27",
+    subtitle: str = "Independent design study  ·  Bangkok climate",
+) -> None:
     """ISO-like title strip along the bottom of an A3 sheet. Paper millimetres."""
     layer = {"layer": "A-TTLB"}
     msp.add_lwpolyline(
@@ -118,14 +126,14 @@ def draw_titleblock(msp, number: str, title: str, scale: str) -> None:
         )
         ent.set_placement((x, y), align=halign)
 
-    label("LANTERN COURT HOUSE", 12, 36, 3.4, True)
-    label("Independent design study  ·  Bangkok climate", 12, 30, 2.0)
+    label(project, 12, 36, 3.4, True)
+    label(subtitle, 12, 30, 2.0)
     label(title, 12, 17, 3.0, True)
     label("NOT A COMMISSION  ·  NOT FOR CONSTRUCTION", 12, 12, 1.8)
     label("DRAWN", 254, 40, 1.6)
     label("Khin Mg San", 254, 34, 2.4, True)
     label("STUDY ID", 254, 22, 1.6)
-    label("LC-27", 254, 16, 2.4, True)
+    label(study_id, 254, 16, 2.4, True)
     label("SHEET", 324, 40, 1.6)
     label(number, 324, 33, 3.2, True)
     label("SCALE", 324, 22, 1.6)
@@ -134,9 +142,11 @@ def draw_titleblock(msp, number: str, title: str, scale: str) -> None:
     label("P01", 374, 33, 2.6, True)
     label("DATE", 374, 22, 1.6)
     label("2026-12-09", 374, 16, 2.0)
-    total = len(drawing_index())
-    index = next(i for i, row in enumerate(drawing_index(), start=1) if row["number"] == number)
-    label(f"{index} / {total}", 391, 40, 1.7, align="mc")
+    numbers = [row["number"] for row in drawing_index()]
+    if number in numbers and project == "LANTERN COURT HOUSE":
+        label(f"{numbers.index(number) + 1} / {len(numbers)}", 391, 40, 1.7, align="mc")
+    else:
+        label("STUDY", 391, 40, 1.7, align="mc")
 
 
 PLOT_CONFIG = Configuration(

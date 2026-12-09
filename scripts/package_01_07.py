@@ -10,10 +10,21 @@ import sys
 import zipfile
 from pathlib import Path
 
+from collections import Counter
+
 from compose_boards import compose, villa_sheets
+from cadplatform.study_house import openings
 
 ROOT = Path(__file__).resolve().parents[1]
 BLENDER = "blender"
+
+
+def _opening_rows(kinds: set[str]) -> list[list[str]]:
+    groups = Counter()
+    for opening in openings():
+        if opening.kind in kinds:
+            groups[(opening.kind, int(opening.width), int(opening.height))] += 1
+    return [[kind, str(width), str(height), str(qty)] for (kind, width, height), qty in sorted(groups.items())]
 
 
 def b(x_mm, y_mm, z_mm):
@@ -57,7 +68,10 @@ def zip_files(dest: Path, root: Path, paths: list[Path]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--render-only", action="store_true")
+    parser.add_argument("--compose-only", action="store_true")
     args = parser.parse_args()
+    if args.compose_only:
+        args.render_only = True
     if not args.render_only:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "export_dwg.py")], check=True)
         villa_sheets(ROOT)
@@ -74,15 +88,16 @@ def main() -> None:
     gallery = view(views, "gallery", b(5600, 6400, 5600), b(10000, 6400, 2200), 24, [800, 560])
     iso = view(views, "isometric", b(34000, -16000, 22000), b(7750, 6300, 3500), 38, [900, 720])
     court = view(views, "court", b(8600, 5200, 1600), b(8600, 7800, 5500), 24, [900, 720])
-    render(
-        {
-            "glb": str(villa / "LanternCourtHouse-massing.glb"),
-            "blend": str(villa / "LanternCourtHouse-massing.blend"),
-            "obj": str(villa / "LanternCourtHouse-massing.obj"),
-            "gltf": str(villa / "LanternCourtHouse-massing.gltf"),
-            "views": [hero, living, stair, gallery, iso, court],
-        }
-    )
+    if not args.compose_only:
+        render(
+            {
+                "glb": str(villa / "LanternCourtHouse-massing.glb"),
+                "blend": str(villa / "LanternCourtHouse-massing.blend"),
+                "obj": str(villa / "LanternCourtHouse-massing.obj"),
+                "gltf": str(villa / "LanternCourtHouse-massing.gltf"),
+                "views": [hero, living, stair, gallery, iso, court],
+            }
+        )
 
     bim = ROOT / "projects" / "07-federated-bim" / "output"
     bviews = bim / "presentation" / "views"
@@ -92,7 +107,8 @@ def main() -> None:
     bgallery = view(bviews, "gallery", gallery["eye"], gallery["target"], 28, [800, 560])
     biso = view(bviews, "isometric", iso["eye"], iso["target"], 45, [900, 720])
     exploded = view(bviews, "exploded", b(42000, -18000, 28000), b(7750, 6300, 10000), 32, [900, 720])
-    render(
+    if not args.compose_only:
+        render(
         {
             "glb": str(bim / "LanternCourtHouse-federated.glb"),
             "blend": str(bim / "LanternCourtHouse-federated.blend"),
@@ -154,7 +170,13 @@ def main() -> None:
             "discipline_caption": "Court, looking west · no discipline split",
             "wall": str(sheets["A-501"]),
             "stair": str(sheets["A-502"]),
-            "detail_caption": "Wall section A-501 · Stair A-502 · 1:20",
+            "detail_caption": "Wall section A-501 and stair A-502 (1:20)",
+            "door_caption": "Door schedule, grouped from the model",
+            "door_headers": ["TYPE", "W mm", "H mm", "QTY"],
+            "door_rows": _opening_rows({"door", "slider"}),
+            "window_caption": "Window schedule, grouped from the model",
+            "window_headers": ["TYPE", "W mm", "H mm", "QTY"],
+            "window_rows": _opening_rows({"window"}),
             "summary": [
                 "14 A3 sheets plus the model DXF, audited with ezdxf.",
                 "Each DXF converted to AutoCAD 2018 DWG (AC1032) and opened back.",

@@ -28,9 +28,29 @@ def main() -> None:
         {".dxf", ".dwg", ".pdf", ".svg", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
     )
     copy_tree(
+        ROOT / "projects" / "02-commercial-tower" / "output",
+        SITE / "02",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "03-seismic-house" / "output",
+        SITE / "03",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
         ROOT / "projects" / "04-pdf-to-dxf" / "demo",
         SITE / "04",
-        {".dxf", ".pdf", ".json"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "05-highway" / "output",
+        SITE / "05",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
+    )
+    copy_tree(
+        ROOT / "projects" / "06-drainage" / "output",
+        SITE / "06",
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip"},
     )
     copy_tree(
         ROOT / "projects" / "07-federated-bim" / "output",

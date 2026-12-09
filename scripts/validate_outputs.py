@@ -133,6 +133,25 @@ def validate_tree(root: Path) -> dict:
             problems.append("federated GLB missing")
         if not (bim / "quantities.csv").exists():
             problems.append("quantity CSV missing")
+    concepts = {}
+    for key, folder in (
+        ("tower_gfa", root / "projects" / "02-commercial-tower" / "output" / "summary.json"),
+        ("seismic_v", root / "projects" / "03-seismic-house" / "output" / "summary.json"),
+        ("earth_cut", root / "projects" / "05-highway" / "output" / "summary.json"),
+        ("drain_q", root / "projects" / "06-drainage" / "output" / "summary.json"),
+    ):
+        if folder.exists():
+            payload = json.loads(folder.read_text(encoding="utf-8"))
+            if key == "tower_gfa":
+                concepts[key] = payload["gfa_m2"]
+            elif key == "seismic_v":
+                concepts[key] = payload["base_shear_kN"]
+            elif key == "earth_cut":
+                concepts[key] = payload["cut_m3"]
+            else:
+                concepts[key] = payload["pipes"][-1]["Q_total_m3s"]
+    if concepts:
+        facts["concepts"] = concepts
     facts["problems"] = problems
     return facts
 
@@ -243,6 +262,8 @@ def main() -> int:
             problems.append("massing vertex counts differ")
         if facts.get("hard_clashes") != other.get("hard_clashes"):
             problems.append("hard clash counts differ")
+        if facts.get("concepts") != other.get("concepts"):
+            problems.append("concept study totals differ")
     if problems:
         print("VALIDATION FAILED")
         for item in problems:

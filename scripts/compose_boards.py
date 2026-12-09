@@ -27,6 +27,7 @@ INK = (28, 32, 38)
 MUTED = (92, 98, 110)
 PAPER = (236, 238, 242)
 RULE = (186, 196, 210)
+GOLD = (184, 138, 42)
 
 
 def plot_sheet(dxf: Path, dest: Path, dpi: int = 130) -> None:
@@ -71,15 +72,16 @@ def fit(path: Path, size):
 
 
 def panel(base, box, caption):
+    """White panel with a gold index mark and the caption as a header."""
     draw = ImageDraw.Draw(base)
     x0, y0, x1, y1 = box
     draw.rectangle(box, fill=WHITE, outline=NAVY, width=2)
-    cap_h = 34 if caption else 0
+    head = 34 if caption else 0
     if caption:
-        draw.rectangle((x0 + 2, y1 - cap_h, x1 - 2, y1 - 2), fill=(246, 247, 249))
-        face = font(15)
-        draw.text((x0 + 10, y1 - cap_h + 8), caption, font=face, fill=INK)
-    return (x0 + 8, y0 + 8, x1 - 8, y1 - 8 - cap_h)
+        draw.rectangle((x0 + 2, y0 + 2, x1 - 2, y0 + head), fill=(247, 245, 240))
+        draw.rectangle((x0 + 10, y0 + 9, x0 + 24, y0 + 23), fill=GOLD)
+        draw.text((x0 + 32, y0 + 7), caption, font=font(15, True), fill=NAVY)
+    return (x0 + 8, y0 + 8 + head, x1 - 8, y1 - 8)
 
 
 def paint_image(base, box, path, caption):
@@ -95,6 +97,38 @@ def paint_pair(base, box, left, right, caption):
     height = frame[3] - frame[1]
     base.paste(fit(Path(left), (width, height)), (frame[0], frame[1]))
     base.paste(fit(Path(right), (width, height)), (frame[0] + width + gap, frame[1]))
+
+
+def paint_table(base, box, caption, headers, rows):
+    frame = panel(base, box, caption)
+    draw = ImageDraw.Draw(base)
+    face = font(13)
+    bold = font(13, True)
+    x0, y0, x1, y1 = frame
+    widths = []
+    usable = x1 - x0
+    for index, header in enumerate(headers):
+        longest = draw.textlength(header, font=bold)
+        for row in rows:
+            longest = max(longest, draw.textlength(str(row[index]), font=face))
+        widths.append(longest + 14)
+    scale = min(1.0, usable / max(sum(widths), 1))
+    widths = [int(w * scale) for w in widths]
+    y = y0
+    for col, header in enumerate(headers):
+        x = x0 + sum(widths[:col])
+        draw.text((x, y), header, font=bold, fill=NAVY)
+    y += 20
+    draw.line((x0, y, x0 + sum(widths), y), fill=GOLD, width=2)
+    y += 4
+    for row in rows:
+        if y + 16 > y1:
+            draw.text((x0, y), "Full table is on the sheet.", font=face, fill=MUTED)
+            break
+        for col, value in enumerate(row):
+            x = x0 + sum(widths[:col])
+            draw.text((x, y), str(value), font=face, fill=INK)
+        y += 16
 
 
 def paint_summary(base, box, lines):
@@ -169,8 +203,12 @@ def compose(meta, cells, dest_png: Path, dest_pdf: Path) -> None:
     for index in range(4):
         x0 = content_x + index * (col_w + gap)
         bots.append((x0, bot_y, x0 + col_w, bot_y + bot_h))
-    paint_image(board, bots[0], cells["iso"], cells["iso_caption"])
-    paint_image(board, bots[1], cells["discipline"], cells["discipline_caption"])
+    if cells.get("door_rows"):
+        paint_table(board, bots[0], cells["door_caption"], cells["door_headers"], cells["door_rows"])
+        paint_table(board, bots[1], cells["window_caption"], cells["window_headers"], cells["window_rows"])
+    else:
+        paint_image(board, bots[0], cells["iso"], cells["iso_caption"])
+        paint_image(board, bots[1], cells["discipline"], cells["discipline_caption"])
     paint_pair(board, bots[2], cells["wall"], cells["stair"], cells["detail_caption"])
     paint_summary(board, bots[3], cells["summary"])
     dest_png.parent.mkdir(parents=True, exist_ok=True)
@@ -189,6 +227,44 @@ def compose(meta, cells, dest_png: Path, dest_pdf: Path) -> None:
 
     record = {"png": dest_png.name, "pdf": dest_pdf.name, "size": [3000, 2000], "sources": portable(cells)}
     dest_png.with_name("board.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    print("board", dest_png, board.size)
+
+
+def _paint_cell(base, box, cell):
+    caption = cell.get("caption", "")
+    if cell.get("image") and cell.get("image_b"):
+        paint_pair(base, box, cell["image"], cell["image_b"], caption)
+    elif cell.get("image"):
+        paint_image(base, box, cell["image"], caption)
+    elif cell.get("headers"):
+        paint_table(base, box, caption, cell["headers"], cell["rows"])
+    else:
+        paint_summary(base, box, cell.get("lines", []))
+
+
+def compose_grid(meta, rows, dest_png: Path, dest_pdf: Path) -> None:
+    """Left navy title, then a grid of labelled panels. Row 0 is the hero row."""
+    board = Image.new("RGB", (3000, 2000), PAPER)
+    paint_title(board, meta)
+    content_x = 624
+    content_w = 3000 - content_x - 16
+    gap = 12
+    top = 16
+    bottom = 1984
+    weights = [1.35] + [1.0] * (len(rows) - 1)
+    total = sum(weights)
+    usable = bottom - top - gap * (len(rows) - 1)
+    y = top
+    for row, weight in zip(rows, weights):
+        height = int(usable * weight / total)
+        width = (content_w - gap * (len(row) - 1)) // max(len(row), 1)
+        for index, cell in enumerate(row):
+            x0 = content_x + index * (width + gap)
+            _paint_cell(board, (x0, y, x0 + width, y + height), cell)
+        y += height + gap
+    dest_png.parent.mkdir(parents=True, exist_ok=True)
+    board.save(dest_png, "PNG")
+    board.save(dest_pdf, "PDF", resolution=150.0)
     print("board", dest_png, board.size)
 
 

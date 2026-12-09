@@ -1,0 +1,27 @@
+{
+  "name": "Courtline Tower",
+  "floors": 12,
+  "office_floors": 11,
+  "footprint_m2": 1280.0,
+  "gfa_m2": 15360.0,
+  "height_m": 46.8,
+  "bay_m": 8.0,
+  "grid_x": 6,
+  "grid_y": 5,
+  "columns_per_floor": 30,
+  "core_m": [
+    12.0,
+    10.0
+  ],
+  "assumptions": [
+    "Concept site, not surveyed. No client.",
+    "12 floors: one 5.0 m retail storey and 11 office storeys at 3.8 m.",
+    "GFA is the full plate times the floor count. The core is inside that plate.",
+    "Columns are 600 mm squares on an 8 m grid. Not a structural design.",
+    "Risers are coordination boxes: one plumbing, one electrical, two HVAC shafts."
+  ],
+  "mesh": {
+    "vertices": 3008,
+    "triangles": 4512
+  }
+}
