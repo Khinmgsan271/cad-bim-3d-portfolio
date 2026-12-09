@@ -13,6 +13,7 @@ import ezdxf
 from ezdxf.enums import TextEntityAlignment
 
 from cadplatform.dxfutil import Pen, audit, draw_titleblock, export_plots, new_doc
+from cadplatform.massing import write_massing
 from cadplatform.study_house import (
     AX,
     AY,
@@ -149,6 +150,60 @@ def draw_opening_symbol(pen: Pen, opening, wall) -> None:
     pen.arc(hx, hy, width, a0, a1, "A-DOOR", 18)
 
 
+def _tag_xy(opening, wall) -> tuple[float, float]:
+    """Place the tag in the room, clear of the wall poche."""
+    mx = (opening.x0 + opening.x1) / 2
+    my = (opening.y0 + opening.y1) / 2
+    gap = 480
+    if wall.face == "S":
+        return mx, wall.y1 + gap
+    if wall.face == "N":
+        return mx, wall.y0 - gap
+    if wall.face == "W":
+        return wall.x1 + gap, my
+    if wall.face == "E":
+        return wall.x0 - gap, my
+    if wall.horizontal:
+        return mx, wall.y1 + gap
+    return wall.x1 + gap, my
+
+
+def _room_label(room) -> tuple[str, float, float]:
+    """Short name and a point that stays inside the room."""
+    names = {
+        ("GF", "Covered court"): "COVERED",
+        ("GF", "Courtyard"): "COURT",
+        ("GF", "Guest bedroom"): "GUEST BED",
+        ("GF", "Stair hall"): "HALL",
+        ("FF", "Master bedroom"): "MASTER",
+        ("FF", "Bedroom 2"): "BED 2",
+        ("FF", "Bedroom 3"): "BED 3",
+        ("FF", "Open to below"): "VOID",
+    }
+    label = names.get((room.storey, room.name), room.name.upper())
+    cx = (room.x0 + room.x1) / 2
+    cy = (room.y0 + room.y1) / 2
+    if room.name == "Stair hall":
+        cy = 8900
+    elif room.name == "Family":
+        cy = 11900
+    elif room.name == "Gallery":
+        cy = 6400
+    elif room.name == "Dressing":
+        cy = 6200
+    elif room.name == "Ensuite":
+        cy = 6800
+    elif room.name == "Covered court":
+        cy = 7000
+    elif room.name == "Courtyard":
+        cy = 6400
+    elif room.name == "Laundry":
+        cy = 5600
+    elif room.name == "WC":
+        cy = 7200
+    return label, cx, cy
+
+
 def draw_plan(pen: Pen, storey: str, heading: str) -> None:
     draw_grids(pen)
     storey_walls = [w for w in walls() if w.storey == storey and w.kind in {"external", "internal", "partition"}]
@@ -161,7 +216,8 @@ def draw_plan(pen: Pen, storey: str, heading: str) -> None:
         for opening in holes:
             if opening.wall_id == wall.id:
                 draw_opening_symbol(pen, opening, wall)
-                pen.text(opening.tag, (opening.x0 + opening.x1) / 2, (opening.y0 + opening.y1) / 2 + (280 if wall.horizontal else 0), 220, "A-ANNO")
+                tx, ty = _tag_xy(opening, wall)
+                pen.text(opening.tag, tx, ty, 180, "A-ANNO")
     draw_columns(pen)
 
     if storey == "GF":
@@ -175,11 +231,11 @@ def draw_plan(pen: Pen, storey: str, heading: str) -> None:
         vx0, vy0, vx1, vy1 = VOID_ROOM
         pen.line(vx0, vy0, vx1, vy1, "A-HIDN", 18)
         pen.line(vx0, vy1, vx1, vy0, "A-HIDN", 18)
-        pen.text("OPEN TO BELOW", (vx0 + vx1) / 2, (vy0 + vy1) / 2, 320, "A-ANNO", bold=True)
+        pen.text("OPEN TO BELOW", (vx0 + vx1) / 2, (vy0 + vy1) / 2, 220, "A-ANNO", bold=True)
         cx0, cy0, cx1, cy1 = COURT_ROOM
         pen.line(cx0, cy0, cx1, cy1, "A-HIDN", 18)
         pen.line(cx0, cy1, cx1, cy0, "A-HIDN", 18)
-        pen.text("OPEN TO SKY", (cx0 + cx1) / 2, (cy0 + cy1) / 2, 320, "A-ANNO", bold=True)
+        pen.text("OPEN TO SKY", (cx0 + cx1) / 2, (cy0 + cy1) / 2 - 600, 220, "A-ANNO", bold=True)
         _draw_rails(pen)
         _draw_stair(pen, up=False)
 
@@ -188,19 +244,13 @@ def draw_plan(pen: Pen, storey: str, heading: str) -> None:
             continue
         if room.name in {"Open to below", "Courtyard void"}:
             continue
-        cx = (room.x0 + room.x1) / 2
-        cy = (room.y0 + room.y1) / 2
-        # Keep the stair-hall name off the flight, and separate the two court labels.
-        if room.name == "Stair hall":
-            cy = 9600
-        elif room.name == "Family":
-            cy = 12050
-        elif room.name == "Covered court":
-            cy += 500
-        elif room.name == "Courtyard":
-            cy -= 400
-        pen.text(room.name.upper(), cx, cy + 180, 300, "A-ANNO", bold=True)
-        pen.text(f"{room.area:.1f} m²", cx, cy - 200, 220, "A-ANNO")
+        if room.name == "Balcony":
+            continue
+        label, cx, cy = _room_label(room)
+        narrow = (room.x1 - room.x0) < 3200 or (room.y1 - room.y0) < 2800
+        name_h = 200 if narrow else 260
+        pen.text(label, cx, cy + 160, name_h, "A-ANNO", bold=True)
+        pen.text(f"{room.area:.1f} m²", cx, cy - 180, 180, "A-ANNO")
 
     for item in furniture():
         if item["storey"] != storey:
@@ -751,6 +801,91 @@ def sheet_details():
     return doc
 
 
+def sheet_stair():
+    """Six treads of the real stair, at 1:20. Riser and going match the model."""
+    doc, msp = _sheet("A-502", "Stair detail", "1:20", 20)
+    pen = Pen(msp, (50, 90), 20)
+    x = 0.0
+    z = 0.0
+    for i in range(6):
+        z_top = z + STAIR_RISER
+        x1 = x + STAIR_TREAD
+        pen.hatch_ansi(x, z_top - 150, x1, z_top, scale=3)
+        pen.rect(x, z_top - 150, x1, z_top, "A-DETL", 50)
+        pen.line(x, z, x, z_top, "A-DETL", 35)
+        pen.line(x, z_top, x1, z_top, "A-DETL", 35)
+        x, z = x1, z_top
+    pen.dim_v(0, STAIR_RISER, 0, -500)
+    pen.dim_h(0, STAIR_TREAD, STAIR_RISER, 400)
+    pen.text("RISER 180", -200, STAIR_RISER / 2, 160, "A-ANNO", align="mr")
+    pen.text("GOING 260", STAIR_TREAD / 2, STAIR_RISER + 700, 160, "A-ANNO")
+    pen.text("SIX TREADS OF THE FLIGHT", 700, 1500, 180, "A-ANNO", bold=True)
+    pen.text("20 risers × 180.  19 goings × 260.  Width 1100.", 0, -280, 140, "A-ANNO", align="ml")
+    pen.text("Study detail. Not a specification.", 0, -520, 130, "A-ANNO", align="ml")
+    # Plan of one tread.
+    pen2 = Pen(msp, (250, 110), 20)
+    pen2.rect(0, 0, STAIR_TREAD, 1100, "A-DETL", 50)
+    pen2.dim_h(0, STAIR_TREAD, 0, -400)
+    pen2.dim_v(0, 1100, STAIR_TREAD, 400)
+    pen2.text("TREAD PLAN", 130, 1400, 180, "A-ANNO", bold=True)
+    pen2.text("1100 mm between strings", 130, -700, 150, "A-ANNO")
+    return doc
+
+
+def sheet_jamb():
+    """Door jamb and threshold at 1:5, using the 200 mm external wall."""
+    doc, msp = _sheet("A-503", "Door jamb and threshold", "1:5", 5)
+    # Section through the threshold. x = thickness, y = height.
+    pen = Pen(msp, (36, 120), 5)
+    pen.hatch_ansi(0, 0, 200, 400, scale=1.2)
+    pen.rect(0, 0, 200, 400, "A-DETL", 50)
+    pen.line(-15, 0, -15, 400, "A-DETL", 18)
+    pen.line(215, 0, 215, 400, "A-DETL", 18)
+    pen.hatch_ansi(-300, -150, 500, 0, scale=1.2)
+    pen.rect(-300, -150, 500, 0, "A-DETL", 35)
+    # Threshold and door leaf, 40 mm thick, opening inward (+x is inside).
+    pen.rect(200, 0, 240, 20, "A-DOOR", 25)
+    pen.rect(210, 20, 250, 380, "A-DOOR", 35)
+    pen.dim_h(0, 200, 0, -280)
+    pen.dim_v(0, 20, 250, 200)
+    pen.text("JAMB — EW1 200 + 15 PLASTER", 0, 520, 70, "A-ANNO", bold=True)
+    pen.text("THRESHOLD 20", 360, 40, 55, "A-ANNO", align="ml")
+    pen.text("DOOR LEAF 40", 360, 200, 55, "A-ANNO", align="ml")
+    pen.text("150 GROUND SLAB", 0, -220, 55, "A-ANNO")
+    pen.text("Nominal sizes from the door schedule. Study detail, not a specification.", 0, -400, 48, "A-ANNO", align="ml")
+    # Plan of the jamb.
+    pen2 = Pen(msp, (230, 130), 5)
+    pen2.hatch_ansi(0, 0, 200, 700, scale=1.2)
+    pen2.rect(0, 0, 200, 700, "A-DETL", 50)
+    pen2.line(40, 0, 40, 700, "A-GLAZ", 18)
+    pen2.line(160, 0, 160, 700, "A-GLAZ", 18)
+    pen2.dim_h(0, 200, 0, -250)
+    pen2.text("PLAN AT JAMB", 100, 850, 70, "A-ANNO", bold=True)
+    pen2.text("Frame drawn at 40 mm each side.", 100, -450, 48, "A-ANNO")
+    return doc
+
+
+def sheet_footing():
+    """Pad footing at the size used in the study model. Not engineered."""
+    doc, msp = _sheet("A-504", "Conceptual pad footing", "1:20", 20)
+    pen = Pen(msp, (150, 150), 20)
+    # Footing 1200 wide, top at -900, bottom at -1300. Column 300 from -900 up.
+    pen.hatch_ansi(-600, -1300, 600, -900, scale=4)
+    pen.rect(-600, -1300, 600, -900, "A-DETL", 50)
+    pen.hatch_ansi(-150, -900, 150, 200, scale=4)
+    pen.rect(-150, -900, 150, 200, "A-DETL", 50)
+    pen.line(-1800, -900, 1800, -900, "A-HIDN", 13)
+    pen.dim_h(-600, 600, -1300, -400)
+    pen.dim_v(-1300, -900, 600, 400)
+    pen.dim_h(-150, 150, 200, 300)
+    pen.text("PAD 1200 × 1200 × 400", 0, -1900, 180, "A-ANNO", bold=True)
+    pen.text("COLUMN 300 × 300", 0, 450, 160, "A-ANNO")
+    pen.text("CONCEPTUAL — NOT ENGINEERED", 0, 800, 180, "A-ANNO", bold=True)
+    pen.text("Top of footing −0.900 m.  No soil investigation.", 0, 1050, 150, "A-ANNO")
+    pen.text("Same pad under every grid column.", 900, 200, 150, "A-ANNO", align="ml")
+    return doc
+
+
 def build_model_dxf(path: Path) -> None:
     """True-scale millimetre model. Open this file to measure the building 1:1."""
     doc = new_doc(dimlfac=1, ltscale=800)
@@ -789,6 +924,9 @@ SHEETS = [
     ("A-301", sheet_sections),
     ("A-401", sheet_schedules),
     ("A-501", sheet_details),
+    ("A-502", sheet_stair),
+    ("A-503", sheet_jamb),
+    ("A-504", sheet_footing),
 ]
 
 
@@ -815,10 +953,13 @@ def generate(outdir: Path, png: bool = False) -> dict:
         doc.saveas(stem.with_suffix(".dxf"))
         export_plots(doc, stem, png=png)
         report["sheets"].append(number)
-    summary_path = outdir / "summary.json"
     import json
 
+    summary_path = outdir / "summary.json"
     summary_path.write_text(json.dumps(report["summary"], indent=2), encoding="utf-8")
+    massing = write_massing(outdir / "LanternCourtHouse-massing.glb")
+    (outdir / "massing.json").write_text(json.dumps(massing, indent=2), encoding="utf-8")
+    report["massing"] = massing
     return report
 
 

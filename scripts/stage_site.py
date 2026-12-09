@@ -25,7 +25,7 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "01-luxury-villa" / "output",
         SITE / "01",
-        {".dxf", ".pdf", ".svg", ".png", ".json"},
+        {".dxf", ".pdf", ".svg", ".png", ".json", ".glb"},
     )
     copy_tree(
         ROOT / "projects" / "04-pdf-to-dxf" / "demo",

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.481099537
+2461384.484340278
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.481099537
+2461384.484340278
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-100
+10F
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{446ACEB8-2067-479E-9C9D-2399F7A8ACF0}
+{8B05B049-BF4F-48DB-8A25-96D6039B0E58}
   9
 $VERSIONGUID
   2
-{0261486B-51C2-42A6-983A-A4ACC08C05D6}
+{D4E7A202-53D1-4C95-81A8-0C72506FC8E6}
   9
 $EXTNAMES
 290
@@ -3649,7 +3649,7 @@ ACAD
   0
 APPID
   5
-FD
+10C
 330
 3
 100
@@ -3663,7 +3663,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-FE
+10D
 330
 3
 100
@@ -6547,7 +6547,7 @@ AcDbText
  40
 1.7
   1
-1 / 11
+1 / 14
   7
 BODY
  72
@@ -8777,7 +8777,7 @@ AcDbText
  40
 1.9
   1
-Wall section and details
+Wall section and parapet
   7
 BODY
  11
@@ -8852,6 +8852,516 @@ BODY
 247.2
  21
 78.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+FD
+330
+17
+100
+AcDbEntity
+  8
+A-TTLB
+370
+13
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+28.0
+ 20
+69.0
+ 10
+266.0
+ 20
+69.0
+ 10
+266.0
+ 20
+76.0
+ 10
+28.0
+ 20
+76.0
+  0
+TEXT
+  5
+FE
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+29.2
+ 20
+71.24
+ 30
+0.0
+ 40
+1.9
+  1
+A-502
+  7
+BODY
+ 11
+29.2
+ 21
+71.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+FF
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+57.2
+ 20
+71.24
+ 30
+0.0
+ 40
+1.9
+  1
+Stair detail
+  7
+BODY
+ 11
+57.2
+ 21
+71.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+100
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+207.2
+ 20
+71.24
+ 30
+0.0
+ 40
+1.9
+  1
+1:20
+  7
+BODY
+ 11
+207.2
+ 21
+71.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+247.2
+ 20
+71.24
+ 30
+0.0
+ 40
+1.9
+  1
+P01
+  7
+BODY
+ 11
+247.2
+ 21
+71.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+102
+330
+17
+100
+AcDbEntity
+  8
+A-TTLB
+370
+13
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+28.0
+ 20
+62.0
+ 10
+266.0
+ 20
+62.0
+ 10
+266.0
+ 20
+69.0
+ 10
+28.0
+ 20
+69.0
+  0
+TEXT
+  5
+103
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+29.2
+ 20
+64.24
+ 30
+0.0
+ 40
+1.9
+  1
+A-503
+  7
+BODY
+ 11
+29.2
+ 21
+64.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+104
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+57.2
+ 20
+64.24
+ 30
+0.0
+ 40
+1.9
+  1
+Door jamb and threshold
+  7
+BODY
+ 11
+57.2
+ 21
+64.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+207.2
+ 20
+64.24
+ 30
+0.0
+ 40
+1.9
+  1
+1:5
+  7
+BODY
+ 11
+207.2
+ 21
+64.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+106
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+247.2
+ 20
+64.24
+ 30
+0.0
+ 40
+1.9
+  1
+P01
+  7
+BODY
+ 11
+247.2
+ 21
+64.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LWPOLYLINE
+  5
+107
+330
+17
+100
+AcDbEntity
+  8
+A-TTLB
+370
+13
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+28.0
+ 20
+55.0
+ 10
+266.0
+ 20
+55.0
+ 10
+266.0
+ 20
+62.0
+ 10
+28.0
+ 20
+62.0
+  0
+TEXT
+  5
+108
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+29.2
+ 20
+57.24
+ 30
+0.0
+ 40
+1.9
+  1
+A-504
+  7
+BODY
+ 11
+29.2
+ 21
+57.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+109
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+57.2
+ 20
+57.24
+ 30
+0.0
+ 40
+1.9
+  1
+Conceptual pad footing
+  7
+BODY
+ 11
+57.2
+ 21
+57.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+10A
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+207.2
+ 20
+57.24
+ 30
+0.0
+ 40
+1.9
+  1
+1:20
+  7
+BODY
+ 11
+207.2
+ 21
+57.24
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+10B
+330
+17
+100
+AcDbEntity
+  8
+A-ANNO
+100
+AcDbText
+ 10
+247.2
+ 20
+57.24
+ 30
+0.0
+ 40
+1.9
+  1
+P01
+  7
+BODY
+ 11
+247.2
+ 21
+57.24
  31
 0.0
 100
@@ -9949,7 +10459,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-FF
+10E
   0
 DICTIONARYVAR
   5
@@ -9961,7 +10471,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T11:32:47.212735+00:00
+1.4.5 @ 2026-12-09T11:37:27.183789+00:00
   0
 VISUALSTYLE
   5
@@ -10665,7 +11175,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-FF
+10E
 330
 2D
 100
@@ -10673,7 +11183,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T11:32:47.220798+00:00
+1.4.5 @ 2026-12-09T11:37:27.190203+00:00
   0
 ENDSEC
   0

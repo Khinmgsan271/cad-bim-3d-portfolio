@@ -43,5 +43,6 @@ def test_pdf_round_trip(tmp_path):
 def test_published_files_validate():
     facts = validate_tree(ROOT)
     assert facts["problems"] == [], facts["problems"]
-    assert len(facts["sheets"]) == 11
+    assert len(facts["sheets"]) == 14
+    assert facts.get("massing_vertices", 0) > 500
     assert facts["gfa"] > 250

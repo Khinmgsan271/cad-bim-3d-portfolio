@@ -67,6 +67,22 @@ def validate_tree(root: Path) -> dict:
         if not svg.exists() or "<svg" not in svg.read_text(encoding="utf-8")[:500]:
             problems.append(f"{dxf.stem} SVG missing")
     facts["sheets"] = sheets
+    for required in ("A-101", "A-502", "A-503", "A-504"):
+        if required not in sheets:
+            problems.append(f"missing sheet {required}")
+    glb = villa / "LanternCourtHouse-massing.glb"
+    if not glb.exists() or glb.read_bytes()[:4] != b"glTF":
+        problems.append("massing GLB missing or not a glTF binary")
+    else:
+        import trimesh
+
+        loaded = trimesh.load(glb, force="mesh")
+        facts["massing_vertices"] = int(len(loaded.vertices))
+        if facts["massing_vertices"] < 500:
+            problems.append("massing GLB has too little geometry")
+        size = loaded.bounds[1] - loaded.bounds[0]
+        if float(max(size)) < 15 or float(max(size)) > 30:
+            problems.append(f"massing size looks wrong: {size}")
     demo = root / "projects" / "04-pdf-to-dxf" / "demo"
     accuracy_path = demo / "accuracy.json"
     if not accuracy_path.exists():
@@ -111,6 +127,8 @@ def main() -> int:
             problems.append("GFA differs between trees")
         if facts.get("pdf2dxf") != other.get("pdf2dxf"):
             problems.append("pdf2dxf accuracy differs between trees")
+        if facts.get("massing_vertices") != other.get("massing_vertices"):
+            problems.append("massing vertex counts differ")
     if problems:
         print("VALIDATION FAILED")
         for item in problems:

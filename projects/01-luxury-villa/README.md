@@ -7,7 +7,8 @@ A two-storey courtyard house for a hot-humid climate assumption (Bangkok). Groun
 ## Files
 
 - `output/LanternCourtHouse-model.dxf` — true scale, millimetres. This is the file to measure.
-- `output/sheets/A-000` … `A-501` — DXF, PDF, SVG and PNG of each A3 sheet.
+- `output/LanternCourtHouse-massing.glb` — the same walls, slabs, columns and stair, as boxes. Not an IFC.
+- `output/sheets/A-000` … `A-504` — DXF, PDF, SVG and PNG of each A3 sheet.
 - `output/summary.json` — areas and counts taken from the same model as the drawings.
 
 Sheets: cover, notes, conceptual site plan, ground floor, first floor, roof, two elevation sheets, sections, schedules, wall and parapet details.
