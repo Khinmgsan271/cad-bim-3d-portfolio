@@ -67,7 +67,27 @@ Same day. The single plate is now a main bar, a lower guest wing, and a stepped 
 | Doors and windows | 6 | 7 | Eleven marks, D1–D6 and W1–W5, with width, height and where. |
 | Summary | 6 | 7 | The panel lists the three plates, the step, the cantilever, the room-area rule and the DWG version. |
 
-Seven panels rose, the hero stayed at 7, and the living room fell by one. The set is higher than run 3. Nothing is an 8.
+Seven panels rose, the hero stayed at 7, and the living room fell by one. The set is higher than run 3. Nothing is an 8. That board was merged as PR #17.
+
+## Run 5 — lawn, closer hero, furnished rooms
+
+The camera is at eye height and closer. The lawn is a geometry-node scatter of short blades on the grass texture, kept outside the walls, with a hedge, shrubs and three trees. The upper floor is two bedrooms, a bath, a hall and a balcony. The bed is an authored mattress and headboard, not the wire frame. Samples are 80, then OIDN.
+
+| Panel | Run 4 | Run 5 | Why |
+| --- | --- | --- | --- |
+| Hero | 7 | 8 | The house fills the frame. Dusk sky, a lawn, the car under the carport, the pool edge, and warm light in the glass. The hedge is a simple block. |
+| Living | 6 | 7 | Sofa 02, armchair, coffee table and a TV on the stone wall. The ceiling stays warm white. A little lawn shows through the glass at the sill. |
+| Stair | 7 | 6 | The ceiling light is warm white and there is a handrail, but the posts do not land on the treads. |
+| Bedroom | 6 | 7 | Headboard, mattress, rug and a curtain at a mullioned window. The wardrobe is only a sliver. |
+| Ground floor plan | 7 | 8 | Poche, swings, furniture, a dimension chain, north arrow and a 5 m scale bar. Trees, the pool and the hedge are on the sheet, and the drawing fills the slot. |
+| First floor plan | 6 | 7 | Bed 1, bed 2, bath, hall and balcony, with areas, beds drawn, a dimension and a scale bar. |
+| South elevation | 7 | 7 | Three heights, mullions, a car, a person, a 16 m chain and a scale bar. Still a flat diagram. |
+| Section | — | 6 | A real cut through the step-back, with levels and a scale bar. It is still thin. |
+| Axonometric | — | 7 | An orthographic render of the three volumes, the lawn and the trees. |
+| Doors and windows | 7 | 7 | D1–D7 and W1–W6, from the model. |
+| Summary | 7 | 7 | The lines match the plates. |
+
+The hero, living room, bedroom and both plans rose. The stair fell by one. The set is higher than run 4. Nothing else is a 9.
 
 ## What the volume pass contains
 

@@ -11,8 +11,11 @@
     "GUEST WING": 56.76
   },
   "rooms_ff_m2": {
-    "BEDROOM": 48.96,
-    "GALLERY": 32.64
+    "BED 1": 21.0,
+    "BED 2": 21.84,
+    "BATH": 10.08,
+    "HALL": 19.04,
+    "BALCONY": 21.2
   },
   "notes": [
     "Three plates: main bar, lower guest wing, stepped upper floor.",
