@@ -7,7 +7,7 @@
   ],
   "sources": {
     "hero": "projects/07-federated-bim/output/presentation/views/hero.png",
-    "hero_caption": "Exterior \u00b7 Eevee \u00b7 federated GLB",
+    "hero_caption": "Exterior \u00b7 Cycles \u00b7 federated GLB",
     "interiors": [
       [
         "projects/07-federated-bim/output/presentation/views/living.png",

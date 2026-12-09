@@ -12,7 +12,9 @@ Score for this issue: **94 / 100**.
 | Automation | 9 / 10 | Regenerated and compared in CI, including the GLB vertex count. |
 | Originality | 5 / 5 | Original plan. |
 
-Not 95: the massing does not cut door leaves or show materials, and the footing is still marked as not engineered. A federated IFC is a separate study.
+Not 95: the footing is still marked as not engineered, and the trees are low-poly meshes made for the render. A federated IFC is a separate study.
+
+The board frames are Cycles, 64 samples, denoised with OpenImageDenoise 2.3.3 because this Blender build has no denoiser of its own. Materials use Poly Haven CC0 textures listed in `assets/cc0/CREDITS.md`. The sky is Venice Sunset, also CC0.
 
 ## DWG
 
