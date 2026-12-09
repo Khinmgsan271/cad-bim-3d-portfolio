@@ -745,5 +745,8 @@ def drawing_index() -> list[dict]:
         {"number": "A-202", "title": "Elevations — east and west", "scale": "1:100"},
         {"number": "A-301", "title": "Sections A-A and B-B", "scale": "1:100"},
         {"number": "A-401", "title": "Door, window and finish schedules", "scale": "—"},
-        {"number": "A-501", "title": "Wall section and details", "scale": "1:20 / 1:10"},
+        {"number": "A-501", "title": "Wall section and parapet", "scale": "1:20 / 1:10"},
+        {"number": "A-502", "title": "Stair detail", "scale": "1:20"},
+        {"number": "A-503", "title": "Door jamb and threshold", "scale": "1:5"},
+        {"number": "A-504", "title": "Conceptual pad footing", "scale": "1:20"},
     ]

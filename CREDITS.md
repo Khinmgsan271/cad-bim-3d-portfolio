@@ -9,6 +9,7 @@ Tools used to generate the published files. All are free and open source. No pai
 | [pdfminer.six](https://github.com/pdfminer/pdfminer.six) | Vector path extraction from PDF | MIT |
 | [ReportLab](https://www.reportlab.com/) | Demo PDF and the CV | BSD |
 | [pytest](https://pytest.org/) | Tests | MIT |
+| [trimesh](https://github.com/mikedh/trimesh) | Massing GLB from the wall and slab boxes | MIT |
 | DejaVu fonts | Sheet text | Bitstream Vera / public domain |
 
 The house and the demo plan are original geometry written for this portfolio. They are not copied from a commercial drawing set.
