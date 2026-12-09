@@ -25,52 +25,52 @@ def main() -> None:
     copy_tree(
         ROOT / "projects" / "01-luxury-villa" / "output",
         SITE / "01",
-        {".dxf", ".dwg", ".pdf", ".svg", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm"},
+        {".dxf", ".dwg", ".pdf", ".svg", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "02-commercial-tower" / "output",
         SITE / "02",
-        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "03-seismic-house" / "output",
         SITE / "03",
-        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "04-pdf-to-dxf" / "demo",
         SITE / "04",
-        {".dxf", ".dwg", ".pdf", ".png", ".json", ".zip"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".zip", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "05-highway" / "output",
         SITE / "05",
-        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "06-drainage" / "output",
         SITE / "06",
-        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm"},
+        {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".mp4", ".webm", ".webp"},
     )
     copy_tree(
         ROOT / "projects" / "07-federated-bim" / "output",
         SITE / "07",
-        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4", ".dxf", ".dwg", ".svg"},
+        {".ifc", ".glb", ".gltf", ".bin", ".obj", ".blend", ".zip", ".csv", ".json", ".png", ".pdf", ".mp4", ".dxf", ".dwg", ".svg", ".webp"},
     )
     for number, folder, suffixes in (
-        ("08", "08-pad-takeoff", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip"}),
-        ("10", "10-reading-room", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip", ".mp4", ".webm"}),
-        ("11", "11-desk-lamp", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
-        ("12", "12-stool", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
-        ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
-        ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip"}),
-        ("15", "15-cad-cli", {".png", ".pdf", ".json", ".zip"}),
+        ("08", "08-pad-takeoff", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip", ".webp"}),
+        ("10", "10-reading-room", {".dxf", ".dwg", ".pdf", ".png", ".json", ".glb", ".zip", ".mp4", ".webm", ".webp"}),
+        ("11", "11-desk-lamp", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
+        ("12", "12-stool", {".step", ".stl", ".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
+        ("13", "13-crate", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
+        ("14", "14-barrel", {".glb", ".png", ".pdf", ".json", ".dxf", ".dwg", ".zip", ".webp"}),
+        ("15", "15-cad-cli", {".png", ".pdf", ".json", ".zip", ".webp"}),
     ):
         copy_tree(ROOT / "projects" / folder / "output", SITE / number, suffixes)
     copy_tree(
         ROOT / "projects" / "09-smartphone" / "output",
         SITE / "09",
-        {".step", ".stl", ".glb", ".svg", ".png", ".mp4", ".json", ".dxf", ".dwg", ".pdf"},
+        {".step", ".stl", ".glb", ".svg", ".png", ".mp4", ".json", ".dxf", ".dwg", ".pdf", ".webp"},
     )
     print("staged", SITE)
 
